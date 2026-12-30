@@ -28,7 +28,7 @@ import { setupRemoteControl } from './interactions/remote.js';
 import { validateAllObjects, createBlock } from './blocks.js';
 import { expand } from './interactions/expand.js';
 import { parseFromURL, saveToURLImmediate } from './urlState.js';
-import { state, cellPx, BASE_CELLS_X, BASE_CELLS_Y } from './state.js';
+import { state, cellPx, blockByEl, BASE_CELLS_X, BASE_CELLS_Y } from './state.js';
 import { setupActions, setTitles } from './actions.js';
 import { initHistoryWithCurrent, saveCheckpoint } from './history.js';
 import {
@@ -419,6 +419,7 @@ window.addEventListener('load', async () => {
       if ((it.kind === 'city' || it.kind === 'custom') && it.label) {
         const lbl = el.querySelector('.label');
         if (lbl) lbl.textContent = it.label;
+        if (it.kind === 'custom') blockByEl.get(el).customLabel = true;
       }
 
       makeMovable(el);

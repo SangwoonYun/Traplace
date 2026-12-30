@@ -457,6 +457,7 @@ export function setupActions() {
         if (it.label) {
           const lbl = el.querySelector('.label');
           if (lbl) lbl.textContent = it.label;
+          if (it.kind === 'custom') blockByEl.get(el).customLabel = true;
         }
 
         makeMovable(el);

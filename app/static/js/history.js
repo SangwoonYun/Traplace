@@ -7,7 +7,7 @@
  * - Notifies UI on changes (canUndo/canRedo)
  */
 
-import { state, cellPx } from './state.js';
+import { state, cellPx, blockByEl } from './state.js';
 import { rot } from './dom.js';
 import { serializeState, deserializeState, updateURLWithSerialized } from './urlState.js';
 import { createBlock, validateAllObjects } from './blocks.js';
@@ -71,10 +71,12 @@ function applySerialized(qs) {
       it.wordWrap,
     );
 
-    // Restore city label if any
-    if (it.kind === 'city' && it.label) {
+    // Restore city/custom label if any
+    if ((it.kind === 'city' || it.kind === 'custom') && it.label) {
       const lbl = el.querySelector('.label');
       if (lbl) lbl.textContent = it.label;
+      // Without this flag, resizing would overwrite the name with "W×H"
+      if (it.kind === 'custom') blockByEl.get(el).customLabel = true;
     }
 
     makeMovable(el);

@@ -3,6 +3,8 @@
 
 import json
 
+import pytest
+
 
 def shorten(client, url):
     return client.post(
@@ -63,6 +65,19 @@ class TestApiShorten:
         data = r.get_json()
         assert data['short_url'].startswith('/s/')
 
+    @pytest.mark.parametrize(
+        'url',
+        [
+            '//evil.example/x',
+            '/\\evil.example/x',
+            '/\t/evil.example/x',
+            'http://localhost//evil.example/x',
+        ],
+    )
+    def test_rejects_protocol_relative_path(self, client, url):
+        r = shorten(client, url)
+        assert r.status_code == 400
+
 
 class TestRedirectShort:
     def test_redirects_to_stored_path(self, client):
@@ -93,4 +108,10 @@ class TestRedirectShort:
         """Defense-in-depth: path containing scheme must be rejected."""
         fake_redis.set('su:BADCODE', 'javascript://evil', ex=3600)
         r = client.get('/s/BADCODE')
+        assert r.status_code == 400
+
+    def test_stored_protocol_relative_path_rejected(self, client, fake_redis):
+        """Links stored before validation was tightened must not redirect off-site."""
+        fake_redis.set('su:EVILCODE', '//evil.example/x', ex=3600)
+        r = client.get('/s/EVILCODE')
         assert r.status_code == 400

@@ -570,6 +570,9 @@ export function updateBlockLabelsForLocale(state) {
     // Skip turret, fortress, and sanctuary blocks - they're handled separately above
     if (b.kind === 'turret' || b.kind === 'fortress' || b.kind === 'sanctuary') continue;
 
+    // Custom blocks show a user-given name or "W×H"; neither depends on locale
+    if (b.kind === 'custom') continue;
+
     const next = defaultTextFor(b.kind, b.size);
 
     if (b.kind === 'city') {

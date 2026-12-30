@@ -54,6 +54,20 @@ def extract_path_preserving_query(target: str) -> str:
     return path
 
 
+def is_safe_path(path: str) -> bool:
+    """Check that a path stays on this origin when used as a redirect target.
+
+    Browsers treat `//host` and `/\\host` as another origin, and strip control
+    characters (e.g. tabs) before parsing, so `/<tab>/host` is equivalent.
+    """
+    return (
+        path.startswith('/')
+        and path[1:2] not in ('/', '\\')
+        and '://' not in path
+        and not any(ord(ch) < 32 for ch in path)
+    )
+
+
 def same_origin(req: Request, target_url: str) -> bool:
     """Check if the target URL has the same origin as the given request."""
     if target_url.startswith('/'):

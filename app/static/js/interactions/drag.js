@@ -425,6 +425,8 @@ function cleanupDrag() {
   lockPaletteScroll(false);
 
   window.removeEventListener('pointermove', onPointerMove);
+  window.removeEventListener('pointerup', onPointerUp);
+  window.removeEventListener('pointercancel', cleanupDrag);
   state.isDragging = false;
   state.drag = null;
 }
@@ -520,7 +522,7 @@ export function setupPaletteDrag() {
 
         window.addEventListener('pointermove', onPointerMove);
         window.addEventListener('pointerup', onPointerUp, { once: true });
-        window.addEventListener('pointercancel', () => cleanupDrag(), { once: true });
+        window.addEventListener('pointercancel', cleanupDrag, { once: true });
       };
 
       if (isTouch) {
@@ -926,7 +928,7 @@ export function makeMovable(el) {
 
       window.addEventListener('pointermove', onPointerMove);
       window.addEventListener('pointerup', onPointerUp, { once: true });
-      window.addEventListener('pointercancel', () => cleanupDrag(), { once: true });
+      window.addEventListener('pointercancel', cleanupDrag, { once: true });
     };
 
     if (isTouch) {
