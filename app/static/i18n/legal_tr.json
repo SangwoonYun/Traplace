@@ -45,8 +45,8 @@
             "title": "2.3 Kısaltılmış URL'ler",
             "content": "Kısaltılmış bir URL (<code>/s/&lt;code&gt;</code>) oluşturduğunuzda, kısa kod ile orijinal URL yolunuz arasındaki eşleşmeyi Redis'te yaşam süresi (TTL) ile geçici olarak saklarız. Bu veriler:",
             "list": [
-              "Son erişimden itibaren 7 gün saklanır",
-              "Kısaltılmış URL'ye erişildiğinde TTL otomatik olarak 7 güne yenilenir",
+              "Son erişimden itibaren 30 gün saklanır",
+              "Kısaltılmış URL'ye erişildiğinde TTL otomatik olarak 30 güne yenilenir",
               "Herhangi bir kişisel bilgiyle bağlantılı değildir",
               "Süre dolduktan sonra otomatik olarak silinir"
             ]
@@ -159,7 +159,7 @@
         "title": "5. Veri ve Gizlilik",
         "list": [
           "Harita verileriniz tarayıcınızın URL'sinde yerel olarak saklanır. Harita konfigürasyonlarını sunucularımızda saklamıyoruz.",
-          "Kısaltılmış URL'ler, son erişimden itibaren 7 gün boyunca Redis'te geçici olarak önbelleğe alınır. Her erişim, TTL'yi 7 gün daha yeniler. URL'ler erişilmezse otomatik olarak sona erer.",
+          "Kısaltılmış URL'ler, son erişimden itibaren 30 gün boyunca Redis'te geçici olarak önbelleğe alınır. Her erişim, TTL'yi 30 gün daha yeniler. URL'ler erişilmezse otomatik olarak sona erer.",
           "Anonim analiz verilerini yalnızca onayınızla topluyoruz. Ayrıntılar için Gizlilik Politikamıza bakın."
         ]
       },
@@ -225,5 +225,5 @@
     "terms": "Hizmet Şartları",
     "github": "GitHub"
   },
-  "last_updated": "2025-11-03"
+  "last_updated": "2026-12-30"
 }

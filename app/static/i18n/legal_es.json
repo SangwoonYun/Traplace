@@ -45,8 +45,8 @@
             "title": "2.3 URLs Acortadas",
             "content": "Cuando crea una URL acortada (<code>/s/&lt;code&gt;</code>), almacenamos temporalmente la asignación entre el código corto y la ruta de su URL original en Redis con un tiempo de vida (TTL). Estos datos son:",
             "list": [
-              "Almacenados durante 7 días desde el último acceso",
-              "TTL renovado automáticamente a 7 días cuando se accede a la URL acortada",
+              "Almacenados durante 30 días desde el último acceso",
+              "TTL renovado automáticamente a 30 días cuando se accede a la URL acortada",
               "No vinculados a información personal",
               "Eliminados automáticamente después de la expiración"
             ]
@@ -159,7 +159,7 @@
         "title": "5. Datos y Privacidad",
         "list": [
           "Sus datos de mapa se almacenan localmente en la URL de su navegador. No almacenamos configuraciones de mapas en nuestros servidores.",
-          "Las URLs acortadas se almacenan temporalmente en caché en Redis durante 7 días desde el último acceso. Cada acceso renueva el TTL por otros 7 días. Las URLs expiran automáticamente si no se accede a ellas.",
+          "Las URLs acortadas se almacenan temporalmente en caché en Redis durante 30 días desde el último acceso. Cada acceso renueva el TTL por otros 30 días. Las URLs expiran automáticamente si no se accede a ellas.",
           "Recopilamos datos de análisis anónimos solo con su consentimiento. Consulte nuestra Política de Privacidad para obtener detalles."
         ]
       },
@@ -225,5 +225,5 @@
     "terms": "Términos de Servicio",
     "github": "GitHub"
   },
-  "last_updated": "2025-11-03"
+  "last_updated": "2026-12-30"
 }

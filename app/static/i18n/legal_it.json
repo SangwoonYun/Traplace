@@ -45,8 +45,8 @@
             "title": "2.3 URL Abbreviati",
             "content": "Quando create un URL abbreviato (<code>/s/&lt;code&gt;</code>), memorizziamo temporaneamente la mappatura tra il codice breve e il percorso dell'URL originale in Redis con un tempo di vita (TTL). Questi dati sono:",
             "list": [
-              "Memorizzati per 7 giorni dall'ultimo accesso",
-              "TTL automaticamente rinnovato a 7 giorni quando si accede all'URL abbreviato",
+              "Memorizzati per 30 giorni dall'ultimo accesso",
+              "TTL automaticamente rinnovato a 30 giorni quando si accede all'URL abbreviato",
               "Non collegati a informazioni personali",
               "Eliminati automaticamente dopo la scadenza"
             ]
@@ -159,7 +159,7 @@
         "title": "5. Dati e Privacy",
         "list": [
           "I vostri dati di mappa sono memorizzati localmente nell'URL del vostro browser. Non memorizziamo configurazioni di mappe sui nostri server.",
-          "Gli URL abbreviati sono temporaneamente memorizzati nella cache in Redis per 7 giorni dall'ultimo accesso. Ogni accesso rinnova il TTL per altri 7 giorni. Gli URL scadono automaticamente se non vengono accessi.",
+          "Gli URL abbreviati sono temporaneamente memorizzati nella cache in Redis per 30 giorni dall'ultimo accesso. Ogni accesso rinnova il TTL per altri 30 giorni. Gli URL scadono automaticamente se non vengono accessi.",
           "Raccogliamo dati di analisi anonimi solo con il vostro consenso. Consultate la nostra Informativa sulla Privacy per i dettagli."
         ]
       },
@@ -225,5 +225,5 @@
     "terms": "Termini di Servizio",
     "github": "GitHub"
   },
-  "last_updated": "2025-11-03"
+  "last_updated": "2026-12-30"
 }

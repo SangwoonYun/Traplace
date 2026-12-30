@@ -45,8 +45,8 @@
             "title": "2.3 URL yang Dipersingkat",
             "content": "Ketika Anda membuat URL yang dipersingkat (<code>/s/&lt;code&gt;</code>), kami menyimpan sementara pemetaan antara kode pendek dan jalur URL asli Anda di Redis dengan time-to-live (TTL). Data ini adalah:",
             "list": [
-              "Disimpan selama 7 hari sejak akses terakhir",
-              "TTL secara otomatis diperpanjang menjadi 7 hari ketika URL yang dipersingkat diakses",
+              "Disimpan selama 30 hari sejak akses terakhir",
+              "TTL secara otomatis diperpanjang menjadi 30 hari ketika URL yang dipersingkat diakses",
               "Tidak terkait dengan informasi pribadi apa pun",
               "Dihapus secara otomatis setelah kedaluwarsa"
             ]
@@ -159,7 +159,7 @@
         "title": "5. Data dan Privasi",
         "list": [
           "Data peta Anda disimpan secara lokal di URL browser Anda. Kami tidak menyimpan konfigurasi peta di server kami.",
-          "URL yang dipersingkat di-cache sementara di Redis selama 7 hari sejak akses terakhir. Setiap akses memperpanjang TTL selama 7 hari lagi. URL kedaluwarsa secara otomatis jika tidak diakses.",
+          "URL yang dipersingkat di-cache sementara di Redis selama 30 hari sejak akses terakhir. Setiap akses memperpanjang TTL selama 30 hari lagi. URL kedaluwarsa secara otomatis jika tidak diakses.",
           "Kami mengumpulkan data analitik anonim hanya dengan persetujuan Anda. Lihat Kebijakan Privasi kami untuk detailnya."
         ]
       },
@@ -225,5 +225,5 @@
     "terms": "Ketentuan Layanan",
     "github": "GitHub"
   },
-  "last_updated": "2025-11-03"
+  "last_updated": "2026-12-30"
 }

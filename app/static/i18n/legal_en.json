@@ -45,8 +45,8 @@
             "title": "2.3 Shortened URLs",
             "content": "When you create a shortened URL (<code>/s/&lt;code&gt;</code>), we temporarily store the mapping between the short code and your original URL path in Redis with a time-to-live (TTL). This data is:",
             "list": [
-              "Stored for 7 days from last access",
-              "TTL automatically renewed to 7 days when the shortened URL is accessed",
+              "Stored for 30 days from last access",
+              "TTL automatically renewed to 30 days when the shortened URL is accessed",
               "Not linked to any personal information",
               "Automatically deleted after expiry"
             ]
@@ -159,7 +159,7 @@
         "title": "5. Data and Privacy",
         "list": [
           "Your map data is stored locally in your browser's URL. We do not store map configurations on our servers.",
-          "Shortened URLs are temporarily cached in Redis for 7 days from last access. Each access renews the TTL for another 7 days. URLs automatically expire if not accessed.",
+          "Shortened URLs are temporarily cached in Redis for 30 days from last access. Each access renews the TTL for another 30 days. URLs automatically expire if not accessed.",
           "We collect anonymous analytics data only with your consent. See our Privacy Policy for details."
         ]
       },
@@ -225,5 +225,5 @@
     "terms": "Terms of Service",
     "github": "GitHub"
   },
-  "last_updated": "2025-11-03"
+  "last_updated": "2026-12-30"
 }
