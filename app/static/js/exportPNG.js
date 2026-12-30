@@ -15,6 +15,7 @@ import { PAINTER_KINDS, cellsForKindAt, areaBoundingBox } from './painter.js';
 import { recomputeRedZone } from './render.js';
 import { posToCell } from './transform.js';
 import { defaultLabel } from './i18n.js';
+import { skinOf, skinsShown, loadSkinImages } from './skins.js';
 
 /* ================= PNG metadata utils ================= */
 
@@ -490,8 +491,10 @@ function labelText(b) {
 
 /**
  * Draw label text with support for font size and word wrap.
+ * With `skinH` (block height in px) it sits at the bottom of the block, outlined,
+ * like the label of a city shown with its skin (see blocks.css).
  */
-function drawLabel(ctx, text, x, y, maxWidth, fontSize = 14, wordWrap = false, dpr = 1) {
+function drawLabel(ctx, text, x, y, maxWidth, fontSize = 14, wordWrap = false, dpr = 1, skinH = 0) {
   if (!text) return;
 
   ctx.save();
@@ -503,10 +506,19 @@ function drawLabel(ctx, text, x, y, maxWidth, fontSize = 14, wordWrap = false, d
   ctx.font = `bold ${fSize}px system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif`;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillStyle = '#333';
+  ctx.fillStyle = skinH ? '#fff' : '#333';
+  ctx.strokeStyle = '#000';
+  ctx.lineWidth = 3;
+  ctx.lineJoin = 'round';
+
+  const lineHeight = fSize * 1.3;
+  const drawLine = (line, lineY) => {
+    if (skinH) ctx.strokeText(line, x, lineY);
+    ctx.fillText(line, x, lineY);
+  };
 
   if (!wordWrap) {
-    ctx.fillText(text, x, y);
+    drawLine(text, skinH ? y + (skinH - lineHeight) / 2 : y);
   } else {
     // Robust multi-line wrapping with word breaking
     const words = text.split(/\s+/);
@@ -549,12 +561,12 @@ function drawLabel(ctx, text, x, y, maxWidth, fontSize = 14, wordWrap = false, d
     }
     if (currentLine) lines.push(currentLine);
 
-    const lineHeight = fSize * 1.3;
     const totalHeight = lines.length * lineHeight;
-    let startY = y - totalHeight / 2 + lineHeight / 2;
+    const top = skinH ? y + skinH / 2 - 4 - totalHeight : y - totalHeight / 2; // 4 = padding
+    let startY = top + lineHeight / 2;
 
     for (const line of lines) {
-      ctx.fillText(line, x, startY);
+      drawLine(line, startY);
       startY += lineHeight;
     }
   }
@@ -715,6 +727,8 @@ export async function exportPNG() {
   }
   ctx.restore();
 
+  const drawn = []; // blocks whose skin and label come on top of every box
+
   /* 5) Immutable blocks (only overlapping parts) */
   for (const b of immutableBlocks) {
     const st = styleForBlock(b, painted);
@@ -747,19 +761,18 @@ export async function exportPNG() {
     ctx.strokeRect(clipLeft, clipTop, clipW, clipH);
     ctx.restore();
 
-    // Label text for immutable blocks (only if center is within crop area)
+    // Skin and label of immutable blocks (only if center is within crop area)
     const centerX = x + w / 2;
     const centerY = y + h / 2;
     const centerInCrop =
       centerX >= offX && centerX <= offX + widthPx && centerY >= offY && centerY <= offY + heightPx;
 
     if (centerInCrop) {
-      const p = projectWithShift(W, H, shiftX, shiftY, centerX, centerY);
-      drawLabel(ctx, labelText(b), p.x, p.y, w, b.fontSize || 14, !!b.wordWrap, effectiveDpr);
+      drawn.push({ b, w, p: projectWithShift(W, H, shiftX, shiftY, centerX, centerY) });
     }
   }
 
-  /* 6) User blocks + labels (labels localized via i18n) - excluding immutable blocks */
+  /* 6) User blocks - excluding immutable blocks */
   for (const b of state.blocks) {
     // Skip immutable blocks
     if (b.immutable) continue;
@@ -785,11 +798,32 @@ export async function exportPNG() {
     ctx.strokeRect(x, y, w, h);
     ctx.restore();
 
-    // Label is drawn horizontally in projected coordinates
-    const Xc = x + w / 2;
-    const Yc = y + h / 2;
-    const p = projectWithShift(W, H, shiftX, shiftY, Xc, Yc);
-    drawLabel(ctx, labelText(b), p.x, p.y, w, b.fontSize || 14, !!b.wordWrap, effectiveDpr);
+    // Skins and labels are drawn horizontally in projected coordinates
+    drawn.push({ b, w, p: projectWithShift(W, H, shiftX, shiftY, x + w / 2, y + h / 2) });
+  }
+
+  /* 7) Skins, above every box */
+  if (skinsShown()) {
+    for (const item of drawn) item.art = skinOf(item.b);
+  }
+  const images = await loadSkinImages(drawn.flatMap(({ art }) => (art ? [art.url] : [])));
+  ctx.save();
+  ctx.setTransform(effectiveDpr, 0, 0, effectiveDpr, 0, 0);
+  for (const { w, p, art } of drawn) {
+    const img = images.get(art?.url);
+    if (!img) continue;
+    const imgW = w * art.width;
+    const imgH = imgW / art.ratio;
+    ctx.drawImage(img, p.x - imgW * art.x, p.y - imgH * art.y, imgW, imgH);
+  }
+  ctx.restore();
+
+  /* 8) Labels (localized via i18n) */
+  for (const { b, w, p, art } of drawn) {
+    // The castle's name stays clear of the south turret, as in blocks.css
+    const labelBox = b.kind === 'castle' ? w * 0.7 : w;
+    const skinH = images.has(art?.url) ? labelBox : 0;
+    drawLabel(ctx, labelText(b), p.x, p.y, w, b.fontSize || 14, !!b.wordWrap, effectiveDpr, skinH);
   }
 
   // Tight-trim: remove right/bottom (and any) extra background margins

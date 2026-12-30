@@ -106,6 +106,47 @@ html[dir='rtl'] .block .label {
   direction: rtl;
 }
 
+/* ---------------------------------------------
+ * Skins (toolbar toggle; exportPNG.js draws the same layout)
+ * ------------------------------------------- */
+.show-skins .block[data-skin]::before {
+  content: '';
+  position: absolute;
+  z-index: 1; /* above the neighboring tiles */
+  top: 50%;
+  left: 50%;
+  width: var(--skin-width);
+  aspect-ratio: var(--skin-ratio);
+  /* Put the image's anchor on the block center, with the label's orientation correction */
+  transform-origin: var(--skin-x) var(--skin-y);
+  transform: translate(calc(-1 * var(--skin-x)), calc(-1 * var(--skin-y))) scaleY(-1) scaleX(-1)
+    rotate(-45deg);
+  background: var(--skin) center / contain no-repeat;
+  pointer-events: none;
+}
+
+.show-skins .block[data-skin] {
+  opacity: 1;
+}
+
+.show-skins .block[data-skin] .label:not(.editing) {
+  position: relative;
+  z-index: 2;
+  align-items: flex-end;
+  color: #fff;
+  text-shadow:
+    1px 1px 1px #000,
+    -1px 1px 1px #000,
+    1px -1px 1px #000,
+    -1px -1px 1px #000;
+}
+
+/* Keep the castle's name clear of the south turret */
+.show-skins .block[data-kind='castle'] .label {
+  box-sizing: border-box;
+  padding-bottom: 15%;
+}
+
 /* Editing Mode */
 .block[data-editing='1'] {
   cursor: text;

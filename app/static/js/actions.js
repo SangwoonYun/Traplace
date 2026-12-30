@@ -444,6 +444,7 @@ export function setupActions() {
           null,
           it.fontSize,
           it.wordWrap,
+          it.skin,
         );
         if (it.label) {
           const lbl = el.querySelector('.label');

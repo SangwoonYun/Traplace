@@ -13,6 +13,7 @@
       "copy": "Kısa URL’yi kopyala",
       "export": "PNG olarak dışa aktar",
       "dist2label": "Hareket süresini ölç",
+      "skins": "Görünümleri göster",
       "lang": "Dil",
       "home": "Merkeze git",
       "import": "PNG içe aktar"
@@ -54,6 +55,7 @@
   "alert": {
     "noCities": "Hiç şehir yok.",
     "noTraps": "Hiç tuzak yok.",
+    "noSkins": "Bu tahtada görünümü olan şehir yok. Görmek için ittifakı 🏰 ile yeniden içe aktarın.",
     "resetConfirm": "Her şeyi sıfırlamak istiyor musunuz? (Tüm nesneler ve kırmızı kutular silinecektir)",
     "exportFail": "PNG dışa aktarımı başarısız oldu.",
     "exportAreaTooLarge": "Dışa aktarma alanı çok büyük. Lütfen nesneleri azaltın veya alanı küçültün.",

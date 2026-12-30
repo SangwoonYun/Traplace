@@ -12,6 +12,7 @@ import { queueSaveToURL } from './urlState.js';
 import { saveCheckpoint } from './history.js';
 import { t, defaultLabel } from './i18n.js';
 import { onCreateBlock, onDeleteBlock } from './counters.js';
+import { skinOf } from './skins.js';
 
 /* ---------------------------------------------
  * Styling
@@ -238,6 +239,7 @@ function finishEditLabel(blockEl, cancel) {
  * @param {number} [height] - For custom blocks only
  * @param {boolean} [immutable=false] - If true, block cannot be moved or deleted
  * @param {string} [customName] - Custom display name for the block
+ * @param {number} [skin] - City skin id, shown while skins are turned on
  * @returns {HTMLElement}
  */
 export function createBlock(
@@ -251,6 +253,7 @@ export function createBlock(
   customName = null,
   fontSize = 14,
   wordWrap = false,
+  skin = undefined,
 ) {
   const cell = cellPx();
 
@@ -261,6 +264,17 @@ export function createBlock(
   // Mark immutable blocks
   if (immutable) {
     el.dataset.immutable = 'true';
+  }
+
+  // The image is only downloaded once the CSS uses it, i.e. when skins are on
+  const art = skinOf({ kind, skin, name: customName });
+  if (art) {
+    el.dataset.skin = '';
+    el.style.setProperty('--skin', `url("${art.url}")`);
+    el.style.setProperty('--skin-width', `${art.width * 100}%`);
+    el.style.setProperty('--skin-ratio', String(art.ratio));
+    el.style.setProperty('--skin-x', `${art.x * 100}%`);
+    el.style.setProperty('--skin-y', `${art.y * 100}%`);
   }
 
   // Custom blocks use width x height
@@ -308,7 +322,7 @@ export function createBlock(
 
   rot.appendChild(el);
 
-  /** @type {{el:HTMLElement, kind:string, size:number, left:number, top:number, customLabel:boolean, immutable?:boolean, name?:string, width?:number, height?:number}} */
+  /** @type {{el:HTMLElement, kind:string, size:number, left:number, top:number, customLabel:boolean, immutable?:boolean, name?:string, width?:number, height?:number, skin?:number}} */
   const b = {
     el,
     kind,
@@ -325,6 +339,9 @@ export function createBlock(
   }
   if (immutable) {
     b.immutable = true;
+  }
+  if (skin) {
+    b.skin = skin;
   }
   if (customName) {
     b.name = customName;

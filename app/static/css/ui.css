@@ -453,6 +453,10 @@ html[dir='rtl'] .toolbar {
   cursor: not-allowed;
 }
 
+.tb-btn[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 2px #1557ff;
+}
+
 /* Offset to avoid toolbar overlap */
 .viewport {
   /* Prevent overscroll chaining to document on mobile; stabilize inner scroll */

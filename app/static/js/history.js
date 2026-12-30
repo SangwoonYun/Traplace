@@ -69,6 +69,7 @@ export function applySerialized(qs) {
       null,
       it.fontSize,
       it.wordWrap,
+      it.skin,
     );
 
     // Restore city/custom label if any

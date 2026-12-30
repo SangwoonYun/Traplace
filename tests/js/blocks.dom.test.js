@@ -151,7 +151,7 @@ describe('alliance import', () => {
     updated_at: 1798599617,
     blocks: [
       { kind: 'hq', x: 748, y: 612 },
-      { kind: 'city', x: 750, y: 610, label: '어른~;*50%!' },
+      { kind: 'city', x: 750, y: 610, label: '어른~;*50%!', skin: 6000010 },
     ],
   };
 
@@ -187,6 +187,7 @@ describe('alliance import', () => {
         ['city', 2, 610, 750],
       ]);
       expect(labelOf(state.blocks[1])).toBe('어른~;*50%!');
+      expect(state.blocks.map((b) => b.skin)).toEqual([undefined, 6000010]);
     };
     check();
     history.undo();
@@ -197,7 +198,66 @@ describe('alliance import', () => {
   });
 });
 
+describe('city skins', () => {
+  it('toggle without changing the board, and remember the choice', async () => {
+    const { setupSkins, skinsShown } = await import('../../app/static/js/skins.js');
+    const { serializeState } = await import('../../app/static/js/urlState.js');
+    createBlock('city', 2, 480, 480, undefined, undefined, false, null, 14, false, 6000010);
+    const before = serializeState();
+    expect(before).toContain('C2.3klmy@a,a');
+
+    const stored = new Map();
+    vi.stubGlobal('localStorage', {
+      getItem: (key) => stored.get(key) ?? null,
+      setItem: (key, value) => stored.set(key, value),
+    });
+    setupSkins();
+    const button = document.getElementById('btnSkins');
+    expect(skinsShown()).toBe(false);
+    button.click();
+    expect(skinsShown()).toBe(true);
+    expect(button.getAttribute('aria-pressed')).toBe('true');
+    expect(stored.get('showSkins')).toBe('true');
+    expect(serializeState()).toBe(before);
+    button.click();
+    expect(skinsShown()).toBe(false);
+
+    vi.stubGlobal('alert', vi.fn());
+    button.click();
+    expect(alert).not.toHaveBeenCalled();
+    button.click();
+    delete state.blocks[0].skin;
+    button.click(); // no city skin to show: say why
+    expect(alert).toHaveBeenCalledOnce();
+    button.click();
+    expect(alert).toHaveBeenCalledOnce();
+    vi.unstubAllGlobals();
+  });
+});
+
+describe('building skins', () => {
+  it('depend on the kind only, except turrets and cities', async () => {
+    const { skinOf } = await import('../../app/static/js/skins.js');
+    const url = (b) => skinOf(b)?.url;
+    expect(url({ kind: 'hq' })).toBe('/api/skins/hq.webp');
+    expect(url({ kind: 'flag' })).toBe('/api/skins/banner.webp');
+    expect(url({ kind: 'turret', name: 'Turret III' })).toBe('/api/skins/turret_xbow_w.webp');
+    expect(url({ kind: 'city', skin: 6000010 })).toBe('/api/skins/6000010.png');
+    expect(['city', 'resource', 'custom'].map((kind) => skinOf({ kind }))).toEqual([
+      null,
+      null,
+      null,
+    ]);
+  });
+});
+
 describe('shared links', () => {
+  it('read the skin of a city only when it has one', async () => {
+    const { deserializeState } = await import('../../app/static/js/urlState.js');
+    const { blocks } = deserializeState('v=2&b=C2.3klmy@a,a;C2@c,c;F1@1,2');
+    expect(blocks.map((b) => b.skin)).toEqual([6000010, undefined, undefined]);
+  });
+
   it('still opens links written before the shorter v2 encoding', async () => {
     const { expandHash, deserializeState } = await import('../../app/static/js/urlState.js');
     // Old links escaped the label twice and "@", "," and ";" once

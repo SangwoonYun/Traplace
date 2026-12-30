@@ -3,7 +3,7 @@
  * URL serialization for app state.
  *
  * Encodes/decodes:
- *  - Blocks (kind/size/cell position; optional city label)
+ *  - Blocks (kind/size/cell position; optional city label and skin)
  *  - Red tiles (userPaint) using row-wise RLE with base-36
  *
  * Public API:
@@ -172,7 +172,7 @@ function decodeRed(str, useBase36) {
  * Convert current state → compact querystring (hash payload).
  * Format (v=2):
  *   v=2
- *   b=<tokens>;...   where token = Code + size36 + '@' + cx36 + ',' + cy36 [+ '~' + encodeLabel(label)]
+ *   b=<tokens>;...   where token = Code + size36 [+ '.' + skin36] + '@' + cx36 + ',' + cy36 [+ '~' + encodeLabel(label)]
  *   r=<RLE base36>
  * @returns {string}
  */
@@ -196,7 +196,8 @@ export function serializeState() {
         token = `${code}${w36}x${h36}@${cx36},${cy36}`;
       } else {
         const size36 = toB36(b.size);
-        token = `${code}${size36}@${cx36},${cy36}`;
+        const skin = b.skin ? `.${toB36(b.skin)}` : '';
+        token = `${code}${size36}${skin}@${cx36},${cy36}`;
       }
 
       // Persist city and custom block labels only when truly custom (avoid saving defaults).
@@ -295,7 +296,7 @@ export function deserializeState(qs) {
     }
 
     const code = head[0];
-    const sizeRaw = head.slice(1);
+    const [sizeRaw, skinRaw] = head.slice(1).split('.');
 
     const [cxStr, cyStr] = tail.split(',');
     const cx = isV2 ? parseInt(cxStr, 36) : parseInt(cxStr, 10) || 0;
@@ -307,6 +308,8 @@ export function deserializeState(qs) {
     if (kind === 'block') {
       kind = 'custom';
     }
+
+    const skin = kind === 'city' && skinRaw ? parseInt(skinRaw, 36) : undefined;
 
     // Custom blocks use WxH format
     if (kind === 'custom' && sizeRaw.includes('x')) {
@@ -330,7 +333,7 @@ export function deserializeState(qs) {
       if (kind === 'custom') {
         blocks.push({ kind, width: size, height: size, size, cx, cy, label, fontSize, wordWrap });
       } else {
-        blocks.push({ kind, size, cx, cy, label, fontSize, wordWrap });
+        blocks.push({ kind, size, cx, cy, label, fontSize, wordWrap, skin });
       }
     }
   }

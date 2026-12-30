@@ -34,6 +34,7 @@ import {
 import { state, cellPx, refreshCellPx, blockByEl, BASE_CELLS_X, BASE_CELLS_Y } from './state.js';
 import { setupActions, setTitles } from './actions.js';
 import { setupAllianceImport } from './allianceImport.js';
+import { setupSkins } from './skins.js';
 import { initHistoryWithCurrent } from './history.js';
 import {
   detectPreferredLang,
@@ -198,6 +199,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         null,
         it.fontSize,
         it.wordWrap,
+        it.skin,
       );
 
       // Restore city and custom block labels if present
@@ -238,6 +240,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   setupCoordJump();
   setupActions();
   setupAllianceImport();
+  setupSkins();
   setupRemoteControl();
   initContextMenu();
 

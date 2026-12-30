@@ -55,6 +55,7 @@ export const worldCells = { cols: BASE_CELLS_X, rows: BASE_CELLS_Y };
  * @property {string} [name] Landmark name with its Roman numeral
  * @property {number} [fontSize]
  * @property {boolean} [wordWrap]
+ * @property {number} [skin] City skin id (imported alliances only)
  */
 
 /** O(1) element → block index. Registered by createBlock, cleared by deleteBlock. */
