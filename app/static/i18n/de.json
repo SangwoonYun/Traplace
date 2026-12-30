@@ -52,6 +52,16 @@
     "turret": "Turm",
     "fortress": "Festung",
     "sanctuary": "Heiligtum",
+    "outpost": {
+      "builder": "Baugilde",
+      "scholar": "Gelehrtenturm",
+      "drill": "Übungslager",
+      "harvest": "Erntealtar",
+      "forager": "Sammlerhain",
+      "frontier": "Grenzhütte",
+      "arsenal": "Arsenal",
+      "armory": "Rüstkammer"
+    },
     "turret_directions": ["Süd", "West", "Ost", "Nord"]
   },
   "alert": {

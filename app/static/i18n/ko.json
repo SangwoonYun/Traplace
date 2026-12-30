@@ -52,6 +52,16 @@
     "turret": "포탑",
     "fortress": "성채",
     "sanctuary": "유적",
+    "outpost": {
+      "builder": "건설소",
+      "scholar": "연구소",
+      "drill": "훈련 캠프",
+      "harvest": "풍작의 제단",
+      "forager": "채집 제단",
+      "frontier": "원정 캠프",
+      "arsenal": "무기 창고",
+      "armory": "방어구 창고"
+    },
     "turret_directions": ["남부", "서부", "동부", "북부"]
   },
   "alert": {

@@ -52,6 +52,16 @@
     "turret": "タレット",
     "fortress": "要塞",
     "sanctuary": "聖域",
+    "outpost": {
+      "builder": "建設所",
+      "scholar": "科学研究所",
+      "drill": "訓練所",
+      "harvest": "豊穣の祭壇",
+      "forager": "採集祭壇",
+      "frontier": "出征キャンプ",
+      "arsenal": "武器庫",
+      "armory": "防具庫"
+    },
     "turret_directions": ["南部", "西部", "東部", "北部"]
   },
   "alert": {

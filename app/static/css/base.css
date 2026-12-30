@@ -59,6 +59,8 @@
   --fortress-border: #6a1b9a;
   --sanctuary-bg: #f3e5f5;
   --sanctuary-border: #7b1fa2;
+  --outpost-bg: #ffe0b2;
+  --outpost-border: #e65100;
 
   /* World / Zoom */
   --world-w: 1200px; /* Updated dynamically by JS */

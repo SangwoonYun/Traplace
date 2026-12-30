@@ -73,6 +73,11 @@ function applyBlockStyle(b, invalid) {
       el.style.borderColor = 'var(--sanctuary-border)';
       return;
 
+    case 'outpost':
+      el.style.background = 'var(--outpost-bg)';
+      el.style.borderColor = 'var(--outpost-border)';
+      return;
+
     case 'block':
       if (b.size === 1 || b.size === 2 || b.size === 3) {
         el.style.background = 'var(--block123-bg)';
@@ -254,7 +259,7 @@ function finishEditLabel(blockEl, cancel) {
  * ------------------------------------------- */
 /**
  * Create a new block element and register it in state.
- * @param {'hq'|'flag'|'trap'|'city'|'resource'|'block'|'custom'|'castle'|'turret'|'fortress'|'sanctuary'} kind
+ * @param {'hq'|'flag'|'trap'|'city'|'resource'|'block'|'custom'|'castle'|'turret'|'fortress'|'sanctuary'|'outpost'} kind
  * @param {number} size - For square blocks; ignored for custom blocks
  * @param {number} left
  * @param {number} top

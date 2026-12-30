@@ -154,11 +154,12 @@ document.addEventListener('DOMContentLoaded', async () => {
   state._restoring = true;
   const c = cellPx();
   for (const { kind, size, cx, cy, name } of WORLD_LAYOUT) {
-    createBlock(kind, size, cx * c, cy * c, undefined, undefined, true, name);
+    const wrap = kind === 'outpost'; // long names on a small block
+    createBlock(kind, size, cx * c, cy * c, undefined, undefined, true, name, 14, wrap);
   }
   state._restoring = false;
 
-  // Apply i18n to the newly created blocks (castle, turret, fortress, sanctuary)
+  // Apply i18n to the newly created blocks (castle, turret, fortress, sanctuary, outpost)
   updateBlockLabelsForLocale(state);
 
   /* ---------------------------------------------

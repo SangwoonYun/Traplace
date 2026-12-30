@@ -52,6 +52,16 @@
     "turret": "Taret",
     "fortress": "Kale",
     "sanctuary": "Mabet",
+    "outpost": {
+      "builder": "İnşaatçılar Loncası",
+      "scholar": "Bilgin Kulesi",
+      "drill": "Talim Kampı",
+      "harvest": "Hasat Sunağı",
+      "forager": "Toplayıcı Korusu",
+      "frontier": "Sınır Kulübesi",
+      "arsenal": "Cephanelik",
+      "armory": "Zırhhane"
+    },
     "turret_directions": ["Güney", "Batı", "Doğu", "Kuzey"]
   },
   "alert": {

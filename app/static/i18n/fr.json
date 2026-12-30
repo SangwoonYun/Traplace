@@ -52,6 +52,16 @@
     "turret": "Tourelle",
     "fortress": "Forteresse",
     "sanctuary": "Sanctuaire",
+    "outpost": {
+      "builder": "Guilde des bâtisseurs",
+      "scholar": "Tour de l'érudit",
+      "drill": "Camp d'entraînement",
+      "harvest": "Autel des moissons",
+      "forager": "Bosquet du cueilleur",
+      "frontier": "Pavillon frontalier",
+      "arsenal": "Arsenal",
+      "armory": "Armurerie"
+    },
     "turret_directions": ["Sud", "Ouest", "Est", "Nord"]
   },
   "alert": {

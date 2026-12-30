@@ -52,6 +52,16 @@
     "turret": "Torreta",
     "fortress": "Fortaleza",
     "sanctuary": "Santuario",
+    "outpost": {
+      "builder": "Gremio de Constructores",
+      "scholar": "Torre del Erudito",
+      "drill": "Campo de Instrucción",
+      "harvest": "Altar de la Cosecha",
+      "forager": "Arboleda del Recolector",
+      "frontier": "Refugio Fronterizo",
+      "arsenal": "Arsenal",
+      "armory": "Armería"
+    },
     "turret_directions": ["Sur", "Oeste", "Este", "Norte"]
   },
   "alert": {

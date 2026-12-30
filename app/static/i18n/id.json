@@ -52,6 +52,16 @@
     "turret": "Menara",
     "fortress": "Benteng",
     "sanctuary": "Tempat Suci",
+    "outpost": {
+      "builder": "Serikat Pembangun",
+      "scholar": "Menara Cendekiawan",
+      "drill": "Kamp Latihan",
+      "harvest": "Altar Panen",
+      "forager": "Hutan Pengumpul",
+      "frontier": "Pondok Perbatasan",
+      "arsenal": "Arsenal",
+      "armory": "Gudang Zirah"
+    },
     "turret_directions": ["Selatan", "Barat", "Timur", "Utara"]
   },
   "alert": {

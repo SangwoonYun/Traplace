@@ -52,6 +52,16 @@
     "turret": "Wieżyczka",
     "fortress": "Forteca",
     "sanctuary": "Sanktuarium",
+    "outpost": {
+      "builder": "Gildia Budowniczych",
+      "scholar": "Wieża Uczonego",
+      "drill": "Obóz Szkoleniowy",
+      "harvest": "Ołtarz Żniw",
+      "forager": "Gaj Zbieracza",
+      "frontier": "Chata Pogranicza",
+      "arsenal": "Arsenał",
+      "armory": "Zbrojownia"
+    },
     "turret_directions": ["Południe", "Zachód", "Wschód", "Północ"]
   },
   "alert": {

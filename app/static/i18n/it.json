@@ -52,6 +52,16 @@
     "turret": "Torretta",
     "fortress": "Fortezza",
     "sanctuary": "Santuario",
+    "outpost": {
+      "builder": "Gilda dei Costruttori",
+      "scholar": "Torre dello Studioso",
+      "drill": "Campo di Addestramento",
+      "harvest": "Altare del Raccolto",
+      "forager": "Bosco del Raccoglitore",
+      "frontier": "Rifugio di Frontiera",
+      "arsenal": "Arsenale",
+      "armory": "Armeria"
+    },
     "turret_directions": ["Sud", "Ovest", "Est", "Nord"]
   },
   "alert": {

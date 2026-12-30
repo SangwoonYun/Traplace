@@ -52,6 +52,16 @@
     "turret": "Turret",
     "fortress": "Fortress",
     "sanctuary": "Sanctuary",
+    "outpost": {
+      "builder": "Builder's Guild",
+      "scholar": "Scholar's Tower",
+      "drill": "Drill Camp",
+      "harvest": "Harvest Altar",
+      "forager": "Forager Grove",
+      "frontier": "Frontier Lodge",
+      "arsenal": "Arsenal",
+      "armory": "Armory"
+    },
     "turret_directions": ["South", "West", "East", "North"]
   },
   "alert": {
