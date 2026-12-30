@@ -20,6 +20,11 @@
       "lang": "Language",
       "home": "Go to center"
     },
+    "zoom": {
+      "title": "Zoom",
+      "fitWidth": "Fit width",
+      "fitPage": "Fit page"
+    },
     "trash": {
       "label": "Drag here to delete",
       "title": "Drag a block into this area to delete it"

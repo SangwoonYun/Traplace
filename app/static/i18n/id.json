@@ -20,6 +20,11 @@
       "home": "Kembali ke tengah",
       "import": "Impor PNG"
     },
+    "zoom": {
+      "title": "Zoom",
+      "fitWidth": "Sesuaikan lebar",
+      "fitPage": "Sesuaikan halaman"
+    },
     "trash": {
       "label": "Seret ke sini untuk menghapus",
       "title": "Seret blok ke area ini untuk menghapusnya"

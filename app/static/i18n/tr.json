@@ -20,6 +20,11 @@
       "home": "Merkeze git",
       "import": "PNG içe aktar"
     },
+    "zoom": {
+      "title": "Yakınlaştırma",
+      "fitWidth": "Genişliğe sığdır",
+      "fitPage": "Sayfaya sığdır"
+    },
     "trash": {
       "label": "Silmek için buraya sürükle",
       "title": "Bir bloğu bu alana sürükleyerek silin"

@@ -20,6 +20,11 @@
       "lang": "Sprache",
       "home": "Zur Mitte"
     },
+    "zoom": {
+      "title": "Zoom",
+      "fitWidth": "An Breite anpassen",
+      "fitPage": "An Seite anpassen"
+    },
     "trash": {
       "label": "Hierher ziehen, um zu löschen",
       "title": "Ziehe einen Block in diesen Bereich, um ihn zu löschen"

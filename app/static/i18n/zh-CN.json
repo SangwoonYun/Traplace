@@ -20,6 +20,11 @@
       "lang": "语言",
       "home": "回到中心"
     },
+    "zoom": {
+      "title": "缩放",
+      "fitWidth": "适合宽度",
+      "fitPage": "适合页面"
+    },
     "trash": {
       "label": "拖到这里删除",
       "title": "将方块拖到此区域以删除"

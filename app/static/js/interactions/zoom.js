@@ -4,11 +4,12 @@
  * - Ctrl/⌘ + Wheel: zoom with ~5% steps (½ sensitivity)
  * - Two-finger pinch: zoom (½ sensitivity)
  * - Keeps the pointer/pinch center fixed by adjusting scroll position
+ * - Zoom menu on the badge: fit width, fit page and fixed levels
  * - Zooms out until the whole world fits the screen, and centers it there
  */
 
 import { state, cellPx, worldCells } from '../state.js';
-import { viewport, world, rot, trash } from '../dom.js';
+import { viewport, world, rot, trash, badgeZoom, zoomMenu } from '../dom.js';
 import { clamp } from '../transform.js';
 import { updateBadge } from '../render.js';
 
@@ -33,11 +34,11 @@ function visibleBox() {
   return { left: r.left, top, width: viewport.clientWidth, height };
 }
 
-/** Zoom at which the whole world (a square standing on its corner) just fits. */
-function fitZoom() {
+/** Zooms at which the world (a square standing on its corner) fits the width, or entirely. */
+function fitZooms() {
   const { width, height } = visibleBox();
   const diagonal = (worldCells.cols + worldCells.rows) * cellPx() * Math.SQRT1_2;
-  return Math.min(width, height) / diagonal;
+  return { width: width / diagonal, page: Math.min(width, height) / diagonal };
 }
 
 /** Scroll the center of the world to the center of the visible box. */
@@ -56,7 +57,7 @@ function centerWorld() {
  * @param {() => void} expand
  */
 function setZoom(newZoom, pivotClientX, pivotClientY, expand) {
-  const minZoom = fitZoom();
+  const minZoom = fitZooms().page;
   newZoom = clamp(newZoom, minZoom, ZOOM_MAX);
   if (newZoom === state.zoom) return;
 
@@ -108,10 +109,42 @@ function setZoom(newZoom, pivotClientX, pivotClientY, expand) {
 }
 
 /**
- * Wire up zoom handlers (wheel + pinch).
+ * Open the zoom menu from the badge and apply the chosen level.
+ * @param {() => void} expand
+ */
+function setupZoomMenu(expand) {
+  const show = (on) => {
+    zoomMenu.hidden = !on;
+    badgeZoom.setAttribute('aria-expanded', String(on));
+  };
+
+  badgeZoom.addEventListener('click', () => show(zoomMenu.hidden));
+  document.addEventListener('pointerdown', (e) => {
+    if (!zoomMenu.contains(e.target) && !badgeZoom.contains(e.target)) show(false);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') show(false);
+  });
+
+  zoomMenu.addEventListener('click', (e) => {
+    const level = e.target.closest('button')?.dataset.zoom;
+    if (!level) return;
+    show(false);
+
+    const box = visibleBox();
+    const fit = fitZooms()[level];
+    setZoom(fit ?? Number(level), box.left + box.width / 2, box.top + box.height / 2, expand);
+    if (fit) centerWorld();
+  });
+}
+
+/**
+ * Wire up zoom handlers (wheel + pinch + menu).
  * @param {() => void} expand Callback to attempt auto-expansion when near edges
  */
 export function setupZoom(expand) {
+  setupZoomMenu(expand);
+
   /* ---------------- Ctrl/⌘ + Wheel zoom ---------------- */
   viewport.addEventListener(
     'wheel',

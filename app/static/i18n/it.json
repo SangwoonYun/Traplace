@@ -20,6 +20,11 @@
       "home": "Vai al centro",
       "import": "Importa PNG"
     },
+    "zoom": {
+      "title": "Zoom",
+      "fitWidth": "Adatta alla larghezza",
+      "fitPage": "Adatta alla pagina"
+    },
     "trash": {
       "label": "Trascina qui per eliminare",
       "title": "Trascina un blocco in quest'area per eliminarlo"

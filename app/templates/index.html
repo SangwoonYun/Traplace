@@ -425,7 +425,29 @@
           </button>
           <span id="badgeCoord" class="badge-coord-text" title="Click to jump to coordinates">x:-, y:-</span>
           <input id="badgeInput" class="badge-coord-input" type="text" style="display: none;" placeholder="x, y" />
-          <span id="badgeZoom" aria-live="polite">100%</span>
+          <button
+            id="badgeZoom"
+            class="badge-zoom-btn"
+            type="button"
+            data-i18n-aria="title:ui.zoom.title"
+            title="Zoom"
+            aria-haspopup="true"
+            aria-expanded="false"
+            aria-controls="zoomMenu"
+            aria-live="polite"
+          >
+            100%
+          </button>
+          <div id="zoomMenu" class="zoom-menu" hidden>
+            <button type="button" data-zoom="width" data-i18n="ui.zoom.fitWidth">Fit width</button>
+            <button type="button" data-zoom="page" data-i18n="ui.zoom.fitPage">Fit page</button>
+            <hr />
+            <button type="button" data-zoom="0.1">10%</button>
+            <button type="button" data-zoom="0.25">25%</button>
+            <button type="button" data-zoom="0.5">50%</button>
+            <button type="button" data-zoom="1">100%</button>
+            <button type="button" data-zoom="2">200%</button>
+          </div>
         </div>
       </div>
     </main>

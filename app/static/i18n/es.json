@@ -20,6 +20,11 @@
       "lang": "Idioma",
       "home": "Ir al centro"
     },
+    "zoom": {
+      "title": "Zoom",
+      "fitWidth": "Ajustar al ancho",
+      "fitPage": "Ajustar a la página"
+    },
     "trash": {
       "label": "Arrastra aquí para eliminar",
       "title": "Arrastra un bloque a esta zona para eliminarlo"
