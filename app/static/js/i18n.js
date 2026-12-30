@@ -300,6 +300,23 @@ export function t(path, label = null) {
   return cur;
 }
 
+const NAMED_KINDS = new Set([
+  'hq',
+  'flag',
+  'trap',
+  'city',
+  'resource',
+  'castle',
+  'turret',
+  'fortress',
+  'sanctuary',
+]);
+
+/** Default label for a block: localized name, or "N×N" for generic blocks. */
+export function defaultLabel(kind, size) {
+  return NAMED_KINDS.has(kind) ? t(`palette.${kind}`) : `${size}×${size}`;
+}
+
 /** @returns {string} current language code */
 export function currentLang() {
   return CUR_LANG;
@@ -468,24 +485,10 @@ export function applyI18nToDOM() {
  * - Non-editable labels are always replaced with current default.
  * - City labels: keep user-edited labels (b.customLabel === true).
  *   Replace only when the label is empty or looks like a previous default.
- * @param {{blocks?: Array<{el?:HTMLElement, kind:string, size:number, customLabel?:boolean}>}} state
+ * @param {{blocks?: Array<{el?:HTMLElement, kind:string, size:number, name?:string, customLabel?:boolean}>}} state
  */
 export function updateBlockLabelsForLocale(state) {
   if (!state?.blocks) return;
-
-  const defaultTextFor = (kind, size, currentLabel = null) => {
-    if (kind === 'hq') return t('palette.hq');
-    if (kind === 'flag') return t('palette.flag');
-    if (kind === 'trap') return t('palette.trap');
-    if (kind === 'city') return t('palette.city');
-    if (kind === 'resource') return t('palette.resource');
-    if (kind === 'castle') return t('palette.castle');
-    if (kind === 'turret') return t('palette.turret', currentLabel);
-    if (kind === 'fortress') return t('palette.fortress', currentLabel);
-    if (kind === 'sanctuary') return t('palette.sanctuary', currentLabel);
-    if (kind === 'block') return `${size}×${size}`;
-    return '';
-  };
 
   // Defaults we want to auto-replace on locale switch (all palette.city translations)
   const PREV_DEFAULTS = new Set([
@@ -505,79 +508,20 @@ export function updateBlockLabelsForLocale(state) {
     'Kota', // id
   ]);
 
-  // Update turret labels specifically
-  if (window.__turrets) {
-    const turretRomans = {
-      turret1: 'I',
-      turret2: 'II',
-      turret3: 'III',
-      turret4: 'IV',
-    };
-
-    for (const [key, el] of Object.entries(window.__turrets)) {
-      const labelEl = el?.querySelector?.('.label');
-      if (labelEl) {
-        const roman = turretRomans[key];
-        labelEl.textContent = t('palette.turret', `Turret ${roman}`);
-      }
-    }
-  }
-
-  // Update fortress labels if they exist
-  if (window.__fortresses) {
-    const fortressRomans = {
-      fortress1: 'I',
-      fortress2: 'II',
-      fortress3: 'III',
-      fortress4: 'IV',
-    };
-
-    for (const [key, el] of Object.entries(window.__fortresses)) {
-      const labelEl = el?.querySelector?.('.label');
-      if (labelEl) {
-        const roman = fortressRomans[key];
-        labelEl.textContent = t('palette.fortress', `Fortress ${roman}`);
-      }
-    }
-  }
-
-  // Update sanctuary labels if they exist
-  if (window.__sanctuaries) {
-    const sanctuaryRomans = {
-      sanctuary1: 'I',
-      sanctuary2: 'II',
-      sanctuary3: 'III',
-      sanctuary4: 'IV',
-      sanctuary5: 'V',
-      sanctuary6: 'VI',
-      sanctuary7: 'VII',
-      sanctuary8: 'VIII',
-      sanctuary9: 'IX',
-      sanctuary10: 'X',
-      sanctuary11: 'XI',
-      sanctuary12: 'XII',
-    };
-
-    for (const [key, el] of Object.entries(window.__sanctuaries)) {
-      const labelEl = el?.querySelector?.('.label');
-      if (labelEl) {
-        const roman = sanctuaryRomans[key];
-        labelEl.textContent = t('palette.sanctuary', `Sanctuary ${roman}`);
-      }
-    }
-  }
-
   for (const b of state.blocks) {
     const labelEl = b.el?.querySelector?.('.label');
     if (!labelEl) continue;
 
-    // Skip turret, fortress, and sanctuary blocks - they're handled separately above
-    if (b.kind === 'turret' || b.kind === 'fortress' || b.kind === 'sanctuary') continue;
+    // Landmarks (turret, fortress, sanctuary) keep their numeral in `b.name`
+    if (b.name) {
+      labelEl.textContent = t(`palette.${b.kind}`, b.name);
+      continue;
+    }
 
     // Custom blocks show a user-given name or "W×H"; neither depends on locale
     if (b.kind === 'custom') continue;
 
-    const next = defaultTextFor(b.kind, b.size);
+    const next = defaultLabel(b.kind, b.size);
 
     if (b.kind === 'city') {
       // Preserve user edits

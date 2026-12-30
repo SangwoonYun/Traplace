@@ -52,6 +52,7 @@ export const worldCells = { cols: BASE_CELLS_X, rows: BASE_CELLS_Y };
  * @property {number} top
  * @property {boolean} [customLabel]
  * @property {boolean} [immutable]
+ * @property {string} [name] Landmark name with its Roman numeral
  * @property {number} [fontSize]
  * @property {boolean} [wordWrap]
  */

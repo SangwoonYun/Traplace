@@ -8,28 +8,13 @@
 
 import { state } from '../state.js';
 import { viewport, rot } from '../dom.js';
+import { safeSetPointerCapture } from './utils.js';
 
 /* ---------------------------------------------
  * Constants
  * ------------------------------------------- */
 
 const PAN_SLOP = 6; // px: start panning after moving beyond this threshold
-
-/* ---------------------------------------------
- * Utilities
- * ------------------------------------------- */
-
-/** Safely call setPointerCapture; returns true if captured, else false. */
-function safeSetPointerCapture(target, pointerId) {
-  if (!target || typeof target.setPointerCapture !== 'function') return false;
-  try {
-    target.setPointerCapture(pointerId);
-    return true;
-  } catch {
-    // Pointer could already be inactive; proceed without capture.
-    return false;
-  }
-}
 
 /* ---------------------------------------------
  * Main

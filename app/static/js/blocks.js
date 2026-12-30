@@ -10,7 +10,7 @@ import { PAINTER_KINDS } from './painter.js';
 import { posToCell } from './transform.js';
 import { queueSaveToURL } from './urlState.js';
 import { saveCheckpoint } from './history.js';
-import { t } from './i18n.js';
+import { t, defaultLabel } from './i18n.js';
 import { onCreateBlock, onDeleteBlock } from './counters.js';
 
 /* ---------------------------------------------
@@ -274,31 +274,7 @@ export function createBlock(
     blockWidth = blockHeight = size;
     el.dataset.size = String(size);
 
-    // Use customName if provided, otherwise use translation or default
-    if (customName) {
-      displayText = customName;
-    } else {
-      displayText =
-        kind === 'hq'
-          ? t('palette.hq')
-          : kind === 'flag'
-            ? t('palette.flag')
-            : kind === 'trap'
-              ? t('palette.trap')
-              : kind === 'city'
-                ? t('palette.city')
-                : kind === 'resource'
-                  ? t('palette.resource')
-                  : kind === 'castle'
-                    ? t('palette.castle')
-                    : kind === 'turret'
-                      ? t('palette.turret')
-                      : kind === 'fortress'
-                        ? t('palette.fortress')
-                        : kind === 'sanctuary'
-                          ? t('palette.sanctuary')
-                          : `${size}×${size}`;
-    }
+    displayText = customName || defaultLabel(kind, size);
   }
 
   el.style.width = `${blockWidth * cell}px`;
@@ -332,7 +308,7 @@ export function createBlock(
 
   rot.appendChild(el);
 
-  /** @type {{el:HTMLElement, kind:string, size:number, left:number, top:number, customLabel:boolean, immutable?:boolean, width?:number, height?:number}} */
+  /** @type {{el:HTMLElement, kind:string, size:number, left:number, top:number, customLabel:boolean, immutable?:boolean, name?:string, width?:number, height?:number}} */
   const b = {
     el,
     kind,
@@ -349,6 +325,9 @@ export function createBlock(
   }
   if (immutable) {
     b.immutable = true;
+  }
+  if (customName) {
+    b.name = customName;
   }
   state.blocks.push(b);
   blockByEl.set(el, b);

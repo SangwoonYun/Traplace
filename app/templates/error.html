@@ -1,0 +1,24 @@
+<!-- File: app/templates/error.html -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ title }} - Kingshot Traplace</title>
+    <link rel="icon" href="{{ asset_url('favicon.ico') }}" />
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        max-width: 32rem;
+        margin: 20vh auto 0;
+        padding: 0 1rem;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>{{ title }}</h1>
+    <p>{{ message }}</p>
+    <p><a href="/">Open Kingshot Traplace</a></p>
+  </body>
+</html>
