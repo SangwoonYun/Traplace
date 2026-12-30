@@ -36,7 +36,7 @@ import { setupActions, setTitles } from './actions.js';
 import { setupAllianceImport } from './allianceImport.js';
 import { setupSkins } from './skins.js';
 import { setupViewToggle } from './viewToggle.js';
-import { btnCoords } from './dom.js';
+import { btnCoords, btnTerrain } from './dom.js';
 import { initHistoryWithCurrent } from './history.js';
 import {
   detectPreferredLang,
@@ -154,11 +154,12 @@ document.addEventListener('DOMContentLoaded', async () => {
   state._restoring = true;
   const c = cellPx();
   for (const { kind, size, cx, cy, name } of WORLD_LAYOUT) {
-    createBlock(kind, size, cx * c, cy * c, undefined, undefined, true, name);
+    const wrap = kind === 'outpost'; // long names on a small block
+    createBlock(kind, size, cx * c, cy * c, undefined, undefined, true, name, 14, wrap);
   }
   state._restoring = false;
 
-  // Apply i18n to the newly created blocks (castle, turret, fortress, sanctuary)
+  // Apply i18n to the newly created blocks (castle, turret, fortress, sanctuary, outpost)
   updateBlockLabelsForLocale(state);
 
   /* ---------------------------------------------
@@ -244,6 +245,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   setupAllianceImport();
   setupSkins();
   setupViewToggle(btnCoords, 'show-coords', 'showCoords');
+  setupViewToggle(btnTerrain, 'show-terrain', 'showTerrain');
   setupRemoteControl();
   initContextMenu();
 

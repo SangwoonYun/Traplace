@@ -5,7 +5,7 @@
  * Pipeline:
  *  1) Determine the cells to show: the traps and their surroundings, or the whole board
  *  2) Compute canvas bbox in projected screen space (matching CSS transform without zoom)
- *  3) Draw grid, red paint, blue paint + outlines, painter dashed areas, blocks + labels
+ *  3) Draw terrain (if shown), grid, red paint, blue paint + outlines, painter dashed areas, blocks + labels
  *  4) Return a PNG Blob
  */
 
@@ -613,6 +613,28 @@ function drawLabel(
   ctx.restore();
 }
 
+/** Terrain as inclusive cell ranges on both axes, stacked from the bottom, as in grid.css. */
+const TERRAIN = [
+  { min: 0, max: 1199, color: '--paint-barren' },
+  { min: 300, max: 899, color: '--paint-plain' },
+  { min: 450, max: 749, color: '--paint-rich' },
+  { min: 552, max: 647, color: '--paint-ruins' },
+];
+
+/** Fill the terrain within the drawn cells. */
+function drawTerrain(ctx, { minx, miny, maxx, maxy }) {
+  const c = cellPx();
+  for (const { min, max, color } of TERRAIN) {
+    const x = Math.max(min, minx);
+    const y = Math.max(min, miny);
+    const w = Math.min(max, maxx) - x + 1;
+    const h = Math.min(max, maxy) - y + 1;
+    if (w <= 0 || h <= 0) continue;
+    ctx.fillStyle = cssVar(color, '#fff');
+    ctx.fillRect(x * c, y * c, w * c, h * c);
+  }
+}
+
 /* ---------------------------------------------
  * Main: PNG export
  * ------------------------------------------- */
@@ -690,6 +712,8 @@ export async function exportPNG() {
     e * effectiveDpr,
     f * effectiveDpr,
   );
+
+  if (isShown('show-terrain')) drawTerrain(ctx, draw);
 
   /* 1) Grid major lines */
   ctx.save();

@@ -20,10 +20,11 @@ export const KIND_REDZONE_RADIUS = {
   castle: 8, // 8 cells from castle edge
   fortress: 27, // 27 cells from fortress edge
   sanctuary: 27, // 27 cells from sanctuary edge
+  outpost: 6, // 6 cells from outpost edge
 };
 
 /** Set of kinds that generate red zone areas. */
-export const REDZONE_KINDS = new Set(['castle', 'fortress', 'sanctuary']);
+export const REDZONE_KINDS = new Set(['castle', 'fortress', 'sanctuary', 'outpost']);
 
 /**
  * Return all cells covered by a given kind centered at (centerCx, centerCy).

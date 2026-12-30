@@ -297,6 +297,12 @@ export function t(path, label = null) {
     }
   }
 
+  // Outposts are named by type and level, e.g. "harvest 1"
+  if (path === 'palette.outpost' && label) {
+    const [type, level] = label.split(' ');
+    return `${cur[type]} Lv.${level}`;
+  }
+
   return cur;
 }
 
@@ -512,7 +518,7 @@ export function updateBlockLabelsForLocale(state) {
     const labelEl = b.el?.querySelector?.('.label');
     if (!labelEl) continue;
 
-    // Landmarks (turret, fortress, sanctuary) keep their numeral in `b.name`
+    // Landmarks (turret, fortress, sanctuary, outpost) keep their numeral or level in `b.name`
     if (b.name) {
       labelEl.textContent = t(`palette.${b.kind}`, b.name);
       continue;

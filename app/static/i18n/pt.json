@@ -15,9 +15,15 @@
       "dist2label": "Medir tempo de movimento",
       "skins": "Mostrar skins",
       "coords": "Mostrar coordenadas das cidades",
+      "terrain": "Mostrar terreno (terras férteis, planícies, terras áridas)",
       "lang": "Idioma",
       "home": "Ir para o centro",
       "import": "Importar PNG"
+    },
+    "zoom": {
+      "title": "Zoom",
+      "fitWidth": "Ajustar à largura",
+      "fitPage": "Ajustar à página"
     },
     "trash": {
       "label": "Arraste aqui para excluir",
@@ -51,6 +57,16 @@
     "turret": "Torre",
     "fortress": "Fortaleza",
     "sanctuary": "Santuário",
+    "outpost": {
+      "builder": "Guilda dos Construtores",
+      "scholar": "Torre do Erudito",
+      "drill": "Campo de Treino",
+      "harvest": "Altar da Colheita",
+      "forager": "Bosque do Coletor",
+      "frontier": "Alojamento da Fronteira",
+      "arsenal": "Arsenal",
+      "armory": "Armaria"
+    },
     "turret_directions": ["Sul", "Oeste", "Leste", "Norte"]
   },
   "alert": {

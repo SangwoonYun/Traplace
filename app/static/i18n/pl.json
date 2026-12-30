@@ -15,9 +15,15 @@
       "dist2label": "Zmierz czas ruchu",
       "skins": "Pokaż skórki",
       "coords": "Pokaż współrzędne miast",
+      "terrain": "Pokaż teren (żyzne ziemie, równiny, pustkowia)",
       "lang": "Język",
       "home": "Przejdź do środka",
       "import": "Importuj PNG"
+    },
+    "zoom": {
+      "title": "Powiększenie",
+      "fitWidth": "Dopasuj do szerokości",
+      "fitPage": "Dopasuj do strony"
     },
     "trash": {
       "label": "Przeciągnij tutaj, aby usunąć",
@@ -51,6 +57,16 @@
     "turret": "Wieżyczka",
     "fortress": "Forteca",
     "sanctuary": "Sanktuarium",
+    "outpost": {
+      "builder": "Gildia Budowniczych",
+      "scholar": "Wieża Uczonego",
+      "drill": "Obóz Szkoleniowy",
+      "harvest": "Ołtarz Żniw",
+      "forager": "Gaj Zbieracza",
+      "frontier": "Chata Pogranicza",
+      "arsenal": "Arsenał",
+      "armory": "Zbrojownia"
+    },
     "turret_directions": ["Południe", "Zachód", "Wschód", "Północ"]
   },
   "alert": {

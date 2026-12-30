@@ -16,8 +16,14 @@
       "dist2label": "测量移动时间",
       "skins": "显示皮肤",
       "coords": "显示城市坐标",
+      "terrain": "显示地形（沃土、平原、荒地）",
       "lang": "语言",
       "home": "回到中心"
+    },
+    "zoom": {
+      "title": "缩放",
+      "fitWidth": "适合宽度",
+      "fitPage": "适合页面"
     },
     "trash": {
       "label": "拖到这里删除",
@@ -51,6 +57,16 @@
     "turret": "炮塔",
     "fortress": "要塞",
     "sanctuary": "圣所",
+    "outpost": {
+      "builder": "建筑所",
+      "scholar": "研究所",
+      "drill": "训练营",
+      "harvest": "丰收祭坛",
+      "forager": "采集祭坛",
+      "frontier": "远征营地",
+      "arsenal": "武器库",
+      "armory": "防具库"
+    },
     "turret_directions": ["南部", "西部", "东部", "北部"]
   },
   "alert": {

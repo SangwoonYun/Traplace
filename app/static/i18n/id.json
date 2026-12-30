@@ -15,9 +15,15 @@
       "dist2label": "Ukur waktu perpindahan",
       "skins": "Tampilkan skin",
       "coords": "Tampilkan koordinat kota",
+      "terrain": "Tampilkan medan (tanah subur, dataran, tanah tandus)",
       "lang": "Bahasa",
       "home": "Kembali ke tengah",
       "import": "Impor PNG"
+    },
+    "zoom": {
+      "title": "Zoom",
+      "fitWidth": "Sesuaikan lebar",
+      "fitPage": "Sesuaikan halaman"
     },
     "trash": {
       "label": "Seret ke sini untuk menghapus",
@@ -51,6 +57,16 @@
     "turret": "Menara",
     "fortress": "Benteng",
     "sanctuary": "Tempat Suci",
+    "outpost": {
+      "builder": "Serikat Pembangun",
+      "scholar": "Menara Cendekiawan",
+      "drill": "Kamp Latihan",
+      "harvest": "Altar Panen",
+      "forager": "Hutan Pengumpul",
+      "frontier": "Pondok Perbatasan",
+      "arsenal": "Arsenal",
+      "armory": "Gudang Zirah"
+    },
     "turret_directions": ["Selatan", "Barat", "Timur", "Utara"]
   },
   "alert": {

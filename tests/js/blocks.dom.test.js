@@ -353,3 +353,29 @@ describe('shared links', () => {
     await expect(expandHash(v3.slice(0, -20))).rejects.toThrow();
   });
 });
+
+describe('outposts', () => {
+  it('are on the map at their game coordinates, named by type and level', async () => {
+    const { WORLD_LAYOUT } = await import('../../app/static/js/worldBlocks.js');
+    const outposts = WORLD_LAYOUT.filter((b) => b.kind === 'outpost');
+    expect(outposts).toHaveLength(74);
+    expect(new Set(outposts.map(({ cx, cy }) => `${cx},${cy}`)).size).toBe(74);
+    // Harvest Altar at X1068, Y237 in the game
+    expect(outposts).toContainEqual({
+      kind: 'outpost',
+      size: 3,
+      cx: 237,
+      cy: 1068,
+      name: 'harvest 1',
+    });
+
+    const { readFileSync, readdirSync } = await import('node:fs');
+    const { resolve } = await import('node:path');
+    const dir = resolve(import.meta.dirname, '../../app/static/i18n');
+    const types = new Set(outposts.map((b) => b.name.split(' ')[0]));
+    for (const file of readdirSync(dir).filter((f) => !f.startsWith('legal_'))) {
+      const { palette } = JSON.parse(readFileSync(resolve(dir, file), 'utf-8'));
+      expect(new Set(Object.keys(palette.outpost)), file).toEqual(types);
+    }
+  });
+});

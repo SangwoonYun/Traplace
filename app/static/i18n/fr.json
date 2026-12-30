@@ -16,8 +16,14 @@
       "dist2label": "Mesurer le temps de déplacement",
       "skins": "Afficher les skins",
       "coords": "Afficher les coordonnées des villes",
+      "terrain": "Afficher le terrain (terres fertiles, plaines, terres arides)",
       "lang": "Langue",
       "home": "Aller au centre"
+    },
+    "zoom": {
+      "title": "Zoom",
+      "fitWidth": "Ajuster à la largeur",
+      "fitPage": "Ajuster à la page"
     },
     "trash": {
       "label": "Faites glisser ici pour supprimer",
@@ -51,6 +57,16 @@
     "turret": "Tourelle",
     "fortress": "Forteresse",
     "sanctuary": "Sanctuaire",
+    "outpost": {
+      "builder": "Guilde des bâtisseurs",
+      "scholar": "Tour de l'érudit",
+      "drill": "Camp d'entraînement",
+      "harvest": "Autel des moissons",
+      "forager": "Bosquet du cueilleur",
+      "frontier": "Pavillon frontalier",
+      "arsenal": "Arsenal",
+      "armory": "Armurerie"
+    },
     "turret_directions": ["Sud", "Ouest", "Est", "Nord"]
   },
   "alert": {

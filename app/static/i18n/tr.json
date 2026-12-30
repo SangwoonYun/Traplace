@@ -15,9 +15,15 @@
       "dist2label": "Hareket süresini ölç",
       "skins": "Görünümleri göster",
       "coords": "Şehir koordinatlarını göster",
+      "terrain": "Araziyi göster (verimli topraklar, ovalar, çorak topraklar)",
       "lang": "Dil",
       "home": "Merkeze git",
       "import": "PNG içe aktar"
+    },
+    "zoom": {
+      "title": "Yakınlaştırma",
+      "fitWidth": "Genişliğe sığdır",
+      "fitPage": "Sayfaya sığdır"
     },
     "trash": {
       "label": "Silmek için buraya sürükle",
@@ -51,6 +57,16 @@
     "turret": "Taret",
     "fortress": "Kale",
     "sanctuary": "Mabet",
+    "outpost": {
+      "builder": "İnşaatçılar Loncası",
+      "scholar": "Bilgin Kulesi",
+      "drill": "Talim Kampı",
+      "harvest": "Hasat Sunağı",
+      "forager": "Toplayıcı Korusu",
+      "frontier": "Sınır Kulübesi",
+      "arsenal": "Cephanelik",
+      "armory": "Zırhhane"
+    },
     "turret_directions": ["Güney", "Batı", "Doğu", "Kuzey"]
   },
   "alert": {

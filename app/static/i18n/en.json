@@ -16,8 +16,14 @@
       "dist2label": "Measure move time",
       "skins": "Show skins",
       "coords": "Show city coordinates",
+      "terrain": "Show terrain (Fertile Land, Plains, Badlands)",
       "lang": "Language",
       "home": "Go to center"
+    },
+    "zoom": {
+      "title": "Zoom",
+      "fitWidth": "Fit width",
+      "fitPage": "Fit page"
     },
     "trash": {
       "label": "Drag here to delete",
@@ -51,6 +57,16 @@
     "turret": "Turret",
     "fortress": "Fortress",
     "sanctuary": "Sanctuary",
+    "outpost": {
+      "builder": "Builder's Guild",
+      "scholar": "Scholar's Tower",
+      "drill": "Drill Camp",
+      "harvest": "Harvest Altar",
+      "forager": "Forager Grove",
+      "frontier": "Frontier Lodge",
+      "arsenal": "Arsenal",
+      "armory": "Armory"
+    },
     "turret_directions": ["South", "West", "East", "North"]
   },
   "alert": {

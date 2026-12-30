@@ -16,8 +16,14 @@
       "dist2label": "測量移動時間",
       "skins": "顯示外觀",
       "coords": "顯示城市座標",
+      "terrain": "顯示地形（沃土、平原、荒地）",
       "lang": "語言",
       "home": "返回中心"
+    },
+    "zoom": {
+      "title": "縮放",
+      "fitWidth": "符合寬度",
+      "fitPage": "符合頁面"
     },
     "trash": {
       "label": "拖曳至此刪除",
@@ -51,6 +57,16 @@
     "turret": "炮塔",
     "fortress": "要塞",
     "sanctuary": "聖所",
+    "outpost": {
+      "builder": "建築所",
+      "scholar": "研究所",
+      "drill": "訓練營",
+      "harvest": "豐收祭壇",
+      "forager": "採集祭壇",
+      "frontier": "遠征營地",
+      "arsenal": "武器庫",
+      "armory": "防具庫"
+    },
     "turret_directions": ["南部", "西部", "東部", "北部"]
   },
   "alert": {

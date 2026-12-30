@@ -492,7 +492,9 @@ body {
 }
 
 .home-btn,
-.trap-btn {
+.trap-btn,
+.badge-zoom-btn,
+.zoom-menu button {
   appearance: none;
   border: 0;
   background: transparent;
@@ -505,7 +507,9 @@ body {
 }
 
 .home-btn:hover,
-.trap-btn:hover {
+.trap-btn:hover,
+.badge-zoom-btn:hover,
+.zoom-menu button:hover {
   background: rgba(255, 255, 255, 0.12);
 }
 
@@ -513,6 +517,39 @@ body {
 .trap-btn:active {
   background: rgba(255, 255, 255, 0.18);
   transform: translateY(1px);
+}
+
+.badge-zoom-btn,
+.zoom-menu button {
+  font: inherit;
+}
+
+.zoom-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 4px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.9);
+}
+
+.zoom-menu[hidden] {
+  display: none;
+}
+
+.zoom-menu button {
+  padding: 6px 12px;
+  text-align: start;
+  white-space: nowrap;
+}
+
+.zoom-menu hr {
+  width: 100%;
+  margin: 4px 0;
+  border: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
 }
 
 .badge-coord-text {

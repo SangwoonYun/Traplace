@@ -16,8 +16,14 @@
       "dist2label": "Medir tiempo de movimiento",
       "skins": "Mostrar aspectos",
       "coords": "Mostrar coordenadas de las ciudades",
+      "terrain": "Mostrar terreno (tierras fértiles, llanuras, páramos)",
       "lang": "Idioma",
       "home": "Ir al centro"
+    },
+    "zoom": {
+      "title": "Zoom",
+      "fitWidth": "Ajustar al ancho",
+      "fitPage": "Ajustar a la página"
     },
     "trash": {
       "label": "Arrastra aquí para eliminar",
@@ -51,6 +57,16 @@
     "turret": "Torreta",
     "fortress": "Fortaleza",
     "sanctuary": "Santuario",
+    "outpost": {
+      "builder": "Gremio de Constructores",
+      "scholar": "Torre del Erudito",
+      "drill": "Campo de Instrucción",
+      "harvest": "Altar de la Cosecha",
+      "forager": "Arboleda del Recolector",
+      "frontier": "Refugio Fronterizo",
+      "arsenal": "Arsenal",
+      "armory": "Armería"
+    },
     "turret_directions": ["Sur", "Oeste", "Este", "Norte"]
   },
   "alert": {

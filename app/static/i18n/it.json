@@ -15,9 +15,15 @@
       "dist2label": "Misura il tempo di movimento",
       "skins": "Mostra skin",
       "coords": "Mostra le coordinate delle città",
+      "terrain": "Mostra il terreno (terre fertili, pianure, terre aride)",
       "lang": "Lingua",
       "home": "Vai al centro",
       "import": "Importa PNG"
+    },
+    "zoom": {
+      "title": "Zoom",
+      "fitWidth": "Adatta alla larghezza",
+      "fitPage": "Adatta alla pagina"
     },
     "trash": {
       "label": "Trascina qui per eliminare",
@@ -51,6 +57,16 @@
     "turret": "Torretta",
     "fortress": "Fortezza",
     "sanctuary": "Santuario",
+    "outpost": {
+      "builder": "Gilda dei Costruttori",
+      "scholar": "Torre dello Studioso",
+      "drill": "Campo di Addestramento",
+      "harvest": "Altare del Raccolto",
+      "forager": "Bosco del Raccoglitore",
+      "frontier": "Rifugio di Frontiera",
+      "arsenal": "Arsenale",
+      "armory": "Armeria"
+    },
     "turret_directions": ["Sud", "Ovest", "Est", "Nord"]
   },
   "alert": {

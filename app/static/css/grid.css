@@ -24,6 +24,28 @@
   background-color: var(--bg);
 }
 
+/* Lines this dense would only be a gray haze */
+.rot.no-grid .grid {
+  background-image: none;
+}
+
+/* Terrain: squares around the center of the 1200×1200 world, as in exportPNG.js. */
+.show-terrain .grid::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1; /* below the grid lines, within .rot */
+  background:
+    linear-gradient(var(--paint-ruins), var(--paint-ruins)) center / 8% 8% no-repeat,
+    linear-gradient(var(--paint-rich), var(--paint-rich)) center / 25% 25% no-repeat,
+    linear-gradient(var(--paint-plain), var(--paint-plain)) center / 50% 50% no-repeat,
+    var(--paint-barren);
+}
+
+.show-terrain .grid {
+  background-color: transparent;
+}
+
 /* ---------------------------------------------
  * Layer Containers
  * ------------------------------------------- */

@@ -16,8 +16,14 @@
       "dist2label": "행군 시간 계산",
       "skins": "스킨 표시",
       "coords": "도시 좌표 표시",
+      "terrain": "지형 표시 (옥토·평원·황무지)",
       "lang": "언어",
       "home": "중앙으로 이동"
+    },
+    "zoom": {
+      "title": "확대/축소",
+      "fitWidth": "폭 맞춤",
+      "fitPage": "쪽 맞춤"
     },
     "trash": {
       "label": "여기로 드래그하면 삭제",
@@ -51,6 +57,16 @@
     "turret": "포탑",
     "fortress": "성채",
     "sanctuary": "유적",
+    "outpost": {
+      "builder": "건설소",
+      "scholar": "연구소",
+      "drill": "훈련 캠프",
+      "harvest": "풍작의 제단",
+      "forager": "채집 제단",
+      "frontier": "원정 캠프",
+      "arsenal": "무기 창고",
+      "armory": "방어구 창고"
+    },
     "turret_directions": ["남부", "서부", "동부", "북부"]
   },
   "alert": {
