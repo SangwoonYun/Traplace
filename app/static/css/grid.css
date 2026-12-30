@@ -24,6 +24,11 @@
   background-color: var(--bg);
 }
 
+/* Lines this dense would only be a gray haze */
+.rot.no-grid .grid {
+  background-image: none;
+}
+
 /* Terrain: squares around the center of the 1200×1200 world, as in exportPNG.js. */
 .show-terrain .grid::before {
   content: '';

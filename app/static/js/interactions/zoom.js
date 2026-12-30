@@ -4,15 +4,49 @@
  * - Ctrl/⌘ + Wheel: zoom with ~5% steps (½ sensitivity)
  * - Two-finger pinch: zoom (½ sensitivity)
  * - Keeps the pointer/pinch center fixed by adjusting scroll position
+ * - Zooms out until the whole world fits the screen, and centers it there
  */
 
-import { state } from '../state.js';
-import { viewport, world, rot } from '../dom.js';
+import { state, cellPx, worldCells } from '../state.js';
+import { viewport, world, rot, trash } from '../dom.js';
 import { clamp } from '../transform.js';
 import { updateBadge } from '../render.js';
 
-const ZOOM_MIN = 0.2;
 const ZOOM_MAX = 3.0;
+const ZOOMED_OUT = 0.2; // below this, see .zoomed-out in base.css
+const NO_GRID = 0.08; // below this, cells are smaller than 4px
+
+/**
+ * Last pivot and the local point under it. Scrolling rounds to whole pixels, which is more
+ * than a cell when zoomed out, so successive steps on one spot must not measure it again.
+ */
+let lastPivot = null;
+
+/** Client-space box of the viewport that no bar covers. */
+function visibleBox() {
+  const r = viewport.getBoundingClientRect();
+  const top = Math.max(
+    r.top + parseFloat(getComputedStyle(viewport).paddingTop),
+    document.querySelector('.toolbar').getBoundingClientRect().bottom,
+  );
+  const height = Math.min(r.bottom, trash.getBoundingClientRect().top) - top;
+  return { left: r.left, top, width: viewport.clientWidth, height };
+}
+
+/** Zoom at which the whole world (a square standing on its corner) just fits. */
+function fitZoom() {
+  const { width, height } = visibleBox();
+  const diagonal = (worldCells.cols + worldCells.rows) * cellPx() * Math.SQRT1_2;
+  return Math.min(width, height) / diagonal;
+}
+
+/** Scroll the center of the world to the center of the visible box. */
+function centerWorld() {
+  const box = visibleBox();
+  const r = rot.getBoundingClientRect();
+  viewport.scrollLeft += r.left + r.width / 2 - (box.left + box.width / 2);
+  viewport.scrollTop += r.top + r.height / 2 - (box.top + box.height / 2);
+}
 
 /**
  * Set zoom while keeping a given client-space pivot fixed on screen.
@@ -22,7 +56,8 @@ const ZOOM_MAX = 3.0;
  * @param {() => void} expand
  */
 function setZoom(newZoom, pivotClientX, pivotClientY, expand) {
-  newZoom = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, newZoom));
+  const minZoom = fitZoom();
+  newZoom = clamp(newZoom, minZoom, ZOOM_MAX);
   if (newZoom === state.zoom) return;
 
   // 1) Map pivot from client → local(.rot) BEFORE zoom
@@ -31,11 +66,23 @@ function setZoom(newZoom, pivotClientX, pivotClientY, expand) {
   const worldRect = world.getBoundingClientRect();
   const T = new DOMMatrix().translateSelf(worldRect.left, worldRect.top).multiply(m);
   const inv = T.inverse();
-  const localBefore = new DOMPoint(pivotClientX, pivotClientY).matrixTransform(inv);
+  const isSamePivot =
+    lastPivot?.x === pivotClientX &&
+    lastPivot.y === pivotClientY &&
+    lastPivot.scrollLeft === viewport.scrollLeft &&
+    lastPivot.scrollTop === viewport.scrollTop;
+  const localBefore = isSamePivot
+    ? lastPivot.local
+    : new DOMPoint(pivotClientX, pivotClientY).matrixTransform(inv);
+
+  // Read before zooming: the browser moves the scroll position when the world shrinks
+  const { scrollLeft: prevLeft, scrollTop: prevTop } = viewport;
 
   // 2) Apply zoom (CSS variable)
   state.zoom = newZoom;
-  rot.style.setProperty('--zoom', String(state.zoom));
+  world.style.setProperty('--zoom', String(state.zoom));
+  rot.classList.toggle('zoomed-out', state.zoom < ZOOMED_OUT);
+  rot.classList.toggle('no-grid', state.zoom < NO_GRID);
   updateBadge();
 
   // 3) Re-project the same local point AFTER zoom, then scroll to keep it fixed
@@ -45,16 +92,17 @@ function setZoom(newZoom, pivotClientX, pivotClientY, expand) {
   const dx = pivotClientX - projected.x;
   const dy = pivotClientY - projected.y;
 
-  viewport.scrollLeft = clamp(
-    viewport.scrollLeft - dx,
-    0,
-    world.scrollWidth - viewport.clientWidth,
-  );
-  viewport.scrollTop = clamp(
-    viewport.scrollTop - dy,
-    0,
-    world.scrollHeight - viewport.clientHeight,
-  );
+  const left = prevLeft - dx;
+  const top = prevTop - dy;
+  viewport.scrollLeft = clamp(left, 0, world.scrollWidth - viewport.clientWidth);
+  viewport.scrollTop = clamp(top, 0, world.scrollHeight - viewport.clientHeight);
+
+  const { scrollLeft, scrollTop } = viewport;
+  const reached = Math.abs(scrollLeft - left) <= 1 && Math.abs(scrollTop - top) <= 1;
+  lastPivot = reached
+    ? { x: pivotClientX, y: pivotClientY, local: localBefore, scrollLeft, scrollTop }
+    : null;
+  if (newZoom === minZoom) centerWorld();
 
   expand();
 }

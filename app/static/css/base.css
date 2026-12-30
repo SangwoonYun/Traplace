@@ -175,17 +175,38 @@
     position: absolute;
     inset: 0;
     transform-origin: 0 0; /* All calculations are based on origin */
-    --zoom: 1; /* 1 = 100%, updated by JS on this element */
+    --zoom: inherit; /* 1 = 100%, updated by JS on .world */
 
     /* Order matters: translate → rotate → scale(-1) → zoom */
+    /* Above 100% the offset grows too: what sticks out at the top or left cannot be scrolled to */
     transform: translate(
-        calc(var(--world-w) * var(--rot-k)),
-        calc((var(--world-w) + var(--world-h)) * var(--rot-k))
+        calc(var(--world-w) * var(--rot-k) * max(1, var(--zoom))),
+        calc((var(--world-w) + var(--world-h)) * var(--rot-k) * max(1, var(--zoom)))
       )
       rotate(45deg) scale(-1) scale(var(--zoom));
 
     /* GPU acceleration - prevents layer compositing bugs during zoom/scroll */
     will-change: transform;
+  }
+
+  /* With will-change the browser paints at 100% and scales down, which runs out of
+   * memory once most of the world is on screen: paint at the shown size instead */
+  .rot.zoomed-out {
+    will-change: auto;
+  }
+
+  /* Scrollable area: browsers do not extend it when only the transform of .rot changes.
+   * The extra height lets the bottom corner of the world be scrolled up to the center. */
+  .world::after {
+    content: '';
+    --zoom: inherit;
+    --side: calc((var(--world-w) + var(--world-h)) * var(--rot-k) * max(1, var(--zoom)));
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--side);
+    height: calc(var(--side) + 50vh);
+    pointer-events: none;
   }
 }
 

@@ -311,13 +311,13 @@ export function clearPreview() {
 /** Update the floating badge with cursor cell and zoom percentage. */
 export function updateBadge() {
   const { x, y } = state.cursorCell || { x: 599, y: 599 };
-  const zoomPct = Math.round((state.zoom || 1) * 100);
+  const zoomPct = (state.zoom || 1) * 100;
 
   if (badgeCoord) {
     badgeCoord.textContent = `x:${x}, y:${y}`;
   }
   if (badgeZoom) {
-    badgeZoom.textContent = `${zoomPct}%`;
+    badgeZoom.textContent = `${zoomPct.toFixed(zoomPct < 10 ? 1 : 0)}%`;
   }
 }
 
