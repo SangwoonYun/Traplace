@@ -197,7 +197,8 @@
         "content": "Hizmet, aşağıdakiler dahil olmak üzere üçüncü taraf hizmetlerini kullanır:",
         "list": [
           "<strong>Google Analytics:</strong> Google'ın gizlilik politikası ve şartlarına tabidir",
-          "<strong>CDN'ler ve barındırma sağlayıcıları:</strong> İlgili şartlarına tabidir"
+          "<strong>CDN'ler ve barındırma sağlayıcıları:</strong> İlgili şartlarına tabidir",
+          "<strong><a href=\"https://mightpulse.com/\" target=\"_blank\" rel=\"noopener noreferrer\">MightPulse</a>:</strong> içe aktarılan ittifak yerleşimlerinin ve görünüm görsellerinin kaynağı"
         ],
         "footer": "Üçüncü taraf hizmetlerinden veya politikalarından sorumlu değiliz."
       },

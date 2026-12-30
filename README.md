@@ -152,7 +152,7 @@ This project is licensed under the **MIT License** — see [LICENSE](LICENSE).
 
 ## 👤 Author
 
-**#159 [TCA] 방구석개발자**  
+**#347 [KIW] 방구석개발자**  
 📧 dev.swyun@gmail.com  
 🐙 [@SangwoonYun](https://github.com/SangwoonYun)
 

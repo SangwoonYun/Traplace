@@ -192,7 +192,8 @@
         "content": "本サービスは、以下を含む第三者サービスを使用しています：",
         "list": [
           "<strong>Google Analytics：</strong>Google のプライバシーポリシーおよび規約に従います",
-          "<strong>CDN およびホスティングプロバイダー：</strong>それぞれの規約に従います"
+          "<strong>CDN およびホスティングプロバイダー：</strong>それぞれの規約に従います",
+          "<strong><a href=\"https://mightpulse.com/\" target=\"_blank\" rel=\"noopener noreferrer\">MightPulse</a>：</strong>読み込んだ同盟の配置とスキン画像の提供元です"
         ],
         "footer": "当社は、第三者サービスまたはそのポリシーについて責任を負いません。"
       },

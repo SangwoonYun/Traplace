@@ -197,7 +197,8 @@
         "content": "El Servicio utiliza servicios de terceros que incluyen:",
         "list": [
           "<strong>Google Analytics:</strong> Sujeto a la política de privacidad y términos de Google",
-          "<strong>CDN y proveedores de alojamiento:</strong> Sujetos a sus términos respectivos"
+          "<strong>CDN y proveedores de alojamiento:</strong> Sujetos a sus términos respectivos",
+          "<strong><a href=\"https://mightpulse.com/\" target=\"_blank\" rel=\"noopener noreferrer\">MightPulse</a>:</strong> fuente de las disposiciones de alianza importadas y de las imágenes de aspectos"
         ],
         "footer": "No somos responsables de los servicios de terceros ni de sus políticas."
       },

@@ -1267,13 +1267,6 @@ body.rtl .icon-arrow { transform: scaleX(-1); }
   margin: 12px 0 0;
 }
 
-.alliance-source {
-  margin-right: auto;
-  align-self: center;
-  font-size: 12px;
-  color: #888;
-}
-
 /* ---------------------------------------------
  * Context Menu
  * ------------------------------------------- */
