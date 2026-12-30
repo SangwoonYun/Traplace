@@ -3,13 +3,13 @@
  * Export the current world view to a PNG that matches the on-screen projection.
  *
  * Pipeline:
- *  1) Determine used cell bounds (from userPaint, painter union, and block coverage)
+ *  1) Determine the cells to show: the traps and their surroundings, or the whole board
  *  2) Compute canvas bbox in projected screen space (matching CSS transform without zoom)
  *  3) Draw grid, red paint, blue paint + outlines, painter dashed areas, blocks + labels
  *  4) Return a PNG Blob
  */
 
-import { state, cellPx } from './state.js';
+import { state, cellPx, worldCells } from './state.js';
 import { world } from './dom.js';
 import { PAINTER_KINDS, cellsForKindAt, areaBoundingBox } from './painter.js';
 import { recomputeRedZone } from './render.js';
@@ -255,20 +255,12 @@ function cellsCoveredByBlocks() {
 }
 
 /**
- * Compute the bounding box of all used cells (painter union, block coverage).
- * EXCLUDES red paint (userPaint) and immutable blocks.
- * Returns null if nothing is used.
- * @returns {{minx:number,miny:number,maxx:number,maxy:number,painted:Set<string>,immutableBlocks:Array}|null}
+ * Bounding box of all used cells (painter union, block coverage), excluding red paint
+ * (userPaint) and immutable blocks. Null if nothing is used.
+ * @param {Set<string>} painted
  */
-function usedCellsBBox() {
-  const used = new Set();
-
-  // SKIP red paint - don't include state.userPaint
-  const painted = computePaintedSet(); // blue (from non-immutable painters)
-  for (const k of painted) used.add(k);
-  const cover = cellsCoveredByBlocks(); // blocks (excluding immutable)
-  for (const k of cover) used.add(k);
-
+function usedCellsBBox(painted) {
+  const used = new Set([...painted, ...cellsCoveredByBlocks()]);
   if (!used.size) return null;
 
   let minx = Infinity,
@@ -282,29 +274,56 @@ function usedCellsBBox() {
     if (x > maxx) maxx = x;
     if (y > maxy) maxy = y;
   }
+  return { minx, miny, maxx, maxy };
+}
 
-  // Find immutable blocks that overlap with the bounding box
-  const immutableBlocks = [];
-  for (const b of state.blocks) {
-    if (!b.immutable) continue;
+/** Cells shown around the traps; nearly all cities of an alliance are this close. */
+const TRAP_MARGIN = 12;
 
-    const { cx, cy } = posToCell(b.left, b.top);
-    const width = b.kind === 'custom' ? b.width || b.size : b.size;
-    const height = b.kind === 'custom' ? b.height || b.size : b.size;
+/** Bounding box of the traps with their surroundings, or null without traps. */
+function trapsBBox() {
+  const traps = state.blocks.filter((b) => b.kind === 'trap');
+  if (!traps.length) return null;
+  const cells = traps.map((b) => ({ ...posToCell(b.left, b.top), size: b.size }));
+  return {
+    minx: Math.min(...cells.map(({ cx }) => cx)) - TRAP_MARGIN,
+    miny: Math.min(...cells.map(({ cy }) => cy)) - TRAP_MARGIN,
+    maxx: Math.max(...cells.map(({ cx, size }) => cx + size - 1)) + TRAP_MARGIN,
+    maxy: Math.max(...cells.map(({ cy, size }) => cy + size - 1)) + TRAP_MARGIN,
+  };
+}
 
-    // Check if this immutable block overlaps with the bounding box
-    const blockMaxX = cx + width - 1;
-    const blockMaxY = cy + height - 1;
-
-    // Check for overlap: block intersects with [minx, maxx] x [miny, maxy]
-    const overlaps = !(cx > maxx || blockMaxX < minx || cy > maxy || blockMaxY < miny);
-
-    if (overlaps) {
-      immutableBlocks.push(b);
-    }
+/**
+ * Decide what the image shows. Null if the board is empty.
+ * - `view`: the cells the image is fitted to: the traps, or the whole board without traps
+ * - `draw`: the cells to draw. `view` is a diamond in the image, so with traps this also
+ *   covers the corners around it.
+ * @param {Set<string>} painted
+ */
+export function exportBounds(painted) {
+  const view = trapsBBox();
+  if (!view) {
+    const used = usedCellsBBox(painted);
+    return used && { view: used, draw: used };
   }
+  const cornerX = Math.ceil((view.maxy - view.miny + 1) / 2);
+  const cornerY = Math.ceil((view.maxx - view.minx + 1) / 2);
+  const draw = {
+    minx: Math.max(0, view.minx - cornerX),
+    miny: Math.max(0, view.miny - cornerY),
+    maxx: Math.min(worldCells.cols - 1, view.maxx + cornerX),
+    maxy: Math.min(worldCells.rows - 1, view.maxy + cornerY),
+  };
+  return { view, draw };
+}
 
-  return { minx, miny, maxx, maxy, painted, immutableBlocks };
+/** Immutable blocks (landmarks) that overlap the given cells. */
+function immutableBlocksIn({ minx, miny, maxx, maxy }) {
+  return state.blocks.filter((b) => {
+    if (!b.immutable) return false;
+    const { cx, cy } = posToCell(b.left, b.top);
+    return cx <= maxx && cx + b.size > minx && cy <= maxy && cy + b.size > miny;
+  });
 }
 
 /* ---------------------------------------------
@@ -599,10 +618,13 @@ function drawLabel(
  * ------------------------------------------- */
 
 export async function exportPNG() {
-  const bbox = usedCellsBBox();
-  if (!bbox) throw new Error('No used grid. Place objects or paint before exporting.');
+  const painted = computePaintedSet(); // blue (from non-immutable painters)
+  const bounds = exportBounds(painted);
+  if (!bounds) throw new Error('No used grid. Place objects or paint before exporting.');
 
-  const { minx, miny, maxx, maxy, painted, immutableBlocks } = bbox;
+  const { view, draw } = bounds;
+  const { minx, miny, maxx, maxy } = draw;
+  const immutableBlocks = immutableBlocksIn(draw);
   const cellSize = cellPx();
 
   const gridColor = cssVar('--grid-bold', '#d0d0d0');
@@ -611,7 +633,7 @@ export async function exportPNG() {
   const blueEdge = cssVar('--paint-blue-border', 'rgba(66,133,244,0.9)');
   const redFill = cssVar('--paint-red', 'rgba(220,20,60,0.35)');
 
-  // Crop region in unrotated space
+  // Drawn region in unrotated space
   const offX = minx * cellSize;
   const offY = miny * cellSize;
   const widthCells = maxx - minx + 1;
@@ -621,10 +643,10 @@ export async function exportPNG() {
 
   // Canvas box & shift
   const { boxW, boxH, shiftX, shiftY, W, H } = computeCanvasBoxAndShift(
-    offX,
-    offY,
-    widthPx,
-    heightPx,
+    view.minx * cellSize,
+    view.miny * cellSize,
+    (view.maxx - view.minx + 1) * cellSize,
+    (view.maxy - view.miny + 1) * cellSize,
   );
 
   const dpr = window.devicePixelRatio || 1;

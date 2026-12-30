@@ -267,6 +267,25 @@ describe('march times', () => {
   });
 });
 
+describe('PNG export area', () => {
+  it('is the surroundings of the traps, or the whole board without traps', async () => {
+    const { exportBounds } = await import('../../app/static/js/exportPNG.js');
+    const none = new Set();
+    expect(exportBounds(none)).toBeNull();
+
+    createBlock('city', 2, 100 * 48, 900 * 48);
+    const whole = { minx: 100, miny: 900, maxx: 101, maxy: 901 };
+    expect(exportBounds(none)).toEqual({ view: whole, draw: whole });
+
+    createBlock('trap', 3, 600 * 48, 700 * 48);
+    createBlock('trap', 3, 610 * 48, 700 * 48);
+    expect(exportBounds(none)).toEqual({
+      view: { minx: 588, miny: 688, maxx: 624, maxy: 714 },
+      draw: { minx: 574, miny: 669, maxx: 638, maxy: 733 },
+    });
+  });
+});
+
 describe('building skins', () => {
   it('depend on the kind only, except turrets and cities', async () => {
     const { skinOf } = await import('../../app/static/js/skins.js');
