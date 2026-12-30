@@ -66,7 +66,8 @@
     "shortenError": "Failed to create short URL.",
     "copyError": "Failed to copy.",
     "copyManual": "Please copy with Ctrl+C or Cmd+C",
-    "urlTooLong": "URL is too long to shorten."
+    "urlTooLong": "URL is too long to shorten.",
+    "linkOpenFailed": "Could not open this link. It may be incomplete, or your browser may be out of date."
   },
   "modal": {
     "alliance": {

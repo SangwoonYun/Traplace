@@ -164,3 +164,48 @@ describe('alliance import', () => {
     vi.unstubAllGlobals();
   });
 });
+
+describe('shared links', () => {
+  it('still opens links written before the shorter v2 encoding', async () => {
+    const { expandHash, deserializeState } = await import('../../app/static/js/urlState.js');
+    // Old links escaped the label twice and "@", "," and ";" once
+    const old = 'v=2&b=C2%40gy%2Cku%7E%25EB%258F%2584%25EC%258B%259C%3BF1%401%2C2&r=1%3A2-4';
+    expect(await expandHash(old)).toBe(old);
+    const parsed = deserializeState(old);
+    expect(parsed.blocks.map((b) => [b.kind, b.cx, b.cy, b.label])).toEqual([
+      ['city', 610, 750, '도시'],
+      ['flag', 1, 2, undefined],
+    ]);
+    expect(parsed.red).toEqual(['2,1', '3,1', '4,1']);
+
+    const v1 = 'v=1&b=C2@10,20~My%20City';
+    expect(await expandHash(v1)).toBe(v1);
+    expect(deserializeState(v1).blocks[0]).toMatchObject({ cx: 10, cy: 20, label: 'My City' });
+  });
+
+  it('compresses a board and expands it to the identical v2 hash', async () => {
+    const { compressHash, expandHash, serializeState, deserializeState } = await import(
+      '../../app/static/js/urlState.js'
+    );
+    const el = createBlock('city', 2, 610 * 48, 750 * 48);
+    el.querySelector('.label').textContent = '어른~;*50%!';
+    state._restoring = true; // skip the repaint per block
+    for (let i = 0; i < 200; i++) createBlock('flag', 1, i * 7 * 48, 480);
+    state._restoring = false;
+    state.userPaint = new Set(['5,5', '6,5']);
+    const v2 = serializeState();
+    state.userPaint = new Set();
+
+    const v3 = await compressHash(v2);
+    expect(v3).toMatch(/^v=3&z=[\w-]+$/);
+    expect(v3.length).toBeLessThan(v2.length / 2);
+    expect(await expandHash(v3)).toBe(v2);
+    expect(deserializeState(v2).blocks[0]).toMatchObject({
+      kind: 'city',
+      cx: 610,
+      cy: 750,
+      label: '어른~;*50%!',
+    });
+    await expect(expandHash(v3.slice(0, -20))).rejects.toThrow();
+  });
+});

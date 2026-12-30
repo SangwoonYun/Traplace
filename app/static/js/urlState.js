@@ -342,6 +342,40 @@ export function deserializeState(qs) {
 }
 
 /* ---------------------------------------------
+ * Compressed hash (v=3), used only for sharing large boards:
+ *   v=3&z=<base64url(deflate(JSON of the v2 params))>
+ * ------------------------------------------- */
+const pipeBytes = async (bytes, stream) =>
+  new Uint8Array(await new Response(new Response(bytes).body.pipeThrough(stream)).arrayBuffer());
+
+/**
+ * @param {string} qs v2 hash payload
+ * @returns {Promise<string>} v3 hash payload
+ */
+export async function compressHash(qs) {
+  const json = JSON.stringify([...new URLSearchParams(qs)]);
+  const bytes = await pipeBytes(new TextEncoder().encode(json), new CompressionStream('deflate'));
+  const binary = Array.from(bytes, (byte) => String.fromCharCode(byte)).join('');
+  const z = btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  return `v=3&z=${z}`;
+}
+
+/**
+ * Expand a v3 payload to v2; any other payload is returned unchanged.
+ * Throws if the payload is damaged or the browser cannot decompress.
+ * @param {string} qs
+ * @returns {Promise<string>}
+ */
+export async function expandHash(qs) {
+  const params = new URLSearchParams(qs);
+  if (params.get('v') !== '3') return qs;
+  const binary = atob((params.get('z') || '').replace(/-/g, '+').replace(/_/g, '/'));
+  const bytes = Uint8Array.from(binary, (ch) => ch.charCodeAt(0));
+  const json = new TextDecoder().decode(await pipeBytes(bytes, new DecompressionStream('deflate')));
+  return stringifyParams(new URLSearchParams(JSON.parse(json)));
+}
+
+/* ---------------------------------------------
  * URL helpers
  * ------------------------------------------- */
 /**

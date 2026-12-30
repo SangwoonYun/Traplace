@@ -66,7 +66,8 @@
     "shortenError": "短縮URLの作成に失敗しました。",
     "copyError": "コピーに失敗しました。",
     "copyManual": "Ctrl+C または Cmd+C でコピーしてください",
-    "urlTooLong": "URLが長すぎて短縮できません。"
+    "urlTooLong": "URLが長すぎて短縮できません。",
+    "linkOpenFailed": "リンクを開けませんでした。リンクが不完全か、ブラウザが古い可能性があります。"
   },
   "modal": {
     "alliance": {

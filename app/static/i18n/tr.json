@@ -66,7 +66,8 @@
     "shortenError": "Kısa URL oluşturulamadı.",
     "copyError": "Kopyalama başarısız oldu.",
     "copyManual": "Lütfen Ctrl+C veya Cmd+C ile kopyalayın",
-    "urlTooLong": "URL kısaltmak için çok uzun."
+    "urlTooLong": "URL kısaltmak için çok uzun.",
+    "linkOpenFailed": "Bağlantı açılamadı. Bağlantı eksik veya tarayıcınız eski olabilir."
   },
   "modal": {
     "alliance": {

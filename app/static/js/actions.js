@@ -34,7 +34,12 @@ import {
 } from './render.js';
 import { validateAllObjects, createBlock } from './blocks.js';
 import { updateAllCounts } from './counters.js';
-import { saveToURLImmediate, deserializeState, updateURLWithSerialized } from './urlState.js';
+import {
+  saveToURLImmediate,
+  deserializeState,
+  updateURLWithSerialized,
+  compressHash,
+} from './urlState.js';
 import { exportPNG } from './exportPNG.js';
 import { importPNG } from './importPNG.js';
 import { undo, redo, onHistoryChange, saveCheckpoint } from './history.js';
@@ -146,8 +151,13 @@ async function shortenCurrentUrl() {
   saveToURLImmediate();
 
   const u = new URL(location.href);
-  const rel = u.pathname + u.search + u.hash;
+  let rel = u.pathname + u.search + u.hash;
 
+  // Only large boards are compressed: browsers without DecompressionStream
+  // (Safari < 16.4) cannot open such links.
+  if (rel.length > 8190 && typeof CompressionStream !== 'undefined') {
+    rel = `${u.pathname}${u.search}#${await compressHash(u.hash.slice(1))}`;
+  }
   if (rel.length > 8190) throw new Error('shorten-too-long');
 
   const res = await fetch('/api/shorten', {
@@ -344,7 +354,7 @@ export function setupActions() {
     saveCheckpoint(); // history snapshot
   });
 
-  // Copy URL (TTL 7 days via shortener) — on failure, show modal
+  // Copy URL (TTL 30 days via shortener) — on failure, show modal
   btnCopyURL?.addEventListener('click', async () => {
     const restoreIcon = () => setTimeout(() => (btnCopyURL.textContent = '🔗'), 1200);
 

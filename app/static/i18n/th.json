@@ -66,7 +66,8 @@
     "shortenError": "สร้าง URL แบบย่อไม่สำเร็จ.",
     "copyError": "คัดลอกไม่สำเร็จ.",
     "copyManual": "กรุณาคัดลอกด้วย Ctrl+C หรือ Cmd+C",
-    "urlTooLong": "URL ยาวเกินไปที่จะย่อได้"
+    "urlTooLong": "URL ยาวเกินไปที่จะย่อได้",
+    "linkOpenFailed": "เปิดลิงก์ไม่ได้ ลิงก์อาจไม่สมบูรณ์หรือเบราว์เซอร์อาจเก่าเกินไป"
   },
   "modal": {
     "alliance": {
