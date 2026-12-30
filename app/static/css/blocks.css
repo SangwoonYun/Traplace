@@ -141,6 +141,11 @@ html[dir='rtl'] .block .label {
     -1px -1px 1px #000;
 }
 
+/* The art of alliance buildings speaks for itself */
+.show-skins .block:is([data-kind='hq'], [data-kind='flag'], [data-kind='trap']) .label {
+  display: none;
+}
+
 /* Keep the castle's name clear of the south turret */
 .show-skins .block[data-kind='castle'] .label {
   box-sizing: border-box;

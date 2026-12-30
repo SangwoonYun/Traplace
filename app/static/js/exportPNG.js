@@ -820,6 +820,8 @@ export async function exportPNG() {
 
   /* 8) Labels (localized via i18n) */
   for (const { b, w, p, art } of drawn) {
+    // Alliance buildings have no name in skin mode, as in blocks.css
+    if (art && ['hq', 'flag', 'trap'].includes(b.kind)) continue;
     // The castle's name stays clear of the south turret, as in blocks.css
     const labelBox = b.kind === 'castle' ? w * 0.7 : w;
     const skinH = images.has(art?.url) ? labelBox : 0;
