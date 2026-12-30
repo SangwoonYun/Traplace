@@ -83,8 +83,7 @@
       "notFound": "Reino o alianza no encontrados. Revisa mayúsculas y minúsculas.",
       "rateLimited": "Demasiadas solicitudes. Inténtalo más tarde.",
       "failed": "No se pudo cargar la disposición. Inténtalo más tarde.",
-      "replaceConfirm": "¿Reemplazar la disposición actual por la de esta alianza? (Se puede deshacer)",
-      "scannedAt": "Escaneado:"
+      "replaceConfirm": "¿Reemplazar la disposición actual por la de esta alianza? (Se puede deshacer)"
     },
     "urlCopy": {
       "title": "Copiar URL",

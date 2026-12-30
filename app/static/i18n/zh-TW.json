@@ -83,8 +83,7 @@
       "notFound": "找不到王國或聯盟。請檢查大小寫。",
       "rateLimited": "請求過多，請稍後再試。",
       "failed": "無法載入佈局，請稍後再試。",
-      "replaceConfirm": "以該聯盟的佈局取代目前佈局？（可復原）",
-      "scannedAt": "掃描時間："
+      "replaceConfirm": "以該聯盟的佈局取代目前佈局？（可復原）"
     },
     "urlCopy": {
       "title": "複製網址",

@@ -83,8 +83,7 @@
       "notFound": "Reino ou aliança não encontrados. Verifique maiúsculas e minúsculas.",
       "rateLimited": "Muitas solicitações. Tente novamente mais tarde.",
       "failed": "Não foi possível carregar a disposição. Tente novamente mais tarde.",
-      "replaceConfirm": "Substituir a disposição atual pela desta aliança? (Pode ser desfeito)",
-      "scannedAt": "Escaneado:"
+      "replaceConfirm": "Substituir a disposição atual pela desta aliança? (Pode ser desfeito)"
     },
     "urlCopy": {
       "title": "Copiar URL",

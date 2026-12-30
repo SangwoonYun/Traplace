@@ -83,8 +83,7 @@
       "notFound": "未找到王国或联盟。请检查大小写。",
       "rateLimited": "请求过多，请稍后再试。",
       "failed": "无法加载布局，请稍后再试。",
-      "replaceConfirm": "用该联盟的布局替换当前布局？（可撤销）",
-      "scannedAt": "扫描时间："
+      "replaceConfirm": "用该联盟的布局替换当前布局？（可撤销）"
     },
     "urlCopy": {
       "title": "复制链接",

@@ -172,13 +172,14 @@ describe('alliance import', () => {
     );
 
     setupAllianceImport();
+    document.getElementById('btnAlliance').click();
+    const modal = document.getElementById('allianceModal');
+    expect(modal.style.display).toBe('flex');
     const form = document.getElementById('allianceForm');
     form.elements.kid.value = '347';
     form.elements.tag.value = 'KIW';
     form.dispatchEvent(new Event('submit', { cancelable: true }));
-    await vi.waitFor(() =>
-      expect(document.getElementById('allianceStatus').textContent).toContain('Example'),
-    );
+    await vi.waitFor(() => expect(modal.style.display).toBe('none'));
 
     expect(fetch).toHaveBeenCalledWith('/api/alliance-layout?kid=347&tag=KIW');
     const check = () => {

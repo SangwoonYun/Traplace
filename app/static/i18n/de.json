@@ -83,8 +83,7 @@
       "notFound": "Königreich oder Allianz nicht gefunden. Prüfe die Groß- und Kleinschreibung.",
       "rateLimited": "Zu viele Anfragen. Bitte versuche es später erneut.",
       "failed": "Layout konnte nicht geladen werden. Bitte versuche es später erneut.",
-      "replaceConfirm": "Aktuelles Layout durch das dieser Allianz ersetzen? (Kann rückgängig gemacht werden)",
-      "scannedAt": "Gescannt:"
+      "replaceConfirm": "Aktuelles Layout durch das dieser Allianz ersetzen? (Kann rückgängig gemacht werden)"
     },
     "urlCopy": {
       "title": "URL kopieren",

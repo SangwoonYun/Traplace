@@ -83,8 +83,7 @@
       "notFound": "Nie znaleziono królestwa lub sojuszu. Sprawdź wielkość liter.",
       "rateLimited": "Zbyt wiele żądań. Spróbuj ponownie później.",
       "failed": "Nie udało się wczytać układu. Spróbuj ponownie później.",
-      "replaceConfirm": "Zastąpić bieżący układ układem tego sojuszu? (Można cofnąć)",
-      "scannedAt": "Skan:"
+      "replaceConfirm": "Zastąpić bieżący układ układem tego sojuszu? (Można cofnąć)"
     },
     "urlCopy": {
       "title": "Kopiuj URL",

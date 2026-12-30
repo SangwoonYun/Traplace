@@ -83,8 +83,7 @@
       "notFound": "Royaume ou alliance introuvable. Vérifiez les majuscules et minuscules.",
       "rateLimited": "Trop de requêtes. Réessayez plus tard.",
       "failed": "Impossible de charger la disposition. Réessayez plus tard.",
-      "replaceConfirm": "Remplacer la disposition actuelle par celle de cette alliance ? (Annulation possible)",
-      "scannedAt": "Scan :"
+      "replaceConfirm": "Remplacer la disposition actuelle par celle de cette alliance ? (Annulation possible)"
     },
     "urlCopy": {
       "title": "Copier l'URL",
