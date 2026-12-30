@@ -66,9 +66,23 @@
     "shortenError": "Kısa URL oluşturulamadı.",
     "copyError": "Kopyalama başarısız oldu.",
     "copyManual": "Lütfen Ctrl+C veya Cmd+C ile kopyalayın",
-    "urlTooLong": "URL kısaltmak için çok uzun."
+    "urlTooLong": "URL kısaltmak için çok uzun.",
+    "linkOpenFailed": "Bağlantı açılamadı. Bağlantı eksik veya tarayıcınız eski olabilir."
   },
   "modal": {
+    "alliance": {
+      "title": "İttifak düzenini içe aktar",
+      "message": "Krallık numarasını ve ittifak etiketini girin. Büyük/küçük harfe duyarlıdır.",
+      "kingdom": "Krallık",
+      "tag": "İttifak etiketi",
+      "submit": "İçe aktar",
+      "loading": "Yükleniyor…",
+      "notFound": "Krallık veya ittifak bulunamadı. Büyük/küçük harfleri kontrol edin.",
+      "rateLimited": "Çok fazla istek. Lütfen daha sonra tekrar deneyin.",
+      "failed": "Düzen yüklenemedi. Lütfen daha sonra tekrar deneyin.",
+      "replaceConfirm": "Mevcut düzen bu ittifakın düzeniyle değiştirilsin mi? (Geri alınabilir)",
+      "scannedAt": "Tarama:"
+    },
     "urlCopy": {
       "title": "URL'yi kopyala",
       "message": "Lütfen aşağıdaki URL'yi kopyalayın.",

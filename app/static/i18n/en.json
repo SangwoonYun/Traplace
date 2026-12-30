@@ -66,9 +66,23 @@
     "shortenError": "Failed to create short URL.",
     "copyError": "Failed to copy.",
     "copyManual": "Please copy with Ctrl+C or Cmd+C",
-    "urlTooLong": "URL is too long to shorten."
+    "urlTooLong": "URL is too long to shorten.",
+    "linkOpenFailed": "Could not open this link. It may be incomplete, or your browser may be out of date."
   },
   "modal": {
+    "alliance": {
+      "title": "Import alliance layout",
+      "message": "Enter the kingdom number and alliance tag. Tags are case-sensitive.",
+      "kingdom": "Kingdom",
+      "tag": "Alliance tag",
+      "submit": "Import",
+      "loading": "Loading…",
+      "notFound": "Kingdom or alliance not found. Check upper and lower case.",
+      "rateLimited": "Too many requests. Please try again later.",
+      "failed": "Could not load the layout. Please try again later.",
+      "replaceConfirm": "Replace the current board with this alliance? (Undo is available)",
+      "scannedAt": "Scanned:"
+    },
     "urlCopy": {
       "title": "Copy URL",
       "message": "Please copy the URL below.",

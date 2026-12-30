@@ -285,6 +285,16 @@
           📏
         </button>
         <button
+          id="btnAlliance"
+          class="tb-btn"
+          type="button"
+          data-i18n-aria="title:modal.alliance.title,aria-label:modal.alliance.title"
+          title="Import alliance layout"
+          aria-label="Import alliance layout"
+        >
+          🏰
+        </button>
+        <button
           id="btnReset"
           class="tb-btn danger"
           type="button"
@@ -409,6 +419,34 @@
           <button id="urlModalCopy" class="url-modal-copy-btn" type="button" data-i18n="modal.urlCopy.copyBtn">Copy</button>
         </div>
       </div>
+    </div>
+
+    <!-- Alliance Import Modal -->
+    <div id="allianceModal" class="url-modal" style="display: none;">
+      <form id="allianceForm" class="url-modal-content">
+        <div class="url-modal-header">
+          <h3 data-i18n="modal.alliance.title">Import alliance layout</h3>
+          <button id="allianceModalClose" class="url-modal-close" type="button" aria-label="Close">&times;</button>
+        </div>
+        <div class="url-modal-body">
+          <p data-i18n="modal.alliance.message">Enter the kingdom number and alliance tag. Tags are case-sensitive.</p>
+          <div class="alliance-fields">
+            <label>
+              <span data-i18n="modal.alliance.kingdom">Kingdom</span>
+              <input name="kid" class="url-display-input" type="number" min="1" max="99999" placeholder="347" required />
+            </label>
+            <label>
+              <span data-i18n="modal.alliance.tag">Alliance tag</span>
+              <input name="tag" class="url-display-input" type="text" maxlength="10" placeholder="KIW" autocapitalize="off" autocomplete="off" spellcheck="false" required />
+            </label>
+          </div>
+          <p id="allianceStatus" class="alliance-status" role="status"></p>
+        </div>
+        <div class="url-modal-footer">
+          <a class="alliance-source" href="https://mightpulse.com/" target="_blank" rel="noopener noreferrer">Data: MightPulse</a>
+          <button id="allianceSubmit" class="url-modal-copy-btn" type="submit" data-i18n="modal.alliance.submit">Import</button>
+        </div>
+      </form>
     </div>
 
     <!-- Context Menu -->

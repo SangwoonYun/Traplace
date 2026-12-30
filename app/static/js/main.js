@@ -25,14 +25,21 @@ import { setupCoordJump } from './interactions/coordJump.js';
 import { setupRemoteControl } from './interactions/remote.js';
 import { validateAllObjects, createBlock } from './blocks.js';
 import { expand } from './interactions/expand.js';
-import { parseFromURL, saveToURLImmediate } from './urlState.js';
+import {
+  parseFromURL,
+  saveToURLImmediate,
+  expandHash,
+  updateURLWithSerialized,
+} from './urlState.js';
 import { state, cellPx, refreshCellPx, blockByEl, BASE_CELLS_X, BASE_CELLS_Y } from './state.js';
 import { setupActions, setTitles } from './actions.js';
+import { setupAllianceImport } from './allianceImport.js';
 import { initHistoryWithCurrent } from './history.js';
 import {
   detectPreferredLang,
   loadLanguageOnline,
   currentLang,
+  t,
   updateBlockLabelsForLocale,
 } from './i18n.js';
 import { WORLD_LAYOUT } from './worldBlocks.js';
@@ -154,6 +161,16 @@ document.addEventListener('DOMContentLoaded', async () => {
   /* ---------------------------------------------
    * Restore from URL (blocks + red tiles)
    * ------------------------------------------- */
+  // Compressed links become ordinary v2 ones here, so nothing else has to know them
+  const hash = location.hash.slice(1);
+  try {
+    const expanded = await expandHash(hash);
+    if (expanded !== hash) updateURLWithSerialized(expanded);
+  } catch (err) {
+    console.error('Compressed link error:', err);
+    alert(t('msg.linkOpenFailed'));
+  }
+
   const parsed = parseFromURL();
 
   // Track if we converted any legacy blocks
@@ -220,6 +237,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   setupCursorBadge();
   setupCoordJump();
   setupActions();
+  setupAllianceImport();
   setupRemoteControl();
   initContextMenu();
 

@@ -66,9 +66,23 @@
     "shortenError": "短縮URLの作成に失敗しました。",
     "copyError": "コピーに失敗しました。",
     "copyManual": "Ctrl+C または Cmd+C でコピーしてください",
-    "urlTooLong": "URLが長すぎて短縮できません。"
+    "urlTooLong": "URLが長すぎて短縮できません。",
+    "linkOpenFailed": "リンクを開けませんでした。リンクが不完全か、ブラウザが古い可能性があります。"
   },
   "modal": {
+    "alliance": {
+      "title": "同盟の配置を読み込む",
+      "message": "王国番号と同盟タグを入力してください。タグは大文字と小文字を区別します。",
+      "kingdom": "王国",
+      "tag": "同盟タグ",
+      "submit": "読み込む",
+      "loading": "読み込み中…",
+      "notFound": "王国または同盟が見つかりません。大文字と小文字を確認してください。",
+      "rateLimited": "リクエストが多すぎます。後でもう一度お試しください。",
+      "failed": "配置を読み込めませんでした。後でもう一度お試しください。",
+      "replaceConfirm": "現在の配置をこの同盟の配置に置き換えますか?(元に戻せます)",
+      "scannedAt": "スキャン日時:"
+    },
     "urlCopy": {
       "title": "URLをコピー",
       "message": "以下のURLをコピーしてください。",

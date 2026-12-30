@@ -66,9 +66,23 @@
     "shortenError": "Kurz-URL konnte nicht erstellt werden.",
     "copyError": "Kopieren fehlgeschlagen.",
     "copyManual": "Bitte mit Strg+C oder Cmd+C kopieren",
-    "urlTooLong": "URL ist zu lang zum Kürzen."
+    "urlTooLong": "URL ist zu lang zum Kürzen.",
+    "linkOpenFailed": "Dieser Link konnte nicht geöffnet werden. Er ist möglicherweise unvollständig oder dein Browser ist veraltet."
   },
   "modal": {
+    "alliance": {
+      "title": "Allianz-Layout importieren",
+      "message": "Gib die Königreichsnummer und das Allianzkürzel ein. Groß- und Kleinschreibung beachten.",
+      "kingdom": "Königreich",
+      "tag": "Allianzkürzel",
+      "submit": "Importieren",
+      "loading": "Wird geladen…",
+      "notFound": "Königreich oder Allianz nicht gefunden. Prüfe die Groß- und Kleinschreibung.",
+      "rateLimited": "Zu viele Anfragen. Bitte versuche es später erneut.",
+      "failed": "Layout konnte nicht geladen werden. Bitte versuche es später erneut.",
+      "replaceConfirm": "Aktuelles Layout durch das dieser Allianz ersetzen? (Kann rückgängig gemacht werden)",
+      "scannedAt": "Gescannt:"
+    },
     "urlCopy": {
       "title": "URL kopieren",
       "message": "Bitte kopieren Sie die folgende URL.",

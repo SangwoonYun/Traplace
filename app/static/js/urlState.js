@@ -37,6 +37,25 @@ const CODE_TO_KIND = Object.fromEntries(Object.entries(KIND_TO_CODE).map(([k, v]
 const toB36 = (n) => Number(n).toString(36);
 const fromB36 = (s) => parseInt(String(s), 36);
 
+/**
+ * Escape only the characters that are special inside a block token.
+ * URLSearchParams encodes the rest; encoding it here too would nearly double the
+ * length of non-Latin names. Decoded by decodeURIComponent, like older links.
+ * @param {string} label
+ * @returns {string}
+ */
+export const encodeLabel = (label) =>
+  label.replace(/[%;~*!]/g, (ch) => `%${ch.charCodeAt(0).toString(16).toUpperCase()}`);
+
+/**
+ * URLSearchParams.toString() without escaping "@", "," and ";", which are safe in a
+ * hash. Keeps large boards short enough to share; parsed the same either way.
+ * @param {URLSearchParams} params
+ * @returns {string}
+ */
+export const stringifyParams = (params) =>
+  params.toString().replace(/%(40|2C|3B)/g, (escaped) => decodeURIComponent(escaped));
+
 /* ---------------------------------------------
  * Red paint RLE (row-wise)
  * ------------------------------------------- */
@@ -153,7 +172,7 @@ function decodeRed(str, useBase36) {
  * Convert current state → compact querystring (hash payload).
  * Format (v=2):
  *   v=2
- *   b=<tokens>;...   where token = Code + size36 + '@' + cx36 + ',' + cy36 [+ '~' + encodeURIComponent(label)]
+ *   b=<tokens>;...   where token = Code + size36 + '@' + cx36 + ',' + cy36 [+ '~' + encodeLabel(label)]
  *   r=<RLE base36>
  * @returns {string}
  */
@@ -187,7 +206,7 @@ export function serializeState() {
 
         // Treat both Korean and English defaults as non-custom
         if (label && label !== '도시' && label !== 'City') {
-          token += `~${encodeURIComponent(label)}`;
+          token += `~${encodeLabel(label)}`;
         }
       } else if (b.kind === 'custom') {
         const labelEl = b.el?.querySelector('.label');
@@ -196,7 +215,7 @@ export function serializeState() {
 
         // Only save if label differs from default WxH format
         if (label && label !== defaultLabel) {
-          token += `~${encodeURIComponent(label)}`;
+          token += `~${encodeLabel(label)}`;
         }
       }
 
@@ -218,7 +237,7 @@ export function serializeState() {
   params.set('b', bItems.join(';'));
   if (rRLE) params.set('r', rRLE);
 
-  return params.toString();
+  return stringifyParams(params);
 }
 
 /**
@@ -320,6 +339,40 @@ export function deserializeState(qs) {
   const red = decodeRed(redParam, /* useBase36= */ isV2);
 
   return { blocks, red, ver };
+}
+
+/* ---------------------------------------------
+ * Compressed hash (v=3), used only for sharing large boards:
+ *   v=3&z=<base64url(deflate(JSON of the v2 params))>
+ * ------------------------------------------- */
+const pipeBytes = async (bytes, stream) =>
+  new Uint8Array(await new Response(new Response(bytes).body.pipeThrough(stream)).arrayBuffer());
+
+/**
+ * @param {string} qs v2 hash payload
+ * @returns {Promise<string>} v3 hash payload
+ */
+export async function compressHash(qs) {
+  const json = JSON.stringify([...new URLSearchParams(qs)]);
+  const bytes = await pipeBytes(new TextEncoder().encode(json), new CompressionStream('deflate'));
+  const binary = Array.from(bytes, (byte) => String.fromCharCode(byte)).join('');
+  const z = btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  return `v=3&z=${z}`;
+}
+
+/**
+ * Expand a v3 payload to v2; any other payload is returned unchanged.
+ * Throws if the payload is damaged or the browser cannot decompress.
+ * @param {string} qs
+ * @returns {Promise<string>}
+ */
+export async function expandHash(qs) {
+  const params = new URLSearchParams(qs);
+  if (params.get('v') !== '3') return qs;
+  const binary = atob((params.get('z') || '').replace(/-/g, '+').replace(/_/g, '/'));
+  const bytes = Uint8Array.from(binary, (ch) => ch.charCodeAt(0));
+  const json = new TextDecoder().decode(await pipeBytes(bytes, new DecompressionStream('deflate')));
+  return stringifyParams(new URLSearchParams(JSON.parse(json)));
 }
 
 /* ---------------------------------------------

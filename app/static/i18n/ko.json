@@ -66,9 +66,23 @@
     "shortenError": "단축 URL 생성에 실패했습니다.",
     "copyError": "복사에 실패했습니다.",
     "copyManual": "Ctrl+C 또는 Cmd+C로 복사해주세요",
-    "urlTooLong": "URL이 너무 길어 단축할 수 없습니다."
+    "urlTooLong": "URL이 너무 길어 단축할 수 없습니다.",
+    "linkOpenFailed": "링크를 열 수 없습니다. 링크가 잘렸거나 브라우저가 오래된 버전일 수 있습니다."
   },
   "modal": {
+    "alliance": {
+      "title": "연맹 배치 불러오기",
+      "message": "왕국 번호와 연맹 태그를 입력하세요. 태그는 대소문자를 구분합니다.",
+      "kingdom": "왕국",
+      "tag": "연맹 태그",
+      "submit": "불러오기",
+      "loading": "불러오는 중…",
+      "notFound": "왕국 또는 연맹을 찾을 수 없습니다. 대소문자를 확인해주세요.",
+      "rateLimited": "요청이 너무 많습니다. 잠시 후 다시 시도해주세요.",
+      "failed": "배치를 불러오지 못했습니다. 잠시 후 다시 시도해주세요.",
+      "replaceConfirm": "현재 배치를 이 연맹의 배치로 교체할까요? (되돌리기 가능)",
+      "scannedAt": "스캔 시각:"
+    },
     "urlCopy": {
       "title": "URL 복사",
       "message": "아래 주소를 복사해주세요.",

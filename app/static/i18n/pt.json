@@ -66,9 +66,23 @@
     "shortenError": "Falha ao criar URL curta.",
     "copyError": "Falha ao copiar.",
     "copyManual": "Por favor, copie com Ctrl+C ou Cmd+C",
-    "urlTooLong": "URL muito longa para ser encurtada."
+    "urlTooLong": "URL muito longa para ser encurtada.",
+    "linkOpenFailed": "Não foi possível abrir o link. Ele pode estar incompleto ou o navegador pode estar desatualizado."
   },
   "modal": {
+    "alliance": {
+      "title": "Importar disposição da aliança",
+      "message": "Digite o número do reino e a tag da aliança. Maiúsculas e minúsculas são diferenciadas.",
+      "kingdom": "Reino",
+      "tag": "Tag da aliança",
+      "submit": "Importar",
+      "loading": "Carregando…",
+      "notFound": "Reino ou aliança não encontrados. Verifique maiúsculas e minúsculas.",
+      "rateLimited": "Muitas solicitações. Tente novamente mais tarde.",
+      "failed": "Não foi possível carregar a disposição. Tente novamente mais tarde.",
+      "replaceConfirm": "Substituir a disposição atual pela desta aliança? (Pode ser desfeito)",
+      "scannedAt": "Escaneado:"
+    },
     "urlCopy": {
       "title": "Copiar URL",
       "message": "Por favor, copie a URL abaixo.",

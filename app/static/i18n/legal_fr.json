@@ -45,8 +45,8 @@
             "title": "2.3 URLs Raccourcies",
             "content": "Lorsque vous créez une URL raccourcie (<code>/s/&lt;code&gt;</code>), nous stockons temporairement la correspondance entre le code court et le chemin de votre URL originale dans Redis avec une durée de vie (TTL). Ces données sont :",
             "list": [
-              "Stockées pendant 7 jours à partir du dernier accès",
-              "TTL automatiquement renouvelé à 7 jours lorsque l'URL raccourcie est accédée",
+              "Stockées pendant 30 jours à partir du dernier accès",
+              "TTL automatiquement renouvelé à 30 jours lorsque l'URL raccourcie est accédée",
               "Non liées à des informations personnelles",
               "Supprimées automatiquement après expiration"
             ]
@@ -159,7 +159,7 @@
         "title": "5. Données et Confidentialité",
         "list": [
           "Vos données de carte sont stockées localement dans l'URL de votre navigateur. Nous ne stockons pas les configurations de carte sur nos serveurs.",
-          "Les URLs raccourcies sont temporairement mises en cache dans Redis pendant 7 jours à partir du dernier accès. Chaque accès renouvelle le TTL pour 7 jours supplémentaires. Les URLs expirent automatiquement si elles ne sont pas accédées.",
+          "Les URLs raccourcies sont temporairement mises en cache dans Redis pendant 30 jours à partir du dernier accès. Chaque accès renouvelle le TTL pour 30 jours supplémentaires. Les URLs expirent automatiquement si elles ne sont pas accédées.",
           "Nous collectons des données d'analyse anonymes uniquement avec votre consentement. Consultez notre Politique de Confidentialité pour plus de détails."
         ]
       },
@@ -225,5 +225,5 @@
     "terms": "Conditions d'Utilisation",
     "github": "GitHub"
   },
-  "last_updated": "2025-11-03"
+  "last_updated": "2026-12-30"
 }

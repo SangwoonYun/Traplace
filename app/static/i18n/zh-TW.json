@@ -66,9 +66,23 @@
     "shortenError": "建立短網址失敗。",
     "copyError": "複製失敗。",
     "copyManual": "請使用 Ctrl+C 或 Cmd+C 複製",
-    "urlTooLong": "URL過長，無法縮短。"
+    "urlTooLong": "URL過長，無法縮短。",
+    "linkOpenFailed": "無法開啟此連結。連結可能不完整，或瀏覽器版本過舊。"
   },
   "modal": {
+    "alliance": {
+      "title": "匯入聯盟佈局",
+      "message": "請輸入王國編號和聯盟簡稱。簡稱區分大小寫。",
+      "kingdom": "王國",
+      "tag": "聯盟簡稱",
+      "submit": "匯入",
+      "loading": "載入中…",
+      "notFound": "找不到王國或聯盟。請檢查大小寫。",
+      "rateLimited": "請求過多，請稍後再試。",
+      "failed": "無法載入佈局，請稍後再試。",
+      "replaceConfirm": "以該聯盟的佈局取代目前佈局？（可復原）",
+      "scannedAt": "掃描時間："
+    },
     "urlCopy": {
       "title": "複製網址",
       "message": "請複製以下網址。",
