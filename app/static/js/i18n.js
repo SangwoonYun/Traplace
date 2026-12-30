@@ -94,6 +94,7 @@ const BUILTIN_EN = {
  * Priority:
  * 1) window.I18N_BASES if provided (array of base URLs)
  * 2) Fallback to origin-based defaults:
+ *    - ../i18n relative to this module
  *    - {origin}/static/i18n
  *    - {origin}/i18n
  * @returns {string[]}
@@ -104,7 +105,10 @@ function getBases() {
     return g.I18N_BASES;
   }
   const origin = location.origin; // e.g., https://example.com[:port]
-  return [`${origin}/static/i18n`, `${origin}/i18n`];
+  // Versioned (long-cached) copy next to this module first; it disappears after a
+  // deploy, so tabs opened before that fall back to the unversioned path.
+  const versioned = new URL('../i18n', import.meta.url).href;
+  return [versioned, `${origin}/static/i18n`, `${origin}/i18n`];
 }
 
 /* ---------------------------------------------

@@ -9,6 +9,7 @@ import os
 
 from flask import Flask
 
+from .assets import init_assets
 from .config import get_config
 from .extensions import init_extensions
 from .routes.core import bp as core_bp
@@ -36,6 +37,7 @@ def create_app(env: str | None = None) -> Flask:
 
     # Initialize extensions (DB, cache, login, etc.)
     init_extensions(app)
+    init_assets(app)
 
     # Register blueprints
     app.register_blueprint(core_bp)

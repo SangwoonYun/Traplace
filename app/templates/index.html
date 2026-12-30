@@ -23,11 +23,16 @@
     <title>Kingshot Traplace</title>
 
     <!-- Icons & Styles -->
-    <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" />
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}" />
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/grid.css') }}" />
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/blocks.css') }}" />
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/ui.css') }}" />
+    <link rel="icon" href="{{ asset_url('favicon.ico') }}" />
+    <link rel="stylesheet" href="{{ asset_url('css/base.css') }}" />
+    <link rel="stylesheet" href="{{ asset_url('css/grid.css') }}" />
+    <link rel="stylesheet" href="{{ asset_url('css/blocks.css') }}" />
+    <link rel="stylesheet" href="{{ asset_url('css/ui.css') }}" />
+
+    <!-- Fetch the whole module graph in parallel instead of import by import -->
+    {% for name in js_modules %}
+    <link rel="modulepreload" href="{{ asset_url(name) }}" />
+    {% endfor %}
   </head>
 
   <body>
@@ -180,7 +185,8 @@
             >
               <img
                 class="qr-img"
-                src="{{ url_for('static', filename='img/qr-code-bmc.png') }}"
+                loading="lazy"
+                src="{{ asset_url('img/qr-code-bmc.png') }}"
                 alt="Buy me a coffee QR"
               />
             </a>
@@ -197,7 +203,8 @@
             >
               <img
                 class="qr-img"
-                src="{{ url_for('static', filename='img/qr-code-toss.jpg') }}"
+                loading="lazy"
+                src="{{ asset_url('img/qr-code-toss.jpg') }}"
                 alt="Toss QR"
               />
             </a>
@@ -216,7 +223,7 @@
           >
             <img
               class="github-icon"
-              src="{{ url_for('static', filename='img/github-mark.svg') }}"
+              src="{{ asset_url('img/github-mark.svg') }}"
               alt="GitHub"
             />
           </a>
@@ -427,6 +434,6 @@
     </div>
 
     <noscript>Please enable JavaScript to use this app.</noscript>
-    <script type="module" src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script type="module" src="{{ asset_url('js/main.js') }}"></script>
   </body>
 </html>

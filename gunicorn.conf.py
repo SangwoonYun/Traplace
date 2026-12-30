@@ -10,8 +10,9 @@ bind = '0.0.0.0:8000'
 # Number of worker processes
 workers = 4
 
-# Worker class
-worker_class = 'sync'
+# Worker class (threads let one worker serve parallel asset requests)
+worker_class = 'gthread'
+threads = 4
 
 # Timeout in seconds
 timeout = 30
