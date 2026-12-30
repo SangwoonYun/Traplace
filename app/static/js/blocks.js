@@ -95,12 +95,24 @@ function applyBlockStyle(b, invalid) {
  * Validation (based on union of blue painted cells)
  * ------------------------------------------- */
 /**
- * Keep the game coordinates of a city on its label; shown below the name by blocks.css.
- * NOTE: x and y are swapped because the world is rotated (same as cursor.js).
+ * Keep the march times to the traps and the game coordinates of a city on its label;
+ * blocks.css shows them below the name.
+ * @param {object} b city block
+ * @param {object[]} traps trap blocks
  */
-function updateCoord(b) {
+function updateCityInfo(b, traps) {
+  const { dataset } = b.el.querySelector('.label');
   const { cx, cy } = posToCell(b.left, b.top);
-  b.el.querySelector('.label').dataset.coord = `${cy},${cx}`;
+  // NOTE: x and y are swapped because the world is rotated (same as cursor.js)
+  dataset.coord = `${cy},${cx}`;
+
+  const times = traps.map((trap) => {
+    const { cx: trapX, cy: trapY } = posToCell(trap.left, trap.top);
+    const offset = (trap.size - b.size) / 2; // between centers
+    return Math.round(Math.hypot(trapX - cx + offset, trapY - cy + offset) * 3.19);
+  });
+  if (times.length) dataset.march = `(${times.join(',')})`;
+  else delete dataset.march;
 }
 
 /**
@@ -108,6 +120,7 @@ function updateCoord(b) {
  * Only city and trap blocks need to be within the painted area.
  */
 export function validateAllObjects() {
+  const traps = state.blocks.filter((b) => b.kind === 'trap');
   for (const b of state.blocks) {
     // Only validate city and trap blocks against painted area
     const needsValidation = b.kind === 'city' || b.kind === 'trap';
@@ -129,7 +142,7 @@ export function validateAllObjects() {
     }
 
     applyBlockStyle(b, invalid);
-    if (b.kind === 'city') updateCoord(b);
+    if (b.kind === 'city') updateCityInfo(b, traps);
   }
 }
 

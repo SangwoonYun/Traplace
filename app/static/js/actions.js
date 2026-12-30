@@ -2,7 +2,7 @@
 /**
  * High-level UI actions and keyboard shortcuts.
  * - Sets toolbar titles (with platform-specific shortcuts)
- * - Applies city labels with distances to traps
+ * - Shows the march times from cities to traps
  * - Reset / Copy URL / Export PNG / Undo / Redo behaviors
  */
 
@@ -35,6 +35,7 @@ import { undo, redo, onHistoryChange, saveCheckpoint } from './history.js';
 import { posToCell } from './transform.js';
 import { makeMovable } from './interactions/drag.js';
 import { t } from './i18n.js';
+import { setupViewToggle } from './viewToggle.js';
 
 /** Platform detection (used for shortcut hint labels). */
 function isMac() {
@@ -69,66 +70,6 @@ export function setTitles() {
 function blockCenterInCells(b) {
   const { cx, cy } = posToCell(b.left, b.top); // top-left cell
   return { x: cx + b.size / 2, y: cy + b.size / 2 };
-}
-
-/**
- * Update a label element to append/replace a trailing "(...)" part with valuesStr.
- * Keeps the base text if present; otherwise uses fallbackBaseText.
- * @param {HTMLElement} labelEl
- * @param {string} valuesStr
- * @param {string} fallbackBaseText
- */
-function setParenValues(labelEl, valuesStr, fallbackBaseText) {
-  const cur = (labelEl.textContent || '').trim();
-  // Split base and trailing parenthesized values (only the last group)
-  const m = cur.match(/^(.*?)(?:\s*\((.*?)\))?\s*$/);
-  let base = m && m[1] ? m[1].trim() : '';
-  if (!base) base = (fallbackBaseText || '').trim();
-
-  labelEl.textContent = base ? `${base} (${valuesStr})` : `(${valuesStr})`;
-}
-
-/**
- * For every city label, compute distance to each trap (Euclidean),
- * multiply by 3.19, round to integer, and fill into trailing "(...)".
- * Keeps existing label base text and only updates the parentheses part.
- */
-function applyCityLabelsWithTrapDistance() {
-  const cities = state.blocks.filter((b) => b.kind === 'city');
-  const traps = state.blocks.filter((b) => b.kind === 'trap');
-
-  if (cities.length === 0) {
-    alert(t('alert.noCities'));
-    return;
-  }
-  if (traps.length === 0) {
-    // Fixed: previously used 'noCities' for both cases
-    alert(t('alert.noTraps'));
-    return;
-  }
-
-  const trapCenters = traps.map(blockCenterInCells);
-
-  for (const city of cities) {
-    const c = blockCenterInCells(city);
-    const values = trapCenters.map((tc) => {
-      const dx = c.x - tc.x;
-      const dy = c.y - tc.y;
-      const d = Math.hypot(dx, dy);
-      return Math.round(d * 3.19);
-    });
-    const valuesStr = values.join(',');
-
-    const labelEl = city.el?.querySelector('.label');
-    if (!labelEl) continue;
-
-    const fallbackBase = t('palette.city');
-    setParenValues(labelEl, valuesStr, fallbackBase);
-  }
-
-  // Persist URL and history snapshot
-  saveToURLImmediate();
-  saveCheckpoint();
 }
 
 /**
@@ -304,9 +245,10 @@ export function setupActions() {
   btnUndo?.addEventListener('click', () => undo());
   btnRedo?.addEventListener('click', () => redo());
 
-  // City labels <= distances to traps
-  btnCityTrapDist?.addEventListener('click', () => {
-    applyCityLabelsWithTrapDistance();
+  // March times from each city to the traps, below the city names
+  setupViewToggle(btnCityTrapDist, 'show-march', 'showMarch', () => {
+    if (!state.blocks.some((b) => b.kind === 'city')) alert(t('alert.noCities'));
+    else if (!state.blocks.some((b) => b.kind === 'trap')) alert(t('alert.noTraps'));
   });
 
   // Reset board

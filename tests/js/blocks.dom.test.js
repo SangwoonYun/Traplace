@@ -247,6 +247,26 @@ describe('city coordinates', () => {
   });
 });
 
+describe('march times', () => {
+  it('follow the city and the traps, without becoming part of the name', async () => {
+    const { serializeState } = await import('../../app/static/js/urlState.js');
+    const city = createBlock('city', 2, 480, 480);
+    const { dataset } = city.querySelector('.label');
+    expect(dataset.march).toBeUndefined();
+
+    // Centers: city (11, 11), trap (21.5, 11.5)
+    const trap = createBlock('trap', 3, 20 * 48, 480);
+    expect(dataset.march).toBe(`(${Math.round(Math.hypot(10.5, 0.5) * 3.19)})`);
+    createBlock('trap', 3, 480, 40 * 48);
+    expect(dataset.march).toBe('(34,97)');
+    updateBlockPosition(trap, 30 * 48, 480);
+    expect(dataset.march).toBe('(65,97)');
+    deleteBlock(trap);
+    expect(dataset.march).toBe('(97)');
+    expect(serializeState()).not.toContain('~');
+  });
+});
+
 describe('building skins', () => {
   it('depend on the kind only, except turrets and cities', async () => {
     const { skinOf } = await import('../../app/static/js/skins.js');

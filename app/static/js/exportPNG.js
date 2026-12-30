@@ -494,7 +494,7 @@ function labelText(b) {
  * Draw label text with support for font size and word wrap.
  * With `skinH` (block height in px) it sits at the bottom of the block, outlined,
  * like the label of a city shown with its skin (see blocks.css).
- * `coord` is an extra, smaller line below the text.
+ * `info` are extra, smaller lines below the text.
  */
 function drawLabel(
   ctx,
@@ -506,7 +506,7 @@ function drawLabel(
   wordWrap = false,
   dpr = 1,
   skinH = 0,
-  coord = '',
+  info = [],
 ) {
   if (!text) return;
 
@@ -577,7 +577,7 @@ function drawLabel(
     if (currentLine) lines.push(currentLine);
   }
 
-  const totalHeight = (lines.length + (coord ? 1 : 0)) * lineHeight;
+  const totalHeight = (lines.length + info.length) * lineHeight;
   const padding = wordWrap ? 4 : 0;
   const top = skinH ? y + skinH / 2 - padding - totalHeight : y - totalHeight / 2;
   let lineY = top + lineHeight / 2;
@@ -586,9 +586,10 @@ function drawLabel(
     drawLine(line, lineY);
     lineY += lineHeight;
   }
-  if (coord) {
-    ctx.font = labelFont(fSize * 0.85);
-    drawLine(coord, lineY);
+  ctx.font = labelFont(fSize * 0.85);
+  for (const line of info) {
+    drawLine(line, lineY);
+    lineY += lineHeight;
   }
   ctx.restore();
 }
@@ -845,7 +846,8 @@ export async function exportPNG() {
     // The castle's name stays clear of the south turret, as in blocks.css
     const labelBox = b.kind === 'castle' ? w * 0.7 : w;
     const skinH = images.has(art?.url) ? labelBox : 0;
-    const coord = isShown('show-coords') ? b.el.querySelector('.label').dataset.coord : '';
+    const { march, coord } = b.el.querySelector('.label').dataset;
+    const info = [isShown('show-march') && march, isShown('show-coords') && coord].filter(Boolean);
     drawLabel(
       ctx,
       labelText(b),
@@ -856,7 +858,7 @@ export async function exportPNG() {
       !!b.wordWrap,
       effectiveDpr,
       skinH,
-      coord,
+      info,
     );
   }
 

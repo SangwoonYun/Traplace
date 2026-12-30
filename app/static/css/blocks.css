@@ -153,20 +153,28 @@ html[dir='rtl'] .block .label {
 }
 
 /* ---------------------------------------------
- * City coordinates (toolbar toggle; exportPNG.js draws them too)
+ * March times and coordinates below city names
+ * (toolbar toggles; exportPNG.js draws them too)
  * ------------------------------------------- */
-.show-coords .block[data-kind='city'] .label:not(.editing) {
+:is(.show-march, .show-coords) .block[data-kind='city'] .label:not(.editing) {
   flex-direction: column;
   align-items: center;
 }
 
+.show-march .block[data-kind='city'] .label[data-march]:not(.editing)::before,
 .show-coords .block[data-kind='city'] .label:not(.editing)::after {
   content: attr(data-coord);
+  order: 2;
   font-size: 0.85em;
   white-space: nowrap;
 }
 
-.show-coords.show-skins .block[data-kind='city'][data-skin] .label:not(.editing) {
+.show-march .block[data-kind='city'] .label[data-march]:not(.editing)::before {
+  content: attr(data-march);
+  order: 1;
+}
+
+.show-skins:is(.show-march, .show-coords) .block[data-kind='city'][data-skin] .label:not(.editing) {
   justify-content: flex-end;
 }
 
