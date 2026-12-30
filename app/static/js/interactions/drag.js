@@ -7,7 +7,7 @@
  */
 
 import { state, cellPx, blockByEl } from '../state.js';
-import { outlinesPreviewLayer, snapEl, palette, trash, viewport } from '../dom.js';
+import { snapEl, palette, trash, viewport } from '../dom.js';
 import { clientToLocalRot, snapLocal } from '../transform.js';
 import { setDragScrollLock } from './hscroll.js';
 import { PAINTER_KINDS } from '../painter.js';
@@ -163,9 +163,8 @@ function updateDragAt(clientX, clientY) {
   snapEl.style.height = `${h * cpx}px`;
 
   if (PAINTER_KINDS.has(kind)) {
-    showPreview(kind, snapped.left, snapped.top, size, true);
+    showPreview(kind, snapped.left, snapped.top, size);
   } else {
-    outlinesPreviewLayer.innerHTML = '';
     clearPreview();
   }
 

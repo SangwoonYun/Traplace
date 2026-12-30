@@ -49,18 +49,6 @@ describe('[P2] recomputePaint cascade during drag', () => {
   });
 });
 
-describe('[P3] renderCells() full DOM re-creation', () => {
-  it('render.js should not wipe innerHTML on every call', () => {
-    const src = read(JS('render.js'));
-    // After fix: layer.innerHTML = '' is removed / guarded
-    // This will FAIL until P3 is implemented.
-    const renderCellsFn = src.slice(src.indexOf('export function renderCells'));
-    // Grab just the function body (up to the next export or end of file)
-    const body = renderCellsFn.slice(0, renderCellsFn.indexOf('\nexport', 10) || undefined);
-    expect(body).not.toContain("layer.innerHTML = ''");
-  });
-});
-
 describe('[P4] console.log in recomputeRedZone() hot path', () => {
   it('render.js recomputeRedZone should not contain console.log', () => {
     const src = read(JS('render.js'));

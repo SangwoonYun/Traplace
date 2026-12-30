@@ -35,7 +35,7 @@ function setZoom(newZoom, pivotClientX, pivotClientY, expand) {
 
   // 2) Apply zoom (CSS variable)
   state.zoom = newZoom;
-  document.documentElement.style.setProperty('--zoom', String(state.zoom));
+  rot.style.setProperty('--zoom', String(state.zoom));
   updateBadge();
 
   // 3) Re-project the same local point AFTER zoom, then scroll to keep it fixed

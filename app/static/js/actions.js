@@ -8,11 +8,6 @@
 
 import { state, cellPx, blockByEl } from './state.js';
 import {
-  tilesLayer,
-  outlinesLayer,
-  outlinesPreviewLayer,
-  previewLayer,
-  userLayer,
   rot,
   btnReset,
   btnCopyURL,
@@ -25,13 +20,7 @@ import {
   btnTrap,
   btnCityTrapDist,
 } from './dom.js';
-import {
-  recomputePaint,
-  renderUserTiles,
-  centerToWorldCenter,
-  centerToCell,
-  invalidateLayerCache,
-} from './render.js';
+import { recomputePaint, renderUserTiles, centerToWorldCenter, centerToCell } from './render.js';
 import { validateAllObjects, createBlock } from './blocks.js';
 import { updateAllCounts } from './counters.js';
 import {
@@ -336,14 +325,6 @@ export function setupActions() {
     state.blocks = state.blocks.filter((b) => b.immutable);
     state.paintedSet.clear();
     state.userPaint.clear();
-
-    invalidateLayerCache(tilesLayer);
-    invalidateLayerCache(previewLayer);
-    tilesLayer.innerHTML = '';
-    userLayer.innerHTML = '';
-    outlinesLayer.innerHTML = '';
-    outlinesPreviewLayer.innerHTML = '';
-    previewLayer.innerHTML = '';
 
     recomputePaint();
     renderUserTiles();

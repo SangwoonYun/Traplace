@@ -13,12 +13,13 @@ import {
   viewport,
   world,
   rot,
-  tilesLayer,
+  tilesFillPath,
+  tilesEdgePath,
   redZoneLayer,
-  userLayer,
+  userTilesPath,
   outlinesLayer,
-  outlinesPreviewLayer,
-  previewLayer,
+  outlinePreviewEl,
+  areaPreviewEl,
   badgeCoord,
   badgeZoom,
 } from './dom.js';
@@ -118,126 +119,56 @@ export function centerToInitialPosition() {
  * Core painters
  * ------------------------------------------- */
 
-/**
- * Per-layer state for renderCells diff: tracks the previous cell set and the
- * DOM element for each cell key so we can add/remove only what changed.
- * @type {WeakMap<HTMLElement, {keys: Set<string>, els: Map<string, HTMLElement>}>}
- */
-const _layerState = new WeakMap();
+/** Integer cell key: much cheaper to build, look up and decode than "x,y". */
+const packCell = (x, y) => y * 0x10000 + x;
 
 /**
- * Render a set of cells onto a layer as blue tiles with perimeter borders.
- * Diffs against the previous call for the same layer — only adds/removes
- * tiles that changed, and re-styles neighbours whose border edges may have
- * flipped.
- * @param {HTMLElement} layer
- * @param {{x:number,y:number}[]} cellList
- * @param {{dashed?: boolean}} [opts]
+ * Build one SVG path covering a set of cells, merging horizontal neighbours.
+ * One path per layer (instead of one element per cell) keeps the DOM small.
+ * @param {Set<number>} cells packCell() keys
+ * @returns {string}
  */
-export function renderCells(layer, cellList, opts) {
-  const cpx = cellPx();
-  const dashed = opts?.dashed ? 'dashed' : 'solid';
-  const style = getComputedStyle(document.documentElement);
-  const col = style.getPropertyValue('--paint-blue-border').trim() || 'rgba(66,133,244,0.9)';
-  const thickness = '2px';
-
-  const newKeys = new Set(cellList.map((c) => keyOf(c.x, c.y)));
-
-  /** Build / update one tile element for position (x, y). */
-  function makeTile(x, y) {
-    const t = document.createElement('div');
-    t.className = 'tile';
-    t.style.left = `${x * cpx}px`;
-    t.style.top = `${y * cpx}px`;
-    t.style.width = `${cpx}px`;
-    t.style.height = `${cpx}px`;
-    return t;
+function cellsPath(cells) {
+  const c = cellPx();
+  let d = '';
+  for (const k of cells) {
+    if (cells.has(k - 1)) continue; // covered by the run starting further left
+    let w = 1;
+    while (cells.has(k + w)) w++;
+    d += rectPath((k & 0xffff) * c, (k >> 16) * c, w * c, c);
   }
-
-  /** Apply border style to an existing tile element. */
-  function styleTile(t, x, y) {
-    const top = !newKeys.has(keyOf(x, y - 1));
-    const right = !newKeys.has(keyOf(x + 1, y));
-    const bottom = !newKeys.has(keyOf(x, y + 1));
-    const left = !newKeys.has(keyOf(x - 1, y));
-    t.style.borderTop = top ? `${thickness} ${dashed} ${col}` : '0';
-    t.style.borderRight = right ? `${thickness} ${dashed} ${col}` : '0';
-    t.style.borderBottom = bottom ? `${thickness} ${dashed} ${col}` : '0';
-    t.style.borderLeft = left ? `${thickness} ${dashed} ${col}` : '0';
-  }
-
-  const prev = _layerState.get(layer);
-
-  // First render for this layer — build everything from scratch.
-  if (!prev) {
-    const els = new Map();
-    for (const c of cellList) {
-      const k = keyOf(c.x, c.y);
-      const t = makeTile(c.x, c.y);
-      styleTile(t, c.x, c.y);
-      layer.appendChild(t);
-      els.set(k, t);
-    }
-    _layerState.set(layer, { keys: newKeys, els });
-    return;
-  }
-
-  const { keys: oldKeys, els } = prev;
-
-  // Collect keys whose border appearance may have changed (neighbours of
-  // added/removed cells).
-  const toRestyle = new Set();
-
-  // Remove tiles that are no longer in the set.
-  for (const k of oldKeys) {
-    if (!newKeys.has(k)) {
-      const t = els.get(k);
-      if (t) layer.removeChild(t);
-      els.delete(k);
-
-      // Neighbours may now have an exposed edge.
-      const [x, y] = k.split(',').map(Number);
-      for (const nk of [keyOf(x, y - 1), keyOf(x + 1, y), keyOf(x, y + 1), keyOf(x - 1, y)]) {
-        if (newKeys.has(nk)) toRestyle.add(nk);
-      }
-    }
-  }
-
-  // Add tiles that are newly in the set.
-  for (const k of newKeys) {
-    if (!oldKeys.has(k)) {
-      const [x, y] = k.split(',').map(Number);
-      const t = makeTile(x, y);
-      layer.appendChild(t);
-      els.set(k, t);
-      toRestyle.add(k);
-
-      // Neighbours may now have a covered edge.
-      for (const nk of [keyOf(x, y - 1), keyOf(x + 1, y), keyOf(x, y + 1), keyOf(x - 1, y)]) {
-        if (newKeys.has(nk)) toRestyle.add(nk);
-      }
-    }
-  }
-
-  // Re-style only the affected tiles.
-  for (const k of toRestyle) {
-    const t = els.get(k);
-    if (!t) continue;
-    const [x, y] = k.split(',').map(Number);
-    styleTile(t, x, y);
-  }
-
-  prev.keys = newKeys;
+  return d;
 }
 
 /**
- * Invalidate the renderCells diff cache for a layer.
- * Call this before clearing a layer's innerHTML outside of renderCells so the
- * next renderCells call treats it as a fresh render.
- * @param {HTMLElement} layer
+ * Build one SVG path for the border drawn inside the perimeter of a set of cells.
+ * @param {Set<number>} cells packCell() keys
+ * @returns {string}
  */
-export function invalidateLayerCache(layer) {
-  _layerState.delete(layer);
+function perimeterPath(cells) {
+  const c = cellPx();
+  const t = 2; // border thickness (px)
+  let d = '';
+  for (const k of cells) {
+    const px = (k & 0xffff) * c;
+    const py = (k >> 16) * c;
+    if (!cells.has(k - 0x10000)) d += rectPath(px, py, c, t);
+    if (!cells.has(k + 1)) d += rectPath(px + c - t, py, t, c);
+    if (!cells.has(k + 0x10000)) d += rectPath(px, py + c - t, c, t);
+    if (!cells.has(k - 1)) d += rectPath(px, py, t, c);
+  }
+  return d;
+}
+
+const rectPath = (x, y, w, h) => `M${x} ${y}h${w}v${h}h${-w}z`;
+
+/** Position an absolutely positioned element over an inclusive cell range. */
+function placeOverCells(el, { minx, miny, maxx, maxy }) {
+  const c = cellPx();
+  el.style.left = `${minx * c}px`;
+  el.style.top = `${miny * c}px`;
+  el.style.width = `${(maxx - minx + 1) * c}px`;
+  el.style.height = `${(maxy - miny + 1) * c}px`;
 }
 
 /**
@@ -275,19 +206,12 @@ export function renderRedZone() {
 
 /** Render user-painted red tiles. */
 export function renderUserTiles() {
-  userLayer.innerHTML = '';
-  const cpx = cellPx();
-  const fragment = document.createDocumentFragment();
-
+  const cells = new Set();
   for (const k of state.userPaint) {
     const [x, y] = k.split(',').map(Number);
-    const d = document.createElement('div');
-    d.className = 'tile-red';
-    d.style.cssText = `transform:translate(${x * cpx}px,${y * cpx}px);width:${cpx}px;height:${cpx}px`;
-    fragment.appendChild(d);
+    cells.add(packCell(x, y));
   }
-
-  userLayer.appendChild(fragment);
+  userTilesPath.setAttribute('d', cellsPath(cells));
 }
 
 /** Render dashed bounding boxes for painter areas (HQ/Flag). */
@@ -299,15 +223,10 @@ export function renderOutlines() {
     const { cx, cy } = posToCell(b.left, b.top);
     const centerCx = cx + Math.floor(b.size / 2);
     const centerCy = cy + Math.floor(b.size / 2);
-    const { minx, miny, maxx, maxy } = areaBoundingBox(b.kind, centerCx, centerCy);
 
     const el = document.createElement('div');
     el.className = 'area-outline';
-    const cpx = cellPx();
-    el.style.left = `${minx * cpx}px`;
-    el.style.top = `${miny * cpx}px`;
-    el.style.width = `${(maxx - minx + 1) * cpx}px`;
-    el.style.height = `${(maxy - miny + 1) * cpx}px`;
+    placeOverCells(el, areaBoundingBox(b.kind, centerCx, centerCy));
     outlinesLayer.appendChild(el);
   }
 }
@@ -318,6 +237,7 @@ export function renderOutlines() {
  */
 export function recomputePaint() {
   state.paintedSet = new Set();
+  const cells = new Set();
 
   for (const b of state.blocks) {
     if (!PAINTER_KINDS.has(b.kind)) continue;
@@ -328,15 +248,12 @@ export function recomputePaint() {
 
     for (const c of cellsForKindAt(b.kind, centerCx, centerCy)) {
       state.paintedSet.add(keyOf(c.x, c.y));
+      cells.add(packCell(c.x, c.y));
     }
   }
 
-  const cells = [...state.paintedSet].map((k) => {
-    const [x, y] = k.split(',').map(Number);
-    return { x, y };
-  });
-
-  renderCells(tilesLayer, cells, { dashed: false });
+  tilesFillPath.setAttribute('d', cellsPath(cells));
+  tilesEdgePath.setAttribute('d', perimeterPath(cells));
   renderOutlines();
 }
 
@@ -369,37 +286,23 @@ export function recomputeRedZone() {
  * @param {number} snappedLeft
  * @param {number} snappedTop
  * @param {number} size
- * @param {boolean} [show=true]
  */
-export function showPreview(kind, snappedLeft, snappedTop, size, show = true) {
-  outlinesPreviewLayer.innerHTML = '';
-  if (!show) {
-    renderCells(previewLayer, []);
-    return;
-  }
-
+export function showPreview(kind, snappedLeft, snappedTop, size) {
   const { cx, cy } = posToCell(snappedLeft, snappedTop);
   const centerCx = cx + Math.floor(size / 2);
   const centerCy = cy + Math.floor(size / 2);
+  const box = areaBoundingBox(kind, centerCx, centerCy);
 
-  const cells = cellsForKindAt(kind, centerCx, centerCy);
-  renderCells(previewLayer, cells, { dashed: true });
-
-  const { minx, miny, maxx, maxy } = areaBoundingBox(kind, centerCx, centerCy);
-  const rect = document.createElement('div');
-  rect.className = 'area-outline';
-  const cpx = cellPx();
-  rect.style.left = `${minx * cpx}px`;
-  rect.style.top = `${miny * cpx}px`;
-  rect.style.width = `${(maxx - minx + 1) * cpx}px`;
-  rect.style.height = `${(maxy - miny + 1) * cpx}px`;
-  outlinesPreviewLayer.appendChild(rect);
+  for (const el of [areaPreviewEl, outlinePreviewEl]) {
+    placeOverCells(el, box);
+    el.style.display = 'block';
+  }
 }
 
 /** Clear any active preview overlays. */
 export function clearPreview() {
-  outlinesPreviewLayer.innerHTML = '';
-  renderCells(previewLayer, []);
+  areaPreviewEl.style.display = 'none';
+  outlinePreviewEl.style.display = 'none';
 }
 
 /* ---------------------------------------------
