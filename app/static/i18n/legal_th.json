@@ -197,7 +197,8 @@
         "content": "บริการใช้บริการบุคคลที่สามรวมถึง:",
         "list": [
           "<strong>Google Analytics:</strong> ภายใต้นโยบายความเป็นส่วนตัวและข้อกำหนดของ Google",
-          "<strong>CDN และผู้ให้บริการโฮสติ้ง:</strong> ภายใต้ข้อกำหนดของพวกเขา"
+          "<strong>CDN และผู้ให้บริการโฮสติ้ง:</strong> ภายใต้ข้อกำหนดของพวกเขา",
+          "<strong><a href=\"https://mightpulse.com/\" target=\"_blank\" rel=\"noopener noreferrer\">MightPulse</a>:</strong> แหล่งที่มาของผังพันธมิตรที่นำเข้าและรูปภาพสกิน"
         ],
         "footer": "เราไม่รับผิดชอบต่อบริการบุคคลที่สามหรือนโยบายของพวกเขา"
       },

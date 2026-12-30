@@ -8,7 +8,7 @@ import { btnAlliance } from './dom.js';
 import { centerToCell } from './render.js';
 import { applySerialized, saveCheckpoint } from './history.js';
 import { encodeLabel, stringifyParams } from './urlState.js';
-import { t, currentLang } from './i18n.js';
+import { t } from './i18n.js';
 
 const SIZES = { hq: 3, flag: 1, trap: 3, city: 2 };
 const CODES = { hq: 'H', flag: 'F', trap: 'T', city: 'C' };
@@ -86,10 +86,7 @@ export function setupAllianceImport() {
       applySerialized(layoutToSerialized(layout.blocks));
       saveCheckpoint();
       centerOnLayout(layout.blocks);
-
-      const scanned = new Date(layout.updated_at * 1000).toLocaleString(currentLang());
-      const name = layout.name || tag.value.trim();
-      status.textContent = `✓ ${name} · ${t('modal.alliance.scannedAt')} ${scanned}`;
+      close();
     } catch (err) {
       console.error('Alliance import error:', err);
       status.textContent = t('modal.alliance.failed');

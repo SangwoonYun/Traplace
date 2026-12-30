@@ -24,7 +24,7 @@
       "title": "Seret blok ke area ini untuk menghapusnya"
     },
     "footer": {
-      "credit": "Created by #120 [WIN] 방구석개발자",
+      "credit": "Created by #347 [KIW] 방구석개발자",
       "bmc": "Buy me a coffee",
       "toss": "Toss",
       "privacy": "Kebijakan Privasi",
@@ -83,8 +83,7 @@
       "notFound": "Kerajaan atau aliansi tidak ditemukan. Periksa huruf besar dan kecil.",
       "rateLimited": "Terlalu banyak permintaan. Coba lagi nanti.",
       "failed": "Gagal memuat tata letak. Coba lagi nanti.",
-      "replaceConfirm": "Ganti tata letak saat ini dengan milik aliansi ini? (Dapat diurungkan)",
-      "scannedAt": "Dipindai:"
+      "replaceConfirm": "Ganti tata letak saat ini dengan milik aliansi ini? (Dapat diurungkan)"
     },
     "urlCopy": {
       "title": "Salin URL",

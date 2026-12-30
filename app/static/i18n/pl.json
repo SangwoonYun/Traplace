@@ -24,7 +24,7 @@
       "title": "Przeciągnij blok do tego obszaru, aby go usunąć"
     },
     "footer": {
-      "credit": "Created by #120 [WIN] 방구석개발자",
+      "credit": "Created by #347 [KIW] 방구석개발자",
       "bmc": "Buy me a coffee",
       "toss": "Toss",
       "privacy": "Polityka Prywatności",
@@ -83,8 +83,7 @@
       "notFound": "Nie znaleziono królestwa lub sojuszu. Sprawdź wielkość liter.",
       "rateLimited": "Zbyt wiele żądań. Spróbuj ponownie później.",
       "failed": "Nie udało się wczytać układu. Spróbuj ponownie później.",
-      "replaceConfirm": "Zastąpić bieżący układ układem tego sojuszu? (Można cofnąć)",
-      "scannedAt": "Skan:"
+      "replaceConfirm": "Zastąpić bieżący układ układem tego sojuszu? (Można cofnąć)"
     },
     "urlCopy": {
       "title": "Kopiuj URL",

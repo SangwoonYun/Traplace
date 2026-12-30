@@ -24,7 +24,7 @@
       "title": "将方块拖到此区域以删除"
     },
     "footer": {
-      "credit": "制作：#159 [TCA] 방구석개발자",
+      "credit": "制作：#347 [KIW] 방구석개발자",
       "bmc": "请我喝咖啡",
       "toss": "Toss 打赏",
       "privacy": "隐私政策",
@@ -83,8 +83,7 @@
       "notFound": "未找到王国或联盟。请检查大小写。",
       "rateLimited": "请求过多，请稍后再试。",
       "failed": "无法加载布局，请稍后再试。",
-      "replaceConfirm": "用该联盟的布局替换当前布局？（可撤销）",
-      "scannedAt": "扫描时间："
+      "replaceConfirm": "用该联盟的布局替换当前布局？（可撤销）"
     },
     "urlCopy": {
       "title": "复制链接",

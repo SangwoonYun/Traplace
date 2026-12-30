@@ -192,7 +192,8 @@
         "content": "서비스는 다음을 포함한 제3자 서비스를 사용합니다:",
         "list": [
           "<strong>Google Analytics:</strong> Google의 개인정보 처리방침 및 약관에 따릅니다",
-          "<strong>CDN 및 호스팅 제공업체:</strong> 각각의 약관에 따릅니다"
+          "<strong>CDN 및 호스팅 제공업체:</strong> 각각의 약관에 따릅니다",
+          "<strong><a href=\"https://mightpulse.com/\" target=\"_blank\" rel=\"noopener noreferrer\">MightPulse</a>:</strong> 불러온 연맹 배치와 스킨 이미지의 출처입니다"
         ],
         "footer": "저희는 제3자 서비스 또는 그들의 정책에 대해 책임을 지지 않습니다."
       },

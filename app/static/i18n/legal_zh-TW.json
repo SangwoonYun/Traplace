@@ -192,7 +192,8 @@
         "content": "本服務使用第三方服務，包括：",
         "list": [
           "<strong>Google Analytics：</strong>受 Google 隱私權政策和條款約束",
-          "<strong>CDN 和託管提供者：</strong>受其各自條款約束"
+          "<strong>CDN 和託管提供者：</strong>受其各自條款約束",
+          "<strong><a href=\"https://mightpulse.com/\" target=\"_blank\" rel=\"noopener noreferrer\">MightPulse</a>：</strong>匯入的聯盟佈局與外觀圖片的來源"
         ],
         "footer": "我們不對第三方服務或其政策負責。"
       },

@@ -24,7 +24,7 @@
       "title": "ブロックをこの領域にドラッグして削除します"
     },
     "footer": {
-      "credit": "Created by #120 [WIN] 방구석개발자",
+      "credit": "Created by #347 [KIW] 방구석개발자",
       "bmc": "Buy me a coffee",
       "toss": "Toss",
       "privacy": "プライバシーポリシー",
@@ -83,8 +83,7 @@
       "notFound": "王国または同盟が見つかりません。大文字と小文字を確認してください。",
       "rateLimited": "リクエストが多すぎます。後でもう一度お試しください。",
       "failed": "配置を読み込めませんでした。後でもう一度お試しください。",
-      "replaceConfirm": "現在の配置をこの同盟の配置に置き換えますか?(元に戻せます)",
-      "scannedAt": "スキャン日時:"
+      "replaceConfirm": "現在の配置をこの同盟の配置に置き換えますか?(元に戻せます)"
     },
     "urlCopy": {
       "title": "URLをコピー",

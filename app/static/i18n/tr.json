@@ -24,7 +24,7 @@
       "title": "Bir bloğu bu alana sürükleyerek silin"
     },
     "footer": {
-      "credit": "Created by #120 [WIN] 방구석개발자",
+      "credit": "Created by #347 [KIW] 방구석개발자",
       "bmc": "Buy me a coffee",
       "toss": "Toss",
       "privacy": "Gizlilik Politikası",
@@ -83,8 +83,7 @@
       "notFound": "Krallık veya ittifak bulunamadı. Büyük/küçük harfleri kontrol edin.",
       "rateLimited": "Çok fazla istek. Lütfen daha sonra tekrar deneyin.",
       "failed": "Düzen yüklenemedi. Lütfen daha sonra tekrar deneyin.",
-      "replaceConfirm": "Mevcut düzen bu ittifakın düzeniyle değiştirilsin mi? (Geri alınabilir)",
-      "scannedAt": "Tarama:"
+      "replaceConfirm": "Mevcut düzen bu ittifakın düzeniyle değiştirilsin mi? (Geri alınabilir)"
     },
     "urlCopy": {
       "title": "URL'yi kopyala",

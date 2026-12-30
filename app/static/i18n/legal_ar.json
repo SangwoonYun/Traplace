@@ -197,7 +197,8 @@
         "content": "تستخدم الخدمة خدمات طرف ثالث تشمل:",
         "list": [
           "<strong>Google Analytics:</strong> تخضع لسياسة الخصوصية والشروط الخاصة بـ Google",
-          "<strong>شبكات توصيل المحتوى ومزودي الاستضافة:</strong> تخضع لشروطهم الخاصة"
+          "<strong>شبكات توصيل المحتوى ومزودي الاستضافة:</strong> تخضع لشروطهم الخاصة",
+          "<strong><a href=\"https://mightpulse.com/\" target=\"_blank\" rel=\"noopener noreferrer\">MightPulse</a>:</strong> مصدر تخطيطات التحالفات المستوردة وصور المظاهر"
         ],
         "footer": "نحن لسنا مسؤولين عن خدمات الطرف الثالث أو سياساتهم."
       },

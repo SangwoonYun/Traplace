@@ -197,7 +197,8 @@
         "content": "The Service uses third-party services including:",
         "list": [
           "<strong>Google Analytics:</strong> Subject to Google's privacy policy and terms",
-          "<strong>CDNs and hosting providers:</strong> Subject to their respective terms"
+          "<strong>CDNs and hosting providers:</strong> Subject to their respective terms",
+          "<strong><a href=\"https://mightpulse.com/\" target=\"_blank\" rel=\"noopener noreferrer\">MightPulse</a>:</strong> 导入的联盟布局和皮肤图片的来源"
         ],
         "footer": "We are not responsible for third-party services or their policies."
       },

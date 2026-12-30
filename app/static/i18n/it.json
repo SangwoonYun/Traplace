@@ -24,7 +24,7 @@
       "title": "Trascina un blocco in quest'area per eliminarlo"
     },
     "footer": {
-      "credit": "Created by #120 [WIN] 방구석개발자",
+      "credit": "Created by #347 [KIW] 방구석개발자",
       "bmc": "Buy me a coffee",
       "toss": "Toss",
       "privacy": "Informativa sulla Privacy",
@@ -83,8 +83,7 @@
       "notFound": "Regno o alleanza non trovati. Controlla maiuscole e minuscole.",
       "rateLimited": "Troppe richieste. Riprova più tardi.",
       "failed": "Impossibile caricare la disposizione. Riprova più tardi.",
-      "replaceConfirm": "Sostituire la disposizione attuale con quella di questa alleanza? (Annullabile)",
-      "scannedAt": "Scansione:"
+      "replaceConfirm": "Sostituire la disposizione attuale con quella di questa alleanza? (Annullabile)"
     },
     "urlCopy": {
       "title": "Copia URL",

@@ -197,7 +197,8 @@
         "content": "Layanan menggunakan layanan pihak ketiga termasuk:",
         "list": [
           "<strong>Google Analytics:</strong> Tunduk pada kebijakan privasi dan ketentuan Google",
-          "<strong>CDN dan penyedia hosting:</strong> Tunduk pada ketentuan masing-masing"
+          "<strong>CDN dan penyedia hosting:</strong> Tunduk pada ketentuan masing-masing",
+          "<strong><a href=\"https://mightpulse.com/\" target=\"_blank\" rel=\"noopener noreferrer\">MightPulse</a>:</strong> sumber tata letak aliansi yang diimpor dan gambar skin"
         ],
         "footer": "Kami tidak bertanggung jawab atas layanan pihak ketiga atau kebijakan mereka."
       },
