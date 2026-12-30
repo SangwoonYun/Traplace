@@ -16,6 +16,7 @@
       "dist2label": "Measure move time",
       "skins": "Show skins",
       "coords": "Show city coordinates",
+      "terrain": "Show terrain (Fertile Land, Plains, Badlands)",
       "lang": "Language",
       "home": "Go to center"
     },

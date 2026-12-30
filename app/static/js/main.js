@@ -36,7 +36,7 @@ import { setupActions, setTitles } from './actions.js';
 import { setupAllianceImport } from './allianceImport.js';
 import { setupSkins } from './skins.js';
 import { setupViewToggle } from './viewToggle.js';
-import { btnCoords } from './dom.js';
+import { btnCoords, btnTerrain } from './dom.js';
 import { initHistoryWithCurrent } from './history.js';
 import {
   detectPreferredLang,
@@ -244,6 +244,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   setupAllianceImport();
   setupSkins();
   setupViewToggle(btnCoords, 'show-coords', 'showCoords');
+  setupViewToggle(btnTerrain, 'show-terrain', 'showTerrain');
   setupRemoteControl();
   initContextMenu();
 

@@ -16,6 +16,7 @@
       "dist2label": "Bewegungszeit messen",
       "skins": "Skins anzeigen",
       "coords": "Stadtkoordinaten anzeigen",
+      "terrain": "Gelände anzeigen (Fruchtbares Land, Ebenen, Ödland)",
       "lang": "Sprache",
       "home": "Zur Mitte"
     },

@@ -16,6 +16,7 @@
       "dist2label": "Medir tiempo de movimiento",
       "skins": "Mostrar aspectos",
       "coords": "Mostrar coordenadas de las ciudades",
+      "terrain": "Mostrar terreno (tierras fértiles, llanuras, páramos)",
       "lang": "Idioma",
       "home": "Ir al centro"
     },

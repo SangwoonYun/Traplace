@@ -16,6 +16,7 @@
       "dist2label": "Mesurer le temps de déplacement",
       "skins": "Afficher les skins",
       "coords": "Afficher les coordonnées des villes",
+      "terrain": "Afficher le terrain (terres fertiles, plaines, terres arides)",
       "lang": "Langue",
       "home": "Aller au centre"
     },

@@ -15,6 +15,7 @@
       "dist2label": "Zmierz czas ruchu",
       "skins": "Pokaż skórki",
       "coords": "Pokaż współrzędne miast",
+      "terrain": "Pokaż teren (żyzne ziemie, równiny, pustkowia)",
       "lang": "Język",
       "home": "Przejdź do środka",
       "import": "Importuj PNG"

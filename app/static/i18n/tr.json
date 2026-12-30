@@ -15,6 +15,7 @@
       "dist2label": "Hareket süresini ölç",
       "skins": "Görünümleri göster",
       "coords": "Şehir koordinatlarını göster",
+      "terrain": "Araziyi göster (verimli topraklar, ovalar, çorak topraklar)",
       "lang": "Dil",
       "home": "Merkeze git",
       "import": "PNG içe aktar"

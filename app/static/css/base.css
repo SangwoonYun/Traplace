@@ -24,10 +24,10 @@
   --paint-blue-border: rgba(66, 133, 244, 0.9);
   --paint-red: rgba(220, 20, 60, 0.35);
   --paint-redzone: rgba(255, 20, 20, 0.4);
-  --paint-ruins: rgba(128, 128, 0, 0.3);
-  --paint-rich: rgba(34, 139, 34, 0.3);
-  --paint-plain: rgba(154, 205, 50, 0.3);
-  --paint-barren: rgba(255, 250, 205, 0.35);
+  --paint-ruins: #b8b8bc; /* Opaque: the terrain squares are stacked */
+  --paint-rich: #b5d8a8;
+  --paint-plain: #e0edb8;
+  --paint-barren: #f1e2c4;
 
   /* Trash zone */
   --trash-bg: rgba(220, 20, 60, 0.07);
@@ -70,6 +70,10 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #0b0b0c;
+    --paint-ruins: #3c3c40;
+    --paint-rich: #1f4a26;
+    --paint-plain: #434d1f;
+    --paint-barren: #4d3c24;
   }
 }
 
