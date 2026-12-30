@@ -13,6 +13,8 @@
       "copy": "Kopiuj krótki URL",
       "export": "Eksportuj jako PNG",
       "dist2label": "Zmierz czas ruchu",
+      "skins": "Pokaż skórki",
+      "coords": "Pokaż współrzędne miast",
       "lang": "Język",
       "home": "Przejdź do środka",
       "import": "Importuj PNG"
@@ -54,6 +56,7 @@
   "alert": {
     "noCities": "Brak miast.",
     "noTraps": "Brak pułapek.",
+    "noSkins": "Żadne miasto na tej planszy nie ma skórki. Zaimportuj sojusz ponownie przyciskiem 🏰.",
     "resetConfirm": "Zresetować wszystko? (Wszystkie obiekty i czerwone pola zostaną usunięte)",
     "exportFail": "Nie udało się wyeksportować PNG.",
     "exportAreaTooLarge": "Obszar eksportu jest zbyt duży. Proszę zmniejszyć liczbę obiektów lub obszar.",

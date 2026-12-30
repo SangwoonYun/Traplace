@@ -14,6 +14,8 @@
       "export": "Als PNG exportieren",
       "import": "PNG importieren",
       "dist2label": "Bewegungszeit messen",
+      "skins": "Skins anzeigen",
+      "coords": "Stadtkoordinaten anzeigen",
       "lang": "Sprache",
       "home": "Zur Mitte"
     },
@@ -54,6 +56,7 @@
   "alert": {
     "noCities": "Keine Städte.",
     "noTraps": "Keine Fallen.",
+    "noSkins": "Keine Stadt auf diesem Plan hat einen Skin. Importiere die Allianz mit 🏰 erneut, um Skins zu sehen.",
     "resetConfirm": "Alles zurücksetzen? (Alle Objekte und roten Felder werden gelöscht)",
     "exportFail": "PNG-Export fehlgeschlagen.",
     "exportAreaTooLarge": "Der Exportbereich ist zu groß. Bitte reduzieren Sie die Objekte oder verkleinern Sie den Bereich.",

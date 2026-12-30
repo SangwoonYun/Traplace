@@ -14,6 +14,8 @@
       "export": "导出 PNG",
       "import": "导入 PNG",
       "dist2label": "测量移动时间",
+      "skins": "显示皮肤",
+      "coords": "显示城市坐标",
       "lang": "语言",
       "home": "回到中心"
     },
@@ -54,6 +56,7 @@
   "alert": {
     "noCities": "没有城市。",
     "noTraps": "没有陷阱。",
+    "noSkins": "当前布局中没有带皮肤信息的城市。请用 🏰 重新导入联盟以显示皮肤。",
     "resetConfirm": "要重置所有内容吗？（所有对象和红色方格将被清除）",
     "exportFail": "导出 PNG 失败。",
     "exportAreaTooLarge": "导出区域太大。请减少对象或缩小区域。",

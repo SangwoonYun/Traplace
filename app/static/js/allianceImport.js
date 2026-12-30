@@ -17,12 +17,13 @@ const ERROR_KEYS = { 404: 'notFound', 429: 'rateLimited' };
 /**
  * Convert layout blocks to the serialized board format (see serializeState).
  * NOTE: x and y are swapped because the world is rotated (same as cursor.js).
- * @param {Array<{kind:string, x:number, y:number, label?:string}>} blocks
+ * @param {Array<{kind:string, x:number, y:number, label?:string, skin?:number}>} blocks
  * @returns {string}
  */
 export function layoutToSerialized(blocks) {
-  const tokens = blocks.map(({ kind, x, y, label }) => {
-    const token = `${CODES[kind]}${SIZES[kind]}@${y.toString(36)},${x.toString(36)}`;
+  const tokens = blocks.map(({ kind, x, y, label, skin }) => {
+    const head = `${CODES[kind]}${SIZES[kind]}${skin ? `.${skin.toString(36)}` : ''}`;
+    const token = `${head}@${y.toString(36)},${x.toString(36)}`;
     return label ? `${token}~${encodeLabel(label)}!` : token; // "!" = word wrap
   });
   return stringifyParams(new URLSearchParams({ v: '2', b: tokens.join(';') }));

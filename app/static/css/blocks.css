@@ -106,6 +106,78 @@ html[dir='rtl'] .block .label {
   direction: rtl;
 }
 
+/* ---------------------------------------------
+ * Skins (toolbar toggle; exportPNG.js draws the same layout)
+ * ------------------------------------------- */
+.show-skins .block[data-skin]::before {
+  content: '';
+  position: absolute;
+  z-index: 1; /* above the neighboring tiles */
+  top: 50%;
+  left: 50%;
+  width: var(--skin-width);
+  aspect-ratio: var(--skin-ratio);
+  /* Put the image's anchor on the block center, with the label's orientation correction */
+  transform-origin: var(--skin-x) var(--skin-y);
+  transform: translate(calc(-1 * var(--skin-x)), calc(-1 * var(--skin-y))) scaleY(-1) scaleX(-1)
+    rotate(-45deg);
+  background: var(--skin) center / contain no-repeat;
+  pointer-events: none;
+}
+
+.show-skins .block[data-skin] {
+  opacity: 1;
+}
+
+.show-skins .block[data-skin] .label:not(.editing) {
+  position: relative;
+  z-index: 2;
+  align-items: flex-end;
+  color: #fff;
+  text-shadow:
+    1px 1px 1px #000,
+    -1px 1px 1px #000,
+    1px -1px 1px #000,
+    -1px -1px 1px #000;
+}
+
+/* The art of alliance buildings speaks for itself */
+.show-skins .block:is([data-kind='hq'], [data-kind='flag'], [data-kind='trap']) .label {
+  display: none;
+}
+
+/* Keep the castle's name clear of the south turret */
+.show-skins .block[data-kind='castle'] .label {
+  box-sizing: border-box;
+  padding-bottom: 15%;
+}
+
+/* ---------------------------------------------
+ * March times and coordinates below city names
+ * (toolbar toggles; exportPNG.js draws them too)
+ * ------------------------------------------- */
+:is(.show-march, .show-coords) .block[data-kind='city'] .label:not(.editing) {
+  flex-direction: column;
+  align-items: center;
+}
+
+.show-march .block[data-kind='city'] .label[data-march]:not(.editing)::before,
+.show-coords .block[data-kind='city'] .label:not(.editing)::after {
+  content: attr(data-coord);
+  order: 2;
+  font-size: 0.85em;
+  white-space: nowrap;
+}
+
+.show-march .block[data-kind='city'] .label[data-march]:not(.editing)::before {
+  content: attr(data-march);
+  order: 1;
+}
+
+.show-skins:is(.show-march, .show-coords) .block[data-kind='city'][data-skin] .label:not(.editing) {
+  justify-content: flex-end;
+}
+
 /* Editing Mode */
 .block[data-editing='1'] {
   cursor: text;

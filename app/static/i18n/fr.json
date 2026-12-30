@@ -14,6 +14,8 @@
       "export": "Exporter en PNG",
       "import": "Importer un PNG",
       "dist2label": "Mesurer le temps de déplacement",
+      "skins": "Afficher les skins",
+      "coords": "Afficher les coordonnées des villes",
       "lang": "Langue",
       "home": "Aller au centre"
     },
@@ -54,6 +56,7 @@
   "alert": {
     "noCities": "Aucune ville.",
     "noTraps": "Aucun piège.",
+    "noSkins": "Aucune ville de ce plan n'a de skin. Réimportez l'alliance avec 🏰 pour les afficher.",
     "resetConfirm": "Tout réinitialiser ? (Tous les objets et tuiles rouges seront supprimés)",
     "exportFail": "Échec de l'exportation du PNG.",
     "exportAreaTooLarge": "La zone d'exportation est trop grande. Veuillez réduire les objets ou diminuer la taille de la zone.",

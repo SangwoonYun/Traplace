@@ -14,6 +14,8 @@
       "export": "匯出 PNG",
       "import": "匯入 PNG",
       "dist2label": "測量移動時間",
+      "skins": "顯示外觀",
+      "coords": "顯示城市座標",
       "lang": "語言",
       "home": "返回中心"
     },
@@ -54,6 +56,7 @@
   "alert": {
     "noCities": "沒有城市。",
     "noTraps": "沒有陷阱。",
+    "noSkins": "目前佈局中沒有帶外觀資訊的城市。請用 🏰 重新匯入聯盟以顯示外觀。",
     "resetConfirm": "要重置所有內容嗎？（所有物件與紅色格子將被清除）",
     "exportFail": "匯出 PNG 失敗。",
     "exportAreaTooLarge": "匯出區域太大。請減少物件或縮小區域。",

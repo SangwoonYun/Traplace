@@ -13,6 +13,8 @@
       "copy": "Salin URL pendek",
       "export": "Ekspor sebagai PNG",
       "dist2label": "Ukur waktu perpindahan",
+      "skins": "Tampilkan skin",
+      "coords": "Tampilkan koordinat kota",
       "lang": "Bahasa",
       "home": "Kembali ke tengah",
       "import": "Impor PNG"
@@ -54,6 +56,7 @@
   "alert": {
     "noCities": "Tidak ada kota.",
     "noTraps": "Tidak ada perangkap.",
+    "noSkins": "Tidak ada kota dengan skin di papan ini. Impor ulang aliansi dengan 🏰 untuk melihat skin.",
     "resetConfirm": "Atur ulang semua? (Semua objek dan ubin merah akan dihapus)",
     "exportFail": "Gagal mengekspor PNG.",
     "exportAreaTooLarge": "Area ekspor terlalu besar. Harap kurangi objek atau perkecil area.",

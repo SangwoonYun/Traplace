@@ -3,18 +3,20 @@
  * Export the current world view to a PNG that matches the on-screen projection.
  *
  * Pipeline:
- *  1) Determine used cell bounds (from userPaint, painter union, and block coverage)
+ *  1) Determine the cells to show: the traps and their surroundings, or the whole board
  *  2) Compute canvas bbox in projected screen space (matching CSS transform without zoom)
  *  3) Draw grid, red paint, blue paint + outlines, painter dashed areas, blocks + labels
  *  4) Return a PNG Blob
  */
 
-import { state, cellPx } from './state.js';
+import { state, cellPx, worldCells } from './state.js';
 import { world } from './dom.js';
 import { PAINTER_KINDS, cellsForKindAt, areaBoundingBox } from './painter.js';
 import { recomputeRedZone } from './render.js';
 import { posToCell } from './transform.js';
 import { defaultLabel } from './i18n.js';
+import { skinOf, skinsShown, loadSkinImages } from './skins.js';
+import { isShown } from './viewToggle.js';
 
 /* ================= PNG metadata utils ================= */
 
@@ -253,20 +255,12 @@ function cellsCoveredByBlocks() {
 }
 
 /**
- * Compute the bounding box of all used cells (painter union, block coverage).
- * EXCLUDES red paint (userPaint) and immutable blocks.
- * Returns null if nothing is used.
- * @returns {{minx:number,miny:number,maxx:number,maxy:number,painted:Set<string>,immutableBlocks:Array}|null}
+ * Bounding box of all used cells (painter union, block coverage), excluding red paint
+ * (userPaint) and immutable blocks. Null if nothing is used.
+ * @param {Set<string>} painted
  */
-function usedCellsBBox() {
-  const used = new Set();
-
-  // SKIP red paint - don't include state.userPaint
-  const painted = computePaintedSet(); // blue (from non-immutable painters)
-  for (const k of painted) used.add(k);
-  const cover = cellsCoveredByBlocks(); // blocks (excluding immutable)
-  for (const k of cover) used.add(k);
-
+function usedCellsBBox(painted) {
+  const used = new Set([...painted, ...cellsCoveredByBlocks()]);
   if (!used.size) return null;
 
   let minx = Infinity,
@@ -280,29 +274,56 @@ function usedCellsBBox() {
     if (x > maxx) maxx = x;
     if (y > maxy) maxy = y;
   }
+  return { minx, miny, maxx, maxy };
+}
 
-  // Find immutable blocks that overlap with the bounding box
-  const immutableBlocks = [];
-  for (const b of state.blocks) {
-    if (!b.immutable) continue;
+/** Cells shown around the traps; nearly all cities of an alliance are this close. */
+const TRAP_MARGIN = 12;
 
-    const { cx, cy } = posToCell(b.left, b.top);
-    const width = b.kind === 'custom' ? b.width || b.size : b.size;
-    const height = b.kind === 'custom' ? b.height || b.size : b.size;
+/** Bounding box of the traps with their surroundings, or null without traps. */
+function trapsBBox() {
+  const traps = state.blocks.filter((b) => b.kind === 'trap');
+  if (!traps.length) return null;
+  const cells = traps.map((b) => ({ ...posToCell(b.left, b.top), size: b.size }));
+  return {
+    minx: Math.min(...cells.map(({ cx }) => cx)) - TRAP_MARGIN,
+    miny: Math.min(...cells.map(({ cy }) => cy)) - TRAP_MARGIN,
+    maxx: Math.max(...cells.map(({ cx, size }) => cx + size - 1)) + TRAP_MARGIN,
+    maxy: Math.max(...cells.map(({ cy, size }) => cy + size - 1)) + TRAP_MARGIN,
+  };
+}
 
-    // Check if this immutable block overlaps with the bounding box
-    const blockMaxX = cx + width - 1;
-    const blockMaxY = cy + height - 1;
-
-    // Check for overlap: block intersects with [minx, maxx] x [miny, maxy]
-    const overlaps = !(cx > maxx || blockMaxX < minx || cy > maxy || blockMaxY < miny);
-
-    if (overlaps) {
-      immutableBlocks.push(b);
-    }
+/**
+ * Decide what the image shows. Null if the board is empty.
+ * - `view`: the cells the image is fitted to: the traps, or the whole board without traps
+ * - `draw`: the cells to draw. `view` is a diamond in the image, so with traps this also
+ *   covers the corners around it.
+ * @param {Set<string>} painted
+ */
+export function exportBounds(painted) {
+  const view = trapsBBox();
+  if (!view) {
+    const used = usedCellsBBox(painted);
+    return used && { view: used, draw: used };
   }
+  const cornerX = Math.ceil((view.maxy - view.miny + 1) / 2);
+  const cornerY = Math.ceil((view.maxx - view.minx + 1) / 2);
+  const draw = {
+    minx: Math.max(0, view.minx - cornerX),
+    miny: Math.max(0, view.miny - cornerY),
+    maxx: Math.min(worldCells.cols - 1, view.maxx + cornerX),
+    maxy: Math.min(worldCells.rows - 1, view.maxy + cornerY),
+  };
+  return { view, draw };
+}
 
-  return { minx, miny, maxx, maxy, painted, immutableBlocks };
+/** Immutable blocks (landmarks) that overlap the given cells. */
+function immutableBlocksIn({ minx, miny, maxx, maxy }) {
+  return state.blocks.filter((b) => {
+    if (!b.immutable) return false;
+    const { cx, cy } = posToCell(b.left, b.top);
+    return cx <= maxx && cx + b.size > minx && cy <= maxy && cy + b.size > miny;
+  });
 }
 
 /* ---------------------------------------------
@@ -490,8 +511,22 @@ function labelText(b) {
 
 /**
  * Draw label text with support for font size and word wrap.
+ * With `skinH` (block height in px) it sits at the bottom of the block, outlined,
+ * like the label of a city shown with its skin (see blocks.css).
+ * `info` are extra, smaller lines below the text.
  */
-function drawLabel(ctx, text, x, y, maxWidth, fontSize = 14, wordWrap = false, dpr = 1) {
+function drawLabel(
+  ctx,
+  text,
+  x,
+  y,
+  maxWidth,
+  fontSize = 14,
+  wordWrap = false,
+  dpr = 1,
+  skinH = 0,
+  info = [],
+) {
   if (!text) return;
 
   ctx.save();
@@ -500,17 +535,28 @@ function drawLabel(ctx, text, x, y, maxWidth, fontSize = 14, wordWrap = false, d
 
   // Use a slightly larger line height and explicit font stack
   const fSize = Number(fontSize) || 14;
-  ctx.font = `bold ${fSize}px system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif`;
+  const labelFont = (px) =>
+    `bold ${px}px system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif`;
+  ctx.font = labelFont(fSize);
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillStyle = '#333';
+  ctx.fillStyle = skinH ? '#fff' : '#333';
+  ctx.strokeStyle = '#000';
+  ctx.lineWidth = 3;
+  ctx.lineJoin = 'round';
 
+  const lineHeight = fSize * 1.3;
+  const drawLine = (line, lineY) => {
+    if (skinH) ctx.strokeText(line, x, lineY);
+    ctx.fillText(line, x, lineY);
+  };
+
+  const lines = [];
   if (!wordWrap) {
-    ctx.fillText(text, x, y);
+    lines.push(text);
   } else {
     // Robust multi-line wrapping with word breaking
     const words = text.split(/\s+/);
-    const lines = [];
     let currentLine = '';
 
     const maxW = Math.max(20, maxWidth - 4); // some padding
@@ -548,15 +594,21 @@ function drawLabel(ctx, text, x, y, maxWidth, fontSize = 14, wordWrap = false, d
       }
     }
     if (currentLine) lines.push(currentLine);
+  }
 
-    const lineHeight = fSize * 1.3;
-    const totalHeight = lines.length * lineHeight;
-    let startY = y - totalHeight / 2 + lineHeight / 2;
+  const totalHeight = (lines.length + info.length) * lineHeight;
+  const padding = wordWrap ? 4 : 0;
+  const top = skinH ? y + skinH / 2 - padding - totalHeight : y - totalHeight / 2;
+  let lineY = top + lineHeight / 2;
 
-    for (const line of lines) {
-      ctx.fillText(line, x, startY);
-      startY += lineHeight;
-    }
+  for (const line of lines) {
+    drawLine(line, lineY);
+    lineY += lineHeight;
+  }
+  ctx.font = labelFont(fSize * 0.85);
+  for (const line of info) {
+    drawLine(line, lineY);
+    lineY += lineHeight;
   }
   ctx.restore();
 }
@@ -566,10 +618,13 @@ function drawLabel(ctx, text, x, y, maxWidth, fontSize = 14, wordWrap = false, d
  * ------------------------------------------- */
 
 export async function exportPNG() {
-  const bbox = usedCellsBBox();
-  if (!bbox) throw new Error('No used grid. Place objects or paint before exporting.');
+  const painted = computePaintedSet(); // blue (from non-immutable painters)
+  const bounds = exportBounds(painted);
+  if (!bounds) throw new Error('No used grid. Place objects or paint before exporting.');
 
-  const { minx, miny, maxx, maxy, painted, immutableBlocks } = bbox;
+  const { view, draw } = bounds;
+  const { minx, miny, maxx, maxy } = draw;
+  const immutableBlocks = immutableBlocksIn(draw);
   const cellSize = cellPx();
 
   const gridColor = cssVar('--grid-bold', '#d0d0d0');
@@ -578,7 +633,7 @@ export async function exportPNG() {
   const blueEdge = cssVar('--paint-blue-border', 'rgba(66,133,244,0.9)');
   const redFill = cssVar('--paint-red', 'rgba(220,20,60,0.35)');
 
-  // Crop region in unrotated space
+  // Drawn region in unrotated space
   const offX = minx * cellSize;
   const offY = miny * cellSize;
   const widthCells = maxx - minx + 1;
@@ -588,10 +643,10 @@ export async function exportPNG() {
 
   // Canvas box & shift
   const { boxW, boxH, shiftX, shiftY, W, H } = computeCanvasBoxAndShift(
-    offX,
-    offY,
-    widthPx,
-    heightPx,
+    view.minx * cellSize,
+    view.miny * cellSize,
+    (view.maxx - view.minx + 1) * cellSize,
+    (view.maxy - view.miny + 1) * cellSize,
   );
 
   const dpr = window.devicePixelRatio || 1;
@@ -715,6 +770,8 @@ export async function exportPNG() {
   }
   ctx.restore();
 
+  const drawn = []; // blocks whose skin and label come on top of every box
+
   /* 5) Immutable blocks (only overlapping parts) */
   for (const b of immutableBlocks) {
     const st = styleForBlock(b, painted);
@@ -747,19 +804,18 @@ export async function exportPNG() {
     ctx.strokeRect(clipLeft, clipTop, clipW, clipH);
     ctx.restore();
 
-    // Label text for immutable blocks (only if center is within crop area)
+    // Skin and label of immutable blocks (only if center is within crop area)
     const centerX = x + w / 2;
     const centerY = y + h / 2;
     const centerInCrop =
       centerX >= offX && centerX <= offX + widthPx && centerY >= offY && centerY <= offY + heightPx;
 
     if (centerInCrop) {
-      const p = projectWithShift(W, H, shiftX, shiftY, centerX, centerY);
-      drawLabel(ctx, labelText(b), p.x, p.y, w, b.fontSize || 14, !!b.wordWrap, effectiveDpr);
+      drawn.push({ b, w, p: projectWithShift(W, H, shiftX, shiftY, centerX, centerY) });
     }
   }
 
-  /* 6) User blocks + labels (labels localized via i18n) - excluding immutable blocks */
+  /* 6) User blocks - excluding immutable blocks */
   for (const b of state.blocks) {
     // Skip immutable blocks
     if (b.immutable) continue;
@@ -785,11 +841,47 @@ export async function exportPNG() {
     ctx.strokeRect(x, y, w, h);
     ctx.restore();
 
-    // Label is drawn horizontally in projected coordinates
-    const Xc = x + w / 2;
-    const Yc = y + h / 2;
-    const p = projectWithShift(W, H, shiftX, shiftY, Xc, Yc);
-    drawLabel(ctx, labelText(b), p.x, p.y, w, b.fontSize || 14, !!b.wordWrap, effectiveDpr);
+    // Skins and labels are drawn horizontally in projected coordinates
+    drawn.push({ b, w, p: projectWithShift(W, H, shiftX, shiftY, x + w / 2, y + h / 2) });
+  }
+
+  /* 7) Skins, above every box */
+  if (skinsShown()) {
+    for (const item of drawn) item.art = skinOf(item.b);
+  }
+  const images = await loadSkinImages(drawn.flatMap(({ art }) => (art ? [art.url] : [])));
+  ctx.save();
+  ctx.setTransform(effectiveDpr, 0, 0, effectiveDpr, 0, 0);
+  for (const { w, p, art } of drawn) {
+    const img = images.get(art?.url);
+    if (!img) continue;
+    const imgW = w * art.width;
+    const imgH = imgW / art.ratio;
+    ctx.drawImage(img, p.x - imgW * art.x, p.y - imgH * art.y, imgW, imgH);
+  }
+  ctx.restore();
+
+  /* 8) Labels (localized via i18n) */
+  for (const { b, w, p, art } of drawn) {
+    // Alliance buildings have no name in skin mode, as in blocks.css
+    if (art && ['hq', 'flag', 'trap'].includes(b.kind)) continue;
+    // The castle's name stays clear of the south turret, as in blocks.css
+    const labelBox = b.kind === 'castle' ? w * 0.7 : w;
+    const skinH = images.has(art?.url) ? labelBox : 0;
+    const { march, coord } = b.el.querySelector('.label').dataset;
+    const info = [isShown('show-march') && march, isShown('show-coords') && coord].filter(Boolean);
+    drawLabel(
+      ctx,
+      labelText(b),
+      p.x,
+      p.y,
+      w,
+      b.fontSize || 14,
+      !!b.wordWrap,
+      effectiveDpr,
+      skinH,
+      info,
+    );
   }
 
   // Tight-trim: remove right/bottom (and any) extra background margins

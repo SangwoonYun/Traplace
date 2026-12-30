@@ -14,6 +14,8 @@
       "export": "Exportar como PNG",
       "import": "Importar PNG",
       "dist2label": "Medir tiempo de movimiento",
+      "skins": "Mostrar aspectos",
+      "coords": "Mostrar coordenadas de las ciudades",
       "lang": "Idioma",
       "home": "Ir al centro"
     },
@@ -54,6 +56,7 @@
   "alert": {
     "noCities": "No hay ciudades.",
     "noTraps": "No hay trampas.",
+    "noSkins": "Ninguna ciudad de este tablero tiene aspecto. Vuelve a importar la alianza con 🏰 para verlos.",
     "resetConfirm": "¿Reiniciar todo? (Todos los objetos y celdas rojas serán eliminados)",
     "exportFail": "Error al exportar PNG.",
     "exportAreaTooLarge": "El área de exportación es demasiado grande. Reduzca los objetos o haga el área más pequeña.",
