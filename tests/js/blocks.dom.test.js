@@ -113,6 +113,38 @@ describe('recomputePaint', () => {
   });
 });
 
+describe('tile layers', () => {
+  const pathOf = (id) => document.getElementById(id).getAttribute('d');
+
+  it('draw painted cells as merged paths instead of one element per cell', () => {
+    const count = () => document.querySelectorAll('#tiles *, #tilesUser *').length;
+    const before = count();
+    createBlock('flag', 1, 10 * 48, 10 * 48);
+    createBlock('flag', 1, 17 * 48, 10 * 48); // touches the first area
+
+    expect(count()).toBe(before);
+    const fill = pathOf('tilesFill');
+    expect(fill.match(/M/g)).toHaveLength(7); // one run per row, spanning both areas
+    expect(fill).toContain(`M${7 * 48} ${7 * 48}h${14 * 48}v48h${-14 * 48}z`);
+    expect(pathOf('tilesEdge').match(/M/g)).toHaveLength(2 * (14 + 7)); // no inner border
+
+    deleteBlock(state.blocks[1].el);
+    deleteBlock(state.blocks[0].el);
+    expect(pathOf('tilesFill')).toBe('');
+    expect(pathOf('tilesEdge')).toBe('');
+  });
+
+  it('draw and clear the user tiles', () => {
+    state.userPaint = new Set(['6,5', '5,5', '5,6']);
+    render.renderUserTiles();
+    expect(pathOf('tilesUserFill')).toBe('M240 240h96v48h-96zM240 288h48v48h-48z');
+
+    state.userPaint = new Set();
+    render.renderUserTiles();
+    expect(pathOf('tilesUserFill')).toBe('');
+  });
+});
+
 describe('alliance import', () => {
   const layout = {
     name: 'Example',

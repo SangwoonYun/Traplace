@@ -14,12 +14,13 @@ export const rot = document.getElementById('rot');
 /* ---------------------------------------------
  * Tile and overlay layers
  * ------------------------------------------- */
-export const tilesLayer = document.getElementById('tiles');
+export const tilesFillPath = document.getElementById('tilesFill');
+export const tilesEdgePath = document.getElementById('tilesEdge');
 export const redZoneLayer = document.getElementById('tilesRedZone');
-export const previewLayer = document.getElementById('tilesPreview');
+export const areaPreviewEl = document.getElementById('areaPreview');
 export const outlinesLayer = document.getElementById('outlines');
-export const outlinesPreviewLayer = document.getElementById('outlinesPreview');
-export const userLayer = document.getElementById('tilesUser');
+export const outlinePreviewEl = document.getElementById('outlinePreview');
+export const userTilesPath = document.getElementById('tilesUserFill');
 export const snapEl = document.getElementById('snap');
 
 /* ---------------------------------------------

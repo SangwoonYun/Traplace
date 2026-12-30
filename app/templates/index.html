@@ -369,11 +369,16 @@
         <div id="rot" class="rot">
           <div class="grid"></div>
           <div id="tilesRedZone" class="tiles-redzone"></div>
-          <div id="tiles" class="tiles"></div>
-          <div id="tilesUser" class="tiles-user"></div>
-          <div id="tilesPreview" class="tiles-preview"></div>
+          <svg id="tiles" class="tiles" aria-hidden="true">
+            <path id="tilesFill" class="tiles-fill" />
+            <path id="tilesEdge" class="tiles-edge" />
+          </svg>
+          <svg id="tilesUser" class="tiles-user" aria-hidden="true">
+            <path id="tilesUserFill" class="tiles-user-fill" />
+          </svg>
+          <div id="areaPreview" class="area-preview"></div>
           <div id="outlines" class="outlines"></div>
-          <div id="outlinesPreview" class="outlines-preview"></div>
+          <div id="outlinePreview" class="area-outline area-outline-preview"></div>
           <div id="snap" class="snap-outline"></div>
         </div>
 
