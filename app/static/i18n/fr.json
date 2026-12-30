@@ -15,6 +15,7 @@
       "import": "Importer un PNG",
       "dist2label": "Mesurer le temps de déplacement",
       "skins": "Afficher les skins",
+      "coords": "Afficher les coordonnées des villes",
       "lang": "Langue",
       "home": "Aller au centre"
     },

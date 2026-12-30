@@ -15,6 +15,7 @@
       "import": "Import PNG",
       "dist2label": "Measure move time",
       "skins": "Show skins",
+      "coords": "Show city coordinates",
       "lang": "Language",
       "home": "Go to center"
     },

@@ -50,6 +50,7 @@ export const btnReset = document.getElementById('btnReset');
 export const btnCopyURL = document.getElementById('btnCopyURL');
 export const btnExportPNG = document.getElementById('btnExportPNG');
 export const btnAlliance = document.getElementById('btnAlliance');
+export const btnCoords = document.getElementById('btnCoords');
 export const btnSkins = document.getElementById('btnSkins');
 export const btnImportPNG = document.getElementById('btnImportPNG');
 export const pngFileInput = document.getElementById('pngFileInput');

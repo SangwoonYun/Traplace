@@ -35,6 +35,8 @@ import { state, cellPx, refreshCellPx, blockByEl, BASE_CELLS_X, BASE_CELLS_Y } f
 import { setupActions, setTitles } from './actions.js';
 import { setupAllianceImport } from './allianceImport.js';
 import { setupSkins } from './skins.js';
+import { setupViewToggle } from './viewToggle.js';
+import { btnCoords } from './dom.js';
 import { initHistoryWithCurrent } from './history.js';
 import {
   detectPreferredLang,
@@ -241,6 +243,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   setupActions();
   setupAllianceImport();
   setupSkins();
+  setupViewToggle(btnCoords, 'show-coords', 'showCoords');
   setupRemoteControl();
   initContextMenu();
 

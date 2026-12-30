@@ -152,6 +152,24 @@ html[dir='rtl'] .block .label {
   padding-bottom: 15%;
 }
 
+/* ---------------------------------------------
+ * City coordinates (toolbar toggle; exportPNG.js draws them too)
+ * ------------------------------------------- */
+.show-coords .block[data-kind='city'] .label:not(.editing) {
+  flex-direction: column;
+  align-items: center;
+}
+
+.show-coords .block[data-kind='city'] .label:not(.editing)::after {
+  content: attr(data-coord);
+  font-size: 0.85em;
+  white-space: nowrap;
+}
+
+.show-coords.show-skins .block[data-kind='city'][data-skin] .label:not(.editing) {
+  justify-content: flex-end;
+}
+
 /* Editing Mode */
 .block[data-editing='1'] {
   cursor: text;

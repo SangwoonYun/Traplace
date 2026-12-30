@@ -14,6 +14,7 @@
       "export": "Esporta come PNG",
       "dist2label": "Misura il tempo di movimento",
       "skins": "Mostra skin",
+      "coords": "Mostra le coordinate delle città",
       "lang": "Lingua",
       "home": "Vai al centro",
       "import": "Importa PNG"

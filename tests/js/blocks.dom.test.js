@@ -235,6 +235,18 @@ describe('city skins', () => {
   });
 });
 
+describe('city coordinates', () => {
+  it('follow the city in game axes, without becoming part of its name', async () => {
+    const { serializeState } = await import('../../app/static/js/urlState.js');
+    const el = createBlock('city', 2, 610 * 48, 750 * 48);
+    const label = el.querySelector('.label');
+    expect(label.dataset.coord).toBe('750,610');
+    updateBlockPosition(el, 612 * 48, 750 * 48);
+    expect(label.dataset.coord).toBe('750,612');
+    expect(serializeState()).not.toContain('~');
+  });
+});
+
 describe('building skins', () => {
   it('depend on the kind only, except turrets and cities', async () => {
     const { skinOf } = await import('../../app/static/js/skins.js');

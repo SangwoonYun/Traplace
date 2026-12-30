@@ -95,6 +95,15 @@ function applyBlockStyle(b, invalid) {
  * Validation (based on union of blue painted cells)
  * ------------------------------------------- */
 /**
+ * Keep the game coordinates of a city on its label; shown below the name by blocks.css.
+ * NOTE: x and y are swapped because the world is rotated (same as cursor.js).
+ */
+function updateCoord(b) {
+  const { cx, cy } = posToCell(b.left, b.top);
+  b.el.querySelector('.label').dataset.coord = `${cy},${cx}`;
+}
+
+/**
  * Validate all blocks against the painted set and apply styles.
  * Only city and trap blocks need to be within the painted area.
  */
@@ -120,6 +129,7 @@ export function validateAllObjects() {
     }
 
     applyBlockStyle(b, invalid);
+    if (b.kind === 'city') updateCoord(b);
   }
 }
 

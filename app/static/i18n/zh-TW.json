@@ -15,6 +15,7 @@
       "import": "匯入 PNG",
       "dist2label": "測量移動時間",
       "skins": "顯示外觀",
+      "coords": "顯示城市座標",
       "lang": "語言",
       "home": "返回中心"
     },

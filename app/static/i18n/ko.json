@@ -15,6 +15,7 @@
       "import": "PNG 가져오기",
       "dist2label": "행군 시간 계산",
       "skins": "스킨 표시",
+      "coords": "도시 좌표 표시",
       "lang": "언어",
       "home": "중앙으로 이동"
     },

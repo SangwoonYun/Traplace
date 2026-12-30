@@ -16,6 +16,7 @@ import { recomputeRedZone } from './render.js';
 import { posToCell } from './transform.js';
 import { defaultLabel } from './i18n.js';
 import { skinOf, skinsShown, loadSkinImages } from './skins.js';
+import { isShown } from './viewToggle.js';
 
 /* ================= PNG metadata utils ================= */
 
@@ -493,8 +494,20 @@ function labelText(b) {
  * Draw label text with support for font size and word wrap.
  * With `skinH` (block height in px) it sits at the bottom of the block, outlined,
  * like the label of a city shown with its skin (see blocks.css).
+ * `coord` is an extra, smaller line below the text.
  */
-function drawLabel(ctx, text, x, y, maxWidth, fontSize = 14, wordWrap = false, dpr = 1, skinH = 0) {
+function drawLabel(
+  ctx,
+  text,
+  x,
+  y,
+  maxWidth,
+  fontSize = 14,
+  wordWrap = false,
+  dpr = 1,
+  skinH = 0,
+  coord = '',
+) {
   if (!text) return;
 
   ctx.save();
@@ -503,7 +516,9 @@ function drawLabel(ctx, text, x, y, maxWidth, fontSize = 14, wordWrap = false, d
 
   // Use a slightly larger line height and explicit font stack
   const fSize = Number(fontSize) || 14;
-  ctx.font = `bold ${fSize}px system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif`;
+  const labelFont = (px) =>
+    `bold ${px}px system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif`;
+  ctx.font = labelFont(fSize);
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillStyle = skinH ? '#fff' : '#333';
@@ -517,12 +532,12 @@ function drawLabel(ctx, text, x, y, maxWidth, fontSize = 14, wordWrap = false, d
     ctx.fillText(line, x, lineY);
   };
 
+  const lines = [];
   if (!wordWrap) {
-    drawLine(text, skinH ? y + (skinH - lineHeight) / 2 : y);
+    lines.push(text);
   } else {
     // Robust multi-line wrapping with word breaking
     const words = text.split(/\s+/);
-    const lines = [];
     let currentLine = '';
 
     const maxW = Math.max(20, maxWidth - 4); // some padding
@@ -560,15 +575,20 @@ function drawLabel(ctx, text, x, y, maxWidth, fontSize = 14, wordWrap = false, d
       }
     }
     if (currentLine) lines.push(currentLine);
+  }
 
-    const totalHeight = lines.length * lineHeight;
-    const top = skinH ? y + skinH / 2 - 4 - totalHeight : y - totalHeight / 2; // 4 = padding
-    let startY = top + lineHeight / 2;
+  const totalHeight = (lines.length + (coord ? 1 : 0)) * lineHeight;
+  const padding = wordWrap ? 4 : 0;
+  const top = skinH ? y + skinH / 2 - padding - totalHeight : y - totalHeight / 2;
+  let lineY = top + lineHeight / 2;
 
-    for (const line of lines) {
-      drawLine(line, startY);
-      startY += lineHeight;
-    }
+  for (const line of lines) {
+    drawLine(line, lineY);
+    lineY += lineHeight;
+  }
+  if (coord) {
+    ctx.font = labelFont(fSize * 0.85);
+    drawLine(coord, lineY);
   }
   ctx.restore();
 }
@@ -825,7 +845,19 @@ export async function exportPNG() {
     // The castle's name stays clear of the south turret, as in blocks.css
     const labelBox = b.kind === 'castle' ? w * 0.7 : w;
     const skinH = images.has(art?.url) ? labelBox : 0;
-    drawLabel(ctx, labelText(b), p.x, p.y, w, b.fontSize || 14, !!b.wordWrap, effectiveDpr, skinH);
+    const coord = isShown('show-coords') ? b.el.querySelector('.label').dataset.coord : '';
+    drawLabel(
+      ctx,
+      labelText(b),
+      p.x,
+      p.y,
+      w,
+      b.fontSize || 14,
+      !!b.wordWrap,
+      effectiveDpr,
+      skinH,
+      coord,
+    );
   }
 
   // Tight-trim: remove right/bottom (and any) extra background margins

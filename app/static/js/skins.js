@@ -2,14 +2,12 @@
 /**
  * Skins: an on/off display mode that draws blocks with their in-game art.
  * Buildings have one image per kind; cities need the skin id they were imported with.
- * The choice belongs to the viewer (localStorage), not to the shared board.
  */
 
 import { state } from './state.js';
 import { btnSkins } from './dom.js';
 import { t } from './i18n.js';
-
-const STORAGE_KEY = 'showSkins';
+import { isShown, setupViewToggle } from './viewToggle.js';
 
 /**
  * Image size, then the ground of the building in it: its width, center x, and the y of
@@ -58,22 +56,13 @@ export function skinOf({ kind, skin, name }) {
   };
 }
 
-export const skinsShown = () => document.body.classList.contains('show-skins');
+export const skinsShown = () => isShown('show-skins');
 
-function showSkins(on) {
-  document.body.classList.toggle('show-skins', on);
-  btnSkins?.setAttribute('aria-pressed', String(on));
-}
-
-/** Restore the last choice and wire up the toolbar button. */
+/** Wire up the toolbar button. */
 export function setupSkins() {
-  showSkins(localStorage.getItem(STORAGE_KEY) === 'true');
-  btnSkins?.addEventListener('click', () => {
-    const on = !skinsShown();
-    showSkins(on);
-    localStorage.setItem(STORAGE_KEY, String(on));
+  setupViewToggle(btnSkins, 'show-skins', 'showSkins', () => {
     const cities = state.blocks.filter((b) => b.kind === 'city');
-    if (on && cities.length && !cities.some((b) => b.skin)) alert(t('alert.noSkins'));
+    if (cities.length && !cities.some((b) => b.skin)) alert(t('alert.noSkins'));
   });
 }
 
