@@ -112,3 +112,55 @@ describe('recomputePaint', () => {
     render.setWorldSizeCells(1200, 1200);
   });
 });
+
+describe('alliance import', () => {
+  const layout = {
+    name: 'Example',
+    updated_at: 1798599617,
+    blocks: [
+      { kind: 'hq', x: 748, y: 612 },
+      { kind: 'city', x: 750, y: 610, label: '어른~;*50%!' },
+    ],
+  };
+
+  it('replaces the board, swaps the axes, keeps names, and can be undone', async () => {
+    const { setupAllianceImport } = await import('../../app/static/js/allianceImport.js');
+    createBlock('flag', 1, 960, 960);
+    history.initHistoryWithCurrent();
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => layout }));
+    vi.stubGlobal('confirm', () => true);
+    vi.stubGlobal('DOMMatrixReadOnly', class {});
+    vi.stubGlobal(
+      'DOMPoint',
+      class {
+        matrixTransform() {
+          return { x: 0, y: 0 };
+        }
+      },
+    );
+
+    setupAllianceImport();
+    const form = document.getElementById('allianceForm');
+    form.elements.kid.value = '347';
+    form.elements.tag.value = 'KIW';
+    form.dispatchEvent(new Event('submit', { cancelable: true }));
+    await vi.waitFor(() =>
+      expect(document.getElementById('allianceStatus').textContent).toContain('Example'),
+    );
+
+    expect(fetch).toHaveBeenCalledWith('/api/alliance-layout?kid=347&tag=KIW');
+    const check = () => {
+      expect(state.blocks.map((b) => [b.kind, b.size, b.left / 48, b.top / 48])).toEqual([
+        ['hq', 3, 612, 748],
+        ['city', 2, 610, 750],
+      ]);
+      expect(labelOf(state.blocks[1])).toBe('어른~;*50%!');
+    };
+    check();
+    history.undo();
+    expect(state.blocks.map((b) => b.kind)).toEqual(['flag']);
+    history.redo();
+    check();
+    vi.unstubAllGlobals();
+  });
+});

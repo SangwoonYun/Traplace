@@ -69,6 +69,19 @@
     "urlTooLong": "URL kısaltmak için çok uzun."
   },
   "modal": {
+    "alliance": {
+      "title": "İttifak düzenini içe aktar",
+      "message": "Krallık numarasını ve ittifak etiketini girin. Büyük/küçük harfe duyarlıdır.",
+      "kingdom": "Krallık",
+      "tag": "İttifak etiketi",
+      "submit": "İçe aktar",
+      "loading": "Yükleniyor…",
+      "notFound": "Krallık veya ittifak bulunamadı. Büyük/küçük harfleri kontrol edin.",
+      "rateLimited": "Çok fazla istek. Lütfen daha sonra tekrar deneyin.",
+      "failed": "Düzen yüklenemedi. Lütfen daha sonra tekrar deneyin.",
+      "replaceConfirm": "Mevcut düzen bu ittifakın düzeniyle değiştirilsin mi? (Geri alınabilir)",
+      "scannedAt": "Tarama:"
+    },
     "urlCopy": {
       "title": "URL'yi kopyala",
       "message": "Lütfen aşağıdaki URL'yi kopyalayın.",

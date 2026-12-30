@@ -41,7 +41,7 @@ function notify() {
  * Uses a `_restoring` guard to batch recompute/validate at the end.
  * @param {string} qs
  */
-function applySerialized(qs) {
+export function applySerialized(qs) {
   const parsed = deserializeState(qs);
   const c = cellPx();
 

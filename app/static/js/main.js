@@ -28,6 +28,7 @@ import { expand } from './interactions/expand.js';
 import { parseFromURL, saveToURLImmediate } from './urlState.js';
 import { state, cellPx, refreshCellPx, blockByEl, BASE_CELLS_X, BASE_CELLS_Y } from './state.js';
 import { setupActions, setTitles } from './actions.js';
+import { setupAllianceImport } from './allianceImport.js';
 import { initHistoryWithCurrent } from './history.js';
 import {
   detectPreferredLang,
@@ -220,6 +221,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   setupCursorBadge();
   setupCoordJump();
   setupActions();
+  setupAllianceImport();
   setupRemoteControl();
   initContextMenu();
 

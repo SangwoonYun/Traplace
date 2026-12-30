@@ -69,6 +69,19 @@
     "urlTooLong": "URL jest zbyt długi, aby go skrócić."
   },
   "modal": {
+    "alliance": {
+      "title": "Importuj układ sojuszu",
+      "message": "Podaj numer królestwa i tag sojuszu. Wielkość liter ma znaczenie.",
+      "kingdom": "Królestwo",
+      "tag": "Tag sojuszu",
+      "submit": "Importuj",
+      "loading": "Ładowanie…",
+      "notFound": "Nie znaleziono królestwa lub sojuszu. Sprawdź wielkość liter.",
+      "rateLimited": "Zbyt wiele żądań. Spróbuj ponownie później.",
+      "failed": "Nie udało się wczytać układu. Spróbuj ponownie później.",
+      "replaceConfirm": "Zastąpić bieżący układ układem tego sojuszu? (Można cofnąć)",
+      "scannedAt": "Skan:"
+    },
     "urlCopy": {
       "title": "Kopiuj URL",
       "message": "Proszę skopiować poniższy URL.",

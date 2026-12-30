@@ -69,6 +69,19 @@
     "urlTooLong": "URL过长，无法缩短。"
   },
   "modal": {
+    "alliance": {
+      "title": "导入联盟布局",
+      "message": "请输入王国编号和联盟简称。简称区分大小写。",
+      "kingdom": "王国",
+      "tag": "联盟简称",
+      "submit": "导入",
+      "loading": "加载中…",
+      "notFound": "未找到王国或联盟。请检查大小写。",
+      "rateLimited": "请求过多，请稍后再试。",
+      "failed": "无法加载布局，请稍后再试。",
+      "replaceConfirm": "用该联盟的布局替换当前布局？（可撤销）",
+      "scannedAt": "扫描时间："
+    },
     "urlCopy": {
       "title": "复制链接",
       "message": "请复制以下链接。",

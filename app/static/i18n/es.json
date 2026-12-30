@@ -69,6 +69,19 @@
     "urlTooLong": "La URL es demasiado larga para acortarla."
   },
   "modal": {
+    "alliance": {
+      "title": "Importar disposición de alianza",
+      "message": "Introduce el número del reino y la etiqueta de la alianza. Distingue mayúsculas y minúsculas.",
+      "kingdom": "Reino",
+      "tag": "Etiqueta de alianza",
+      "submit": "Importar",
+      "loading": "Cargando…",
+      "notFound": "Reino o alianza no encontrados. Revisa mayúsculas y minúsculas.",
+      "rateLimited": "Demasiadas solicitudes. Inténtalo más tarde.",
+      "failed": "No se pudo cargar la disposición. Inténtalo más tarde.",
+      "replaceConfirm": "¿Reemplazar la disposición actual por la de esta alianza? (Se puede deshacer)",
+      "scannedAt": "Escaneado:"
+    },
     "urlCopy": {
       "title": "Copiar URL",
       "message": "Por favor, copie la siguiente URL.",

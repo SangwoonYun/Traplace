@@ -12,6 +12,7 @@ from flask import Flask, jsonify, render_template, request
 from .assets import init_assets
 from .config import get_config
 from .extensions import init_extensions
+from .routes.alliance import bp as alliance_bp
 from .routes.core import bp as core_bp
 from .routes.policies import bp as policies_bp
 from .routes.shortener import bp as shortener_bp
@@ -40,6 +41,7 @@ def create_app(env: str | None = None) -> Flask:
     init_assets(app)
 
     # Register blueprints
+    app.register_blueprint(alliance_bp)
     app.register_blueprint(core_bp)
     app.register_blueprint(policies_bp)
     app.register_blueprint(shortener_bp)

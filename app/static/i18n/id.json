@@ -69,6 +69,19 @@
     "urlTooLong": "URL terlalu panjang untuk dipersingkat."
   },
   "modal": {
+    "alliance": {
+      "title": "Impor tata letak aliansi",
+      "message": "Masukkan nomor kerajaan dan tag aliansi. Tag membedakan huruf besar dan kecil.",
+      "kingdom": "Kerajaan",
+      "tag": "Tag aliansi",
+      "submit": "Impor",
+      "loading": "Memuat…",
+      "notFound": "Kerajaan atau aliansi tidak ditemukan. Periksa huruf besar dan kecil.",
+      "rateLimited": "Terlalu banyak permintaan. Coba lagi nanti.",
+      "failed": "Gagal memuat tata letak. Coba lagi nanti.",
+      "replaceConfirm": "Ganti tata letak saat ini dengan milik aliansi ini? (Dapat diurungkan)",
+      "scannedAt": "Dipindai:"
+    },
     "urlCopy": {
       "title": "Salin URL",
       "message": "Silakan salin URL di bawah ini.",
