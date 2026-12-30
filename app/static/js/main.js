@@ -12,7 +12,6 @@ import {
   renderUserTiles,
   renderRedZone,
   recomputePaint,
-  recomputeRedZone,
   updateBadge,
   centerToCell,
   setWorldSizeCells,
@@ -28,7 +27,7 @@ import { setupRemoteControl } from './interactions/remote.js';
 import { validateAllObjects, createBlock } from './blocks.js';
 import { expand } from './interactions/expand.js';
 import { parseFromURL, saveToURLImmediate } from './urlState.js';
-import { state, cellPx, blockByEl, BASE_CELLS_X, BASE_CELLS_Y } from './state.js';
+import { state, cellPx, refreshCellPx, blockByEl, BASE_CELLS_X, BASE_CELLS_Y } from './state.js';
 import { setupActions, setTitles } from './actions.js';
 import { initHistoryWithCurrent, saveCheckpoint } from './history.js';
 import {
@@ -70,8 +69,8 @@ function updateLegalLinks(lang) {
  * Bootstrap
  * ------------------------------------------- */
 
-/** Initialize app once the window has fully loaded. */
-window.addEventListener('load', async () => {
+/** Initialize app once the DOM is ready (don't wait for images or analytics). */
+document.addEventListener('DOMContentLoaded', async () => {
   /* ---------------------------------------------
    * Initial layout + counters
    * ------------------------------------------- */
@@ -459,7 +458,6 @@ window.addEventListener('load', async () => {
    * Initial render & validation
    * ------------------------------------------- */
   recomputePaint();
-  recomputeRedZone();
   renderRedZone();
   renderUserTiles();
   validateAllObjects();
@@ -505,6 +503,10 @@ if (window.visualViewport) {
  * ------------------------------------------- */
 let resizeTimeout = null;
 function relayoutForCellChange() {
+  // Everything below depends only on the cell size; skip the repaint if unchanged
+  const prevCell = cellPx();
+  if (refreshCellPx() === prevCell) return;
+
   // Recompute world px size against the latest cellPx()
   setWorldSizeCells(BASE_CELLS_X, BASE_CELLS_Y);
   // Repaint overlays

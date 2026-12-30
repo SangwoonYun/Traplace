@@ -12,6 +12,7 @@
 import { state, cellPx } from './state.js';
 import { world } from './dom.js';
 import { PAINTER_KINDS, cellsForKindAt, areaBoundingBox } from './painter.js';
+import { recomputeRedZone } from './render.js';
 import { posToCell } from './transform.js';
 import { t } from './i18n.js';
 
@@ -665,6 +666,7 @@ export async function exportPNG() {
   /* 3) Red zone (castle/fortress/sanctuary areas) - overlapping parts only */
   ctx.save();
   ctx.fillStyle = redFill;
+  recomputeRedZone(); // only the export needs per-cell red zone data
   for (const key of state.redZone) {
     const [x, y] = key.split(',').map(Number);
     // Only render red zone that falls within the bounding box

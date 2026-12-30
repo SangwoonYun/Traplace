@@ -18,10 +18,28 @@ export const EXPAND_MARGIN = 300; // px
  * ------------------------------------------- */
 // NOTE: Make cell size dynamic so that media queries / orientation changes
 // don't desync world pixel size vs scrollable bounds.
+// The value is cached because reading it forces a style recalculation whenever
+// the DOM has just been modified; refreshCellPx() is called on viewport changes.
+let cachedCellPx = 0;
+
 export function cellPx() {
-  const v = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--cell'), 10);
-  return Number.isFinite(v) && v > 0 ? v : 48;
+  return cachedCellPx || refreshCellPx();
 }
+
+/** Re-read `--cell` from CSS and return the up-to-date value. */
+export function refreshCellPx() {
+  const v = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--cell'), 10);
+  cachedCellPx = Number.isFinite(v) && v > 0 ? v : 48;
+  return cachedCellPx;
+}
+
+/**
+ * Current world size in cells, kept in sync by setWorldSizeCells().
+ * Read this instead of world.clientWidth/Height in render paths: those force a
+ * synchronous layout whenever the DOM has just been modified.
+ */
+export const worldCells = { cols: BASE_CELLS_X, rows: BASE_CELLS_Y };
+
 /* ---------------------------------------------
  * Runtime state
  * ------------------------------------------- */
