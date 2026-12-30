@@ -3,13 +3,14 @@
  * Block management: style, validation, label editing, and CRUD.
  */
 
-import { state, blockByEl } from './state.js';
+import { state, blockByEl, cellPx } from './state.js';
 import { rot } from './dom.js';
 import { recomputePaint } from './render.js';
+import { PAINTER_KINDS } from './painter.js';
 import { posToCell } from './transform.js';
 import { queueSaveToURL } from './urlState.js';
 import { saveCheckpoint } from './history.js';
-import { t } from './i18n.js';
+import { t, defaultLabel } from './i18n.js';
 import { onCreateBlock, onDeleteBlock } from './counters.js';
 
 /* ---------------------------------------------
@@ -22,72 +23,71 @@ import { onCreateBlock, onDeleteBlock } from './counters.js';
  */
 function applyBlockStyle(b, invalid) {
   const el = b.el;
-  const styles = getComputedStyle(document.documentElement);
 
   if (invalid) {
-    el.style.background = styles.getPropertyValue('--warn-bg');
-    el.style.borderColor = styles.getPropertyValue('--warn-border');
+    el.style.background = 'var(--warn-bg)';
+    el.style.borderColor = 'var(--warn-border)';
     return;
   }
 
   switch (b.kind) {
     case 'resource':
-      el.style.background = styles.getPropertyValue('--resource-bg');
-      el.style.borderColor = styles.getPropertyValue('--resource-border');
+      el.style.background = 'var(--resource-bg)';
+      el.style.borderColor = 'var(--resource-border)';
       return;
 
     case 'hq':
     case 'flag':
-      el.style.background = styles.getPropertyValue('--flag-bg');
-      el.style.borderColor = styles.getPropertyValue('--flag-border');
+      el.style.background = 'var(--flag-bg)';
+      el.style.borderColor = 'var(--flag-border)';
       return;
 
     case 'trap':
-      el.style.background = styles.getPropertyValue('--trap-bg');
-      el.style.borderColor = styles.getPropertyValue('--trap-border');
+      el.style.background = 'var(--trap-bg)';
+      el.style.borderColor = 'var(--trap-border)';
       return;
 
     case 'city':
-      el.style.background = styles.getPropertyValue('--city-bg');
-      el.style.borderColor = styles.getPropertyValue('--city-border');
+      el.style.background = 'var(--city-bg)';
+      el.style.borderColor = 'var(--city-border)';
       return;
 
     case 'castle':
-      el.style.background = styles.getPropertyValue('--castle-bg');
-      el.style.borderColor = styles.getPropertyValue('--castle-border');
+      el.style.background = 'var(--castle-bg)';
+      el.style.borderColor = 'var(--castle-border)';
       return;
 
     case 'turret':
-      el.style.background = styles.getPropertyValue('--turret-bg');
-      el.style.borderColor = styles.getPropertyValue('--turret-border');
+      el.style.background = 'var(--turret-bg)';
+      el.style.borderColor = 'var(--turret-border)';
       return;
 
     case 'fortress':
-      el.style.background = styles.getPropertyValue('--fortress-bg');
-      el.style.borderColor = styles.getPropertyValue('--fortress-border');
+      el.style.background = 'var(--fortress-bg)';
+      el.style.borderColor = 'var(--fortress-border)';
       return;
 
     case 'sanctuary':
-      el.style.background = styles.getPropertyValue('--sanctuary-bg');
-      el.style.borderColor = styles.getPropertyValue('--sanctuary-border');
+      el.style.background = 'var(--sanctuary-bg)';
+      el.style.borderColor = 'var(--sanctuary-border)';
       return;
 
     case 'block':
       if (b.size === 1 || b.size === 2 || b.size === 3) {
-        el.style.background = styles.getPropertyValue('--block123-bg');
-        el.style.borderColor = styles.getPropertyValue('--block123-border');
+        el.style.background = 'var(--block123-bg)';
+        el.style.borderColor = 'var(--block123-border)';
         return;
       }
       break;
 
     case 'custom':
-      el.style.background = styles.getPropertyValue('--block123-bg');
-      el.style.borderColor = styles.getPropertyValue('--block123-border');
+      el.style.background = 'var(--block123-bg)';
+      el.style.borderColor = 'var(--block123-border)';
       return;
   }
 
-  el.style.background = styles.getPropertyValue('--ok-bg');
-  el.style.borderColor = styles.getPropertyValue('--ok-border');
+  el.style.background = 'var(--ok-bg)';
+  el.style.borderColor = 'var(--ok-border)';
 }
 
 /* ---------------------------------------------
@@ -252,8 +252,7 @@ export function createBlock(
   fontSize = 14,
   wordWrap = false,
 ) {
-  const cell =
-    parseInt(getComputedStyle(document.documentElement).getPropertyValue('--cell')) || 48;
+  const cell = cellPx();
 
   const el = document.createElement('div');
   el.className = 'block';
@@ -275,31 +274,7 @@ export function createBlock(
     blockWidth = blockHeight = size;
     el.dataset.size = String(size);
 
-    // Use customName if provided, otherwise use translation or default
-    if (customName) {
-      displayText = customName;
-    } else {
-      displayText =
-        kind === 'hq'
-          ? t('palette.hq')
-          : kind === 'flag'
-            ? t('palette.flag')
-            : kind === 'trap'
-              ? t('palette.trap')
-              : kind === 'city'
-                ? t('palette.city')
-                : kind === 'resource'
-                  ? t('palette.resource')
-                  : kind === 'castle'
-                    ? t('palette.castle')
-                    : kind === 'turret'
-                      ? t('palette.turret')
-                      : kind === 'fortress'
-                        ? t('palette.fortress')
-                        : kind === 'sanctuary'
-                          ? t('palette.sanctuary')
-                          : `${size}×${size}`;
-    }
+    displayText = customName || defaultLabel(kind, size);
   }
 
   el.style.width = `${blockWidth * cell}px`;
@@ -333,7 +308,7 @@ export function createBlock(
 
   rot.appendChild(el);
 
-  /** @type {{el:HTMLElement, kind:string, size:number, left:number, top:number, customLabel:boolean, immutable?:boolean, width?:number, height?:number}} */
+  /** @type {{el:HTMLElement, kind:string, size:number, left:number, top:number, customLabel:boolean, immutable?:boolean, name?:string, width?:number, height?:number}} */
   const b = {
     el,
     kind,
@@ -351,12 +326,15 @@ export function createBlock(
   if (immutable) {
     b.immutable = true;
   }
+  if (customName) {
+    b.name = customName;
+  }
   state.blocks.push(b);
   blockByEl.set(el, b);
   applyBlockStyle(b, false);
 
   if (!state._restoring) {
-    recomputePaint();
+    if (PAINTER_KINDS.has(kind)) recomputePaint();
     validateAllObjects();
     queueSaveToURL();
     saveCheckpoint();
@@ -382,7 +360,7 @@ export function updateBlockPosition(el, snappedLeft, snappedTop) {
     b.top = snappedTop;
 
     if (!state._restoring && !state.isDragging) {
-      recomputePaint();
+      if (PAINTER_KINDS.has(b.kind)) recomputePaint();
       validateAllObjects();
       queueSaveToURL();
       saveCheckpoint();
@@ -397,8 +375,7 @@ export function updateBlockPosition(el, snappedLeft, snappedTop) {
  * @param {number} newHeight - new height in cells
  */
 export function updateBlockSize(el, newWidth, newHeight) {
-  const cell =
-    parseInt(getComputedStyle(document.documentElement).getPropertyValue('--cell')) || 48;
+  const cell = cellPx();
 
   el.style.width = `${newWidth * cell}px`;
   el.style.height = `${newHeight * cell}px`;
@@ -416,7 +393,6 @@ export function updateBlockSize(el, newWidth, newHeight) {
     }
 
     if (!state._restoring) {
-      recomputePaint();
       validateAllObjects();
       queueSaveToURL();
       saveCheckpoint();
@@ -444,7 +420,7 @@ export function deleteBlock(el) {
   }
 
   if (!state._restoring) {
-    recomputePaint();
+    if (PAINTER_KINDS.has(removed?.kind)) recomputePaint();
     validateAllObjects();
     queueSaveToURL();
     saveCheckpoint();

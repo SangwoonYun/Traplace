@@ -12,8 +12,9 @@
 import { state, cellPx } from './state.js';
 import { world } from './dom.js';
 import { PAINTER_KINDS, cellsForKindAt, areaBoundingBox } from './painter.js';
+import { recomputeRedZone } from './render.js';
 import { posToCell } from './transform.js';
-import { t } from './i18n.js';
+import { defaultLabel } from './i18n.js';
 
 /* ================= PNG metadata utils ================= */
 
@@ -481,6 +482,12 @@ function projectWithShift(W, H, shiftX, shiftY, X, Y) {
   return { x: a * X + c * Y + e, y: b * X + d * Y + f };
 }
 
+/** Text shown on the block, which is already localized and includes user edits. */
+function labelText(b) {
+  const shown = (b.el?.querySelector('.label')?.textContent || '').trim();
+  return shown || defaultLabel(b.kind, b.size);
+}
+
 /**
  * Draw label text with support for font size and word wrap.
  */
@@ -665,6 +672,7 @@ export async function exportPNG() {
   /* 3) Red zone (castle/fortress/sanctuary areas) - overlapping parts only */
   ctx.save();
   ctx.fillStyle = redFill;
+  recomputeRedZone(); // only the export needs per-cell red zone data
   for (const key of state.redZone) {
     const [x, y] = key.split(',').map(Number);
     // Only render red zone that falls within the bounding box
@@ -746,39 +754,8 @@ export async function exportPNG() {
       centerX >= offX && centerX <= offX + widthPx && centerY >= offY && centerY <= offY + heightPx;
 
     if (centerInCrop) {
-      const labelEl = b.el?.querySelector('.label');
-      const userText = (labelEl?.textContent || '').trim();
-
-      let text;
-      if ((b.kind === 'turret' || b.kind === 'fortress') && userText) {
-        text = t(`palette.${b.kind}`, userText);
-      } else if ((b.kind === 'city' || b.kind === 'custom') && userText) {
-        text = userText;
-      } else {
-        text =
-          b.kind === 'flag'
-            ? t('palette.flag')
-            : b.kind === 'hq'
-              ? t('palette.hq')
-              : b.kind === 'city'
-                ? t('palette.city')
-                : b.kind === 'resource'
-                  ? t('palette.resource')
-                  : b.kind === 'trap'
-                    ? t('palette.trap')
-                    : b.kind === 'castle'
-                      ? t('palette.castle')
-                      : b.kind === 'turret'
-                        ? t('palette.turret', userText)
-                        : b.kind === 'fortress'
-                          ? t('palette.fortress', userText)
-                          : b.kind === 'custom'
-                            ? t('palette.custom')
-                            : `${b.size}×${b.size}`;
-      }
-
       const p = projectWithShift(W, H, shiftX, shiftY, centerX, centerY);
-      drawLabel(ctx, text, p.x, p.y, w, b.fontSize || 14, !!b.wordWrap, effectiveDpr);
+      drawLabel(ctx, labelText(b), p.x, p.y, w, b.fontSize || 14, !!b.wordWrap, effectiveDpr);
     }
   }
 
@@ -808,49 +785,11 @@ export async function exportPNG() {
     ctx.strokeRect(x, y, w, h);
     ctx.restore();
 
-    // Label text — use i18n defaults; preserve city/custom/turret edits
-    const labelEl = b.el?.querySelector('.label');
-    const userText = (labelEl?.textContent || '').trim();
-
-    let text;
-
-    // For turret and fortress blocks, use i18n with Roman numeral from label
-    if ((b.kind === 'turret' || b.kind === 'fortress') && userText) {
-      text = t(`palette.${b.kind}`, userText);
-    }
-    // For city and custom blocks, preserve user edits
-    else if ((b.kind === 'city' || b.kind === 'custom') && userText) {
-      text = userText;
-    }
-    // Otherwise use i18n defaults
-    else {
-      text =
-        b.kind === 'flag'
-          ? t('palette.flag')
-          : b.kind === 'hq'
-            ? t('palette.hq')
-            : b.kind === 'city'
-              ? t('palette.city')
-              : b.kind === 'resource'
-                ? t('palette.resource')
-                : b.kind === 'trap'
-                  ? t('palette.trap')
-                  : b.kind === 'castle'
-                    ? t('palette.castle')
-                    : b.kind === 'turret'
-                      ? t('palette.turret', userText)
-                      : b.kind === 'fortress'
-                        ? t('palette.fortress', userText)
-                        : b.kind === 'custom'
-                          ? t('palette.custom')
-                          : `${b.size}×${b.size}`;
-    }
-
     // Label is drawn horizontally in projected coordinates
     const Xc = x + w / 2;
     const Yc = y + h / 2;
     const p = projectWithShift(W, H, shiftX, shiftY, Xc, Yc);
-    drawLabel(ctx, text, p.x, p.y, w, b.fontSize || 14, !!b.wordWrap, effectiveDpr);
+    drawLabel(ctx, labelText(b), p.x, p.y, w, b.fontSize || 14, !!b.wordWrap, effectiveDpr);
   }
 
   // Tight-trim: remove right/bottom (and any) extra background margins

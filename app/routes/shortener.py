@@ -10,7 +10,7 @@ Provides:
 from flask import Blueprint, abort, current_app, jsonify, redirect, request, url_for
 
 from ..extensions import get_redis
-from ..utils.shortener import extract_path_preserving_query, new_code, same_origin
+from ..utils.shortener import extract_path_preserving_query, is_safe_path, new_code, same_origin
 
 bp = Blueprint('shortener', __name__)
 
@@ -38,7 +38,7 @@ def api_shorten():
 
     path = extract_path_preserving_query(raw)
 
-    if not path.startswith('/') or '://' in path:
+    if not is_safe_path(path):
         return jsonify(error='invalid url path'), 400
 
     # Check if we already have a short code for this URL
@@ -83,7 +83,7 @@ def redirect_short(code: str):
         abort(404)
 
     # Reject anything that isn't a plain relative path (defense-in-depth)
-    if not path.startswith('/') or '://' in path:
+    if not is_safe_path(path):
         abort(400)
 
     # Touch TTL to extend the life of popular links

@@ -8,7 +8,7 @@
  * - Badge updates
  */
 
-import { cellPx, state, BASE_CELLS_X, BASE_CELLS_Y } from './state.js';
+import { cellPx, state, worldCells, BASE_CELLS_X, BASE_CELLS_Y } from './state.js';
 import {
   viewport,
   world,
@@ -44,6 +44,9 @@ export function setWorldSizeCells(cols, rows) {
   const c = cellPx();
   const pxW = cols * c;
   const pxH = rows * c;
+
+  worldCells.cols = cols;
+  worldCells.rows = rows;
 
   world.style.width = `${pxW}px`;
   world.style.height = `${pxH}px`;

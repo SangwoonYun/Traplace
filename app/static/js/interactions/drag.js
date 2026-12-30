@@ -13,7 +13,8 @@ import { setDragScrollLock } from './hscroll.js';
 import { PAINTER_KINDS } from '../painter.js';
 import { showPreview, clearPreview } from '../render.js';
 import { createBlock, updateBlockPosition, deleteBlock, updateBlockSize } from '../blocks.js';
-import { t } from '../i18n.js';
+import { defaultLabel } from '../i18n.js';
+import { safeSetPointerCapture } from './utils.js';
 
 /* ---------------------------------------------
  * Constants
@@ -127,18 +128,6 @@ function computeEffectiveRect() {
   if (top >= bottom) top = bottom - 1;
 
   return { left, top, right, bottom };
-}
-
-/** Safely call setPointerCapture; returns true if captured, else false. */
-function safeSetPointerCapture(target, pointerId) {
-  if (!target || typeof target.setPointerCapture !== 'function') return false;
-  try {
-    target.setPointerCapture(pointerId);
-    return true;
-  } catch {
-    // pointer might be inactive (e.g., long-press cancelled) — ignore
-    return false;
-  }
 }
 
 /* ---------------------------------------------
@@ -425,6 +414,8 @@ function cleanupDrag() {
   lockPaletteScroll(false);
 
   window.removeEventListener('pointermove', onPointerMove);
+  window.removeEventListener('pointerup', onPointerUp);
+  window.removeEventListener('pointercancel', cleanupDrag);
   state.isDragging = false;
   state.drag = null;
 }
@@ -478,18 +469,7 @@ export function setupPaletteDrag() {
           ghostText = `${width}×${height}`;
         } else {
           size = parseInt(item.dataset.size, 10);
-          ghostText =
-            kind === 'hq'
-              ? t('palette.hq')
-              : kind === 'flag'
-                ? t('palette.flag')
-                : kind === 'trap'
-                  ? t('palette.trap')
-                  : kind === 'city'
-                    ? t('palette.city')
-                    : kind === 'resource'
-                      ? t('palette.resource')
-                      : `${size}×${size}`;
+          ghostText = defaultLabel(kind, size);
         }
 
         const ghost = document.createElement('div');
@@ -520,7 +500,7 @@ export function setupPaletteDrag() {
 
         window.addEventListener('pointermove', onPointerMove);
         window.addEventListener('pointerup', onPointerUp, { once: true });
-        window.addEventListener('pointercancel', () => cleanupDrag(), { once: true });
+        window.addEventListener('pointercancel', cleanupDrag, { once: true });
       };
 
       if (isTouch) {
@@ -926,7 +906,7 @@ export function makeMovable(el) {
 
       window.addEventListener('pointermove', onPointerMove);
       window.addEventListener('pointerup', onPointerUp, { once: true });
-      window.addEventListener('pointercancel', () => cleanupDrag(), { once: true });
+      window.addEventListener('pointercancel', cleanupDrag, { once: true });
     };
 
     if (isTouch) {

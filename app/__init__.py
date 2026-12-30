@@ -7,8 +7,9 @@ Creates and configures the Flask application using an environment-aware configur
 
 import os
 
-from flask import Flask
+from flask import Flask, jsonify, render_template, request
 
+from .assets import init_assets
 from .config import get_config
 from .extensions import init_extensions
 from .routes.core import bp as core_bp
@@ -36,10 +37,26 @@ def create_app(env: str | None = None) -> Flask:
 
     # Initialize extensions (DB, cache, login, etc.)
     init_extensions(app)
+    init_assets(app)
 
     # Register blueprints
     app.register_blueprint(core_bp)
     app.register_blueprint(policies_bp)
     app.register_blueprint(shortener_bp)
 
+    @app.errorhandler(404)
+    def not_found(_error):
+        return _error_response(404, 'Page not found', 'This link may have expired or be mistyped.')
+
+    @app.errorhandler(500)
+    def server_error(_error):
+        return _error_response(500, 'Something went wrong', 'Please try again in a moment.')
+
     return app
+
+
+def _error_response(status: int, title: str, message: str):
+    """Return JSON for API clients and a small HTML page for everyone else."""
+    if request.path.startswith('/api/'):
+        return jsonify(error=title.lower()), status
+    return render_template('error.html', title=title, message=message), status

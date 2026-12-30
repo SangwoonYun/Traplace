@@ -1,0 +1,46 @@
+# File: .github/workflows/test.yaml
+name: CI — Tests
+
+'on':
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  python-pytest:
+    name: Python (pytest)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt pytest fakeredis
+
+      - name: Pytest
+        run: python -m pytest
+
+  node-vitest:
+    name: JS (vitest)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install node deps
+        run: npm ci
+
+      - name: Vitest
+        run: npm test

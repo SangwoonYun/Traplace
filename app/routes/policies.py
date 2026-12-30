@@ -7,11 +7,11 @@ Provides:
 - GET /terms   : Terms of Service page (multilingual)
 """
 
-import json
 from datetime import date
-from pathlib import Path
 
 from flask import Blueprint, abort, current_app, render_template, request
+
+from ..utils.legal import load_legal_content
 
 bp = Blueprint('policies', __name__)
 
@@ -54,96 +54,41 @@ DATE_FORMATS = {
 }
 
 
-def load_legal_content(lang, page_type):
-    """Load legal page content from JSON file.
-
-    Args:
-        lang: Language code (e.g., 'en', 'ko')
-        page_type: 'privacy' or 'terms'
-
-    Returns:
-        dict: Legal page content, or None if not found
-    """
-    # Validate language
+def _render_legal(page_type: str):
+    """Render a legal page ('privacy' or 'terms') in the requested language."""
+    lang = request.args.get('lang', 'en')
     if lang not in SUPPORTED_LANGS:
-        lang = 'en'  # Fallback to English
-
-    # Build path to JSON file
-    static_dir = Path(current_app.static_folder)
-    json_path = static_dir / 'i18n' / f'legal_{lang}.json'
-
-    # If language file doesn't exist, fall back to English
-    if not json_path.exists():
-        json_path = static_dir / 'i18n' / 'legal_en.json'
         lang = 'en'
 
+    document, lang = load_legal_content(current_app.static_folder, lang)
+    content = document.get(page_type)
+    if not content:
+        abort(500, 'Legal content not available')
+
+    # Format the stored revision date (falls back to today if missing)
     try:
-        with open(json_path, encoding='utf-8') as f:
-            data = json.load(f)
-            return data.get(page_type), data.get('footer'), lang, data.get('last_updated')
-    except (FileNotFoundError, json.JSONDecodeError):
-        return None, None, lang, None
+        revision_date = date.fromisoformat(document.get('last_updated') or '')
+    except ValueError:
+        revision_date = date.today()
+
+    return render_template(
+        'legal.html',
+        lang=lang,
+        page_title=content['title'],
+        data=content,
+        footer=document.get('footer'),
+        last_updated=revision_date.strftime(DATE_FORMATS[lang]),
+        is_machine_translated=lang not in ('en', 'ko'),
+    )
 
 
 @bp.get('/privacy')
 def privacy():
     """Render the Privacy Policy page with i18n support."""
-    lang = request.args.get('lang', 'en')
-
-    content, footer, actual_lang, raw_date = load_legal_content(lang, 'privacy')
-
-    if not content:
-        abort(500, 'Legal content not available')
-
-    # Check if this is a machine translation
-    is_machine_translated = actual_lang not in ['en', 'ko']
-
-    # Format the stored revision date (falls back to today if missing)
-    date_format = DATE_FORMATS.get(actual_lang, '%B %d, %Y')
-    try:
-        revision_date = date.fromisoformat(raw_date) if raw_date else date.today()
-    except ValueError:
-        revision_date = date.today()
-    last_updated = revision_date.strftime(date_format)
-
-    return render_template(
-        'legal.html',
-        lang=actual_lang,
-        page_title=content['title'],
-        data=content,
-        footer=footer,
-        last_updated=last_updated,
-        is_machine_translated=is_machine_translated,
-    )
+    return _render_legal('privacy')
 
 
 @bp.get('/terms')
 def terms():
     """Render the Terms of Service page with i18n support."""
-    lang = request.args.get('lang', 'en')
-
-    content, footer, actual_lang, raw_date = load_legal_content(lang, 'terms')
-
-    if not content:
-        abort(500, 'Legal content not available')
-
-    # Check if this is a machine translation
-    is_machine_translated = actual_lang not in ['en', 'ko']
-
-    # Format the stored revision date (falls back to today if missing)
-    date_format = DATE_FORMATS.get(actual_lang, '%B %d, %Y')
-    try:
-        revision_date = date.fromisoformat(raw_date) if raw_date else date.today()
-    except ValueError:
-        revision_date = date.today()
-    last_updated = revision_date.strftime(date_format)
-
-    return render_template(
-        'legal.html',
-        lang=actual_lang,
-        page_title=content['title'],
-        data=content,
-        footer=footer,
-        last_updated=last_updated,
-        is_machine_translated=is_machine_translated,
-    )
+    return _render_legal('terms')

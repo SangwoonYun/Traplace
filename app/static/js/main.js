@@ -12,9 +12,7 @@ import {
   renderUserTiles,
   renderRedZone,
   recomputePaint,
-  recomputeRedZone,
   updateBadge,
-  centerToCell,
   setWorldSizeCells,
   centerToInitialPosition,
 } from './render.js';
@@ -28,15 +26,16 @@ import { setupRemoteControl } from './interactions/remote.js';
 import { validateAllObjects, createBlock } from './blocks.js';
 import { expand } from './interactions/expand.js';
 import { parseFromURL, saveToURLImmediate } from './urlState.js';
-import { state, cellPx, BASE_CELLS_X, BASE_CELLS_Y } from './state.js';
+import { state, cellPx, refreshCellPx, blockByEl, BASE_CELLS_X, BASE_CELLS_Y } from './state.js';
 import { setupActions, setTitles } from './actions.js';
-import { initHistoryWithCurrent, saveCheckpoint } from './history.js';
+import { initHistoryWithCurrent } from './history.js';
 import {
   detectPreferredLang,
   loadLanguageOnline,
   currentLang,
   updateBlockLabelsForLocale,
 } from './i18n.js';
+import { WORLD_LAYOUT } from './worldBlocks.js';
 import { initCounters, updateAllCounts } from './counters.js';
 import { enableDragScroll } from './interactions/hscroll.js';
 import { initContextMenu } from './interactions/contextMenu.js';
@@ -70,8 +69,8 @@ function updateLegalLinks(lang) {
  * Bootstrap
  * ------------------------------------------- */
 
-/** Initialize app once the window has fully loaded. */
-window.addEventListener('load', async () => {
+/** Initialize app once the DOM is ready (don't wait for images or analytics). */
+document.addEventListener('DOMContentLoaded', async () => {
   /* ---------------------------------------------
    * Initial layout + counters
    * ------------------------------------------- */
@@ -140,244 +139,13 @@ window.addEventListener('load', async () => {
   }
 
   /* ---------------------------------------------
-   * Create default castle block (594-605, 594-605) and turrets
+   * Create fixed world landmarks
    * ------------------------------------------- */
   state._restoring = true;
   const c = cellPx();
-  const castleLeft = 594 * c;
-  const castleTop = 594 * c;
-
-  // Create castle first
-  createBlock('castle', 12, castleLeft, castleTop, undefined, undefined, true);
-
-  // Create turrets at each corner (2x2 blocks) - z-index in CSS ensures they appear on top
-  // Use placeholder names that will be replaced by i18n
-  const turret1 = createBlock(
-    'turret',
-    2,
-    594 * c,
-    594 * c,
-    undefined,
-    undefined,
-    true,
-    'Turret I',
-  ); // 6 o'clock (bottom-right): Turret I
-  const turret2 = createBlock(
-    'turret',
-    2,
-    604 * c,
-    594 * c,
-    undefined,
-    undefined,
-    true,
-    'Turret II',
-  ); // 9 o'clock (bottom-left): Turret II
-  const turret3 = createBlock(
-    'turret',
-    2,
-    594 * c,
-    604 * c,
-    undefined,
-    undefined,
-    true,
-    'Turret III',
-  ); // 3 o'clock (top-right): Turret III
-  const turret4 = createBlock(
-    'turret',
-    2,
-    604 * c,
-    604 * c,
-    undefined,
-    undefined,
-    true,
-    'Turret IV',
-  ); // 12 o'clock (top-left): Turret IV
-
-  // Store turret elements for i18n updates
-  window.__turrets = { turret1, turret2, turret3, turret4 };
-
-  // Create fortress blocks (6×6 each)
-  const fortress1 = createBlock(
-    'fortress',
-    6,
-    800 * c,
-    597 * c,
-    undefined,
-    undefined,
-    true,
-    'Fortress I',
-  ); // 12 o'clock
-  const fortress2 = createBlock(
-    'fortress',
-    6,
-    597 * c,
-    400 * c,
-    undefined,
-    undefined,
-    true,
-    'Fortress II',
-  ); // 3 o'clock
-  const fortress3 = createBlock(
-    'fortress',
-    6,
-    400 * c,
-    597 * c,
-    undefined,
-    undefined,
-    true,
-    'Fortress III',
-  ); // 6 o'clock
-  const fortress4 = createBlock(
-    'fortress',
-    6,
-    597 * c,
-    800 * c,
-    undefined,
-    undefined,
-    true,
-    'Fortress IV',
-  ); // 9 o'clock
-  // Store fortress elements for i18n updates
-  window.__fortresses = { fortress1, fortress2, fortress3, fortress4 };
-
-  // Create sanctuary blocks (6×6 each) with Roman numerals
-  const sanctuary1 = createBlock(
-    'sanctuary',
-    6,
-    828 * c,
-    237 * c,
-    undefined,
-    undefined,
-    true,
-    'Sanctuary I',
-  );
-  const sanctuary2 = createBlock(
-    'sanctuary',
-    6,
-    606 * c,
-    237 * c,
-    undefined,
-    undefined,
-    true,
-    'Sanctuary II',
-  );
-  const sanctuary3 = createBlock(
-    'sanctuary',
-    6,
-    348 * c,
-    237 * c,
-    undefined,
-    undefined,
-    true,
-    'Sanctuary III',
-  );
-  const sanctuary4 = createBlock(
-    'sanctuary',
-    6,
-    237 * c,
-    366 * c,
-    undefined,
-    undefined,
-    true,
-    'Sanctuary IV',
-  );
-  const sanctuary5 = createBlock(
-    'sanctuary',
-    6,
-    237 * c,
-    588 * c,
-    undefined,
-    undefined,
-    true,
-    'Sanctuary V',
-  );
-  const sanctuary6 = createBlock(
-    'sanctuary',
-    6,
-    237 * c,
-    846 * c,
-    undefined,
-    undefined,
-    true,
-    'Sanctuary VI',
-  );
-  const sanctuary7 = createBlock(
-    'sanctuary',
-    6,
-    348 * c,
-    957 * c,
-    undefined,
-    undefined,
-    true,
-    'Sanctuary VII',
-  );
-  const sanctuary8 = createBlock(
-    'sanctuary',
-    6,
-    606 * c,
-    957 * c,
-    undefined,
-    undefined,
-    true,
-    'Sanctuary VIII',
-  );
-  const sanctuary9 = createBlock(
-    'sanctuary',
-    6,
-    828 * c,
-    957 * c,
-    undefined,
-    undefined,
-    true,
-    'Sanctuary IX',
-  );
-  const sanctuary10 = createBlock(
-    'sanctuary',
-    6,
-    957 * c,
-    846 * c,
-    undefined,
-    undefined,
-    true,
-    'Sanctuary X',
-  );
-  const sanctuary11 = createBlock(
-    'sanctuary',
-    6,
-    957 * c,
-    606 * c,
-    undefined,
-    undefined,
-    true,
-    'Sanctuary XI',
-  );
-  const sanctuary12 = createBlock(
-    'sanctuary',
-    6,
-    957 * c,
-    366 * c,
-    undefined,
-    undefined,
-    true,
-    'Sanctuary XII',
-  );
-
-  // Store sanctuary elements for i18n updates
-  window.__sanctuaries = {
-    sanctuary1,
-    sanctuary2,
-    sanctuary3,
-    sanctuary4,
-    sanctuary5,
-    sanctuary6,
-    sanctuary7,
-    sanctuary8,
-    sanctuary9,
-    sanctuary10,
-    sanctuary11,
-    sanctuary12,
-  };
-
+  for (const { kind, size, cx, cy, name } of WORLD_LAYOUT) {
+    createBlock(kind, size, cx * c, cy * c, undefined, undefined, true, name);
+  }
   state._restoring = false;
 
   // Apply i18n to the newly created blocks (castle, turret, fortress, sanctuary)
@@ -419,6 +187,7 @@ window.addEventListener('load', async () => {
       if ((it.kind === 'city' || it.kind === 'custom') && it.label) {
         const lbl = el.querySelector('.label');
         if (lbl) lbl.textContent = it.label;
+        if (it.kind === 'custom') blockByEl.get(el).customLabel = true;
       }
 
       makeMovable(el);
@@ -458,7 +227,6 @@ window.addEventListener('load', async () => {
    * Initial render & validation
    * ------------------------------------------- */
   recomputePaint();
-  recomputeRedZone();
   renderRedZone();
   renderUserTiles();
   validateAllObjects();
@@ -504,6 +272,10 @@ if (window.visualViewport) {
  * ------------------------------------------- */
 let resizeTimeout = null;
 function relayoutForCellChange() {
+  // Everything below depends only on the cell size; skip the repaint if unchanged
+  const prevCell = cellPx();
+  if (refreshCellPx() === prevCell) return;
+
   // Recompute world px size against the latest cellPx()
   setWorldSizeCells(BASE_CELLS_X, BASE_CELLS_Y);
   // Repaint overlays
@@ -528,9 +300,3 @@ window.addEventListener('orientationchange', () => {
   if (resizeTimeout) clearTimeout(resizeTimeout);
   requestAnimationFrame(relayoutForCellChange);
 });
-
-/* ---------------------------------------------
- * Debug helpers (optional)
- * ------------------------------------------- */
-
-Object.assign(window, { state, centerToCell, updateBadge, saveCheckpoint });

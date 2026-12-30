@@ -4,8 +4,7 @@
  * Defines how each object type paints the grid and computes affected areas.
  */
 
-import { cellPx } from './state.js';
-import { world } from './dom.js';
+import { worldCells } from './state.js';
 
 /** Paint radii (in cell units) for each painter kind. */
 export const KIND_PAINT_RADIUS = {
@@ -37,9 +36,7 @@ export const REDZONE_KINDS = new Set(['castle', 'fortress', 'sanctuary']);
 export function cellsForKindAt(kind, centerCx, centerCy) {
   const r = KIND_PAINT_RADIUS[kind] ?? 0;
   const cells = [];
-  const c = cellPx();
-  const maxX = Math.ceil(world.clientWidth / c);
-  const maxY = Math.ceil(world.clientHeight / c);
+  const { cols: maxX, rows: maxY } = worldCells;
 
   const minx = Math.max(0, centerCx - r);
   const maxx = Math.min(maxX - 1, centerCx + r);
@@ -63,9 +60,7 @@ export function cellsForKindAt(kind, centerCx, centerCy) {
  */
 export function areaBoundingBox(kind, centerCx, centerCy) {
   const r = KIND_PAINT_RADIUS[kind] ?? 0;
-  const c = cellPx();
-  const maxX = Math.ceil(world.clientWidth / c);
-  const maxY = Math.ceil(world.clientHeight / c);
+  const { cols: maxX, rows: maxY } = worldCells;
 
   return {
     minx: Math.max(0, centerCx - r),
@@ -87,9 +82,7 @@ export function areaBoundingBox(kind, centerCx, centerCy) {
 export function redZoneCellsForKindAt(kind, centerCx, centerCy, size) {
   const edgeRange = KIND_REDZONE_RADIUS[kind] ?? 0;
   const cells = [];
-  const c = cellPx();
-  const maxX = Math.ceil(world.clientWidth / c);
-  const maxY = Math.ceil(world.clientHeight / c);
+  const { cols: maxX, rows: maxY } = worldCells;
 
   // Calculate block boundaries
   const halfSize = Math.floor(size / 2);
